@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="description" content="ANによるUI/UX・業務システムの事例。Tamary、Dr.SHIN、卸受注、AI顧客対応、ECページ改善、在庫管理、配信管理、導線分析、統合管理、新規サービス・制作支援の設計を開発背景とともに掲載しています。">
+  <meta name="description" content="ANによるUI/UX・業務システムの事例。Tamary、Dr.SHIN、卸受注、AI顧客対応、ECページ改善、在庫管理、配信管理、導線分析、AIブレイン・3アプリ統合、新規サービス・制作支援の設計を開発背景とともに掲載しています。">
   <title>Selected Work — AN</title>
   <style>
     :root {
@@ -668,8 +668,8 @@
         </a>
         <a class="index-item" href="#brain-case">
           <span class="index-no">09</span>
-          <span class="index-name">KicksWrap 統合管理画面</span>
-          <span class="index-type">運用管理 / 第1段階を本番反映</span>
+          <span class="index-name">KicksWrap AIブレイン・3アプリ統合ワークスペース</span>
+          <span class="index-type">運用管理・AI活用 / 本番反映＋操作設計</span>
         </a>
         <a class="index-item" href="#line-buyback-case">
           <span class="index-no">10</span>
@@ -1213,41 +1213,103 @@
         <header class="case-header">
           <div>
             <p class="case-number">Case 09</p>
-            <h2 id="brain-title">KicksWrap 統合管理画面</h2>
-            <p class="case-summary">CS、Bot、診断に関する情報を、既存の管理画面から見渡すための統合画面。確認用の第1段階を本番へ反映し、診断情報の取得連携を段階的に拡張しています。</p>
+            <h2 id="brain-title">KicksWrap AIブレイン・3アプリ統合ワークスペース</h2>
+            <p class="case-summary">AI質問ボット、メールCS、スニーカー診断を共通の管理画面で確認し、資料・根拠・回答・改善をつなぐAIブレインを設計しています。状況確認の第1段階は本番へ反映済み。ここでは実装UIの架空データ画面と、AIブレインの操作設計プロトタイプを紹介します。</p>
           </div>
           <dl class="meta">
-            <div><dt>段階</dt><dd><span class="status">第1段階を本番反映</span></dd></div>
-            <div><dt>担当</dt><dd>情報設計 / 管理画面 / 連携・検証</dd></div>
-            <div><dt>対象</dt><dd>CS・Bot・診断の状況確認</dd></div>
+            <div><dt>段階</dt><dd><span class="status">第1段階を本番反映 / AIブレインは操作設計中</span></dd></div>
+            <div><dt>担当</dt><dd>情報設計 / 管理画面 / AI活用・連携設計</dd></div>
+            <div><dt>対象</dt><dd>AI質問ボット / メールCS / スニーカー診断 / ナレッジ</dd></div>
           </dl>
         </header>
         <section class="content-section" aria-labelledby="brain-background-title">
           <div class="section-head">
             <h3 id="brain-background-title">開発背景</h3>
-            <p class="section-note">複数のアプリに分かれた運用情報を、同じ場所で確認しやすくするための取り組みです。まず既存のデータと履歴を読み取る画面を作り、参照できる情報と未接続の情報を分けて表示。状況確認の土台を整えてから、診断連携やAI活用を進める構成です。</p>
+            <p class="section-note">別々に動く3アプリを、状況の確認から知識の改善まで一続きに扱うための取り組みです。問い合わせや診断で見つかった論点を資料・根拠につなぎ、回答や運用を改善する作業空間を設計。まずは保持データを確認する基盤を本番へ反映し、AIブレインの操作設計を並行して進めています。</p>
           </div>
         </section>
-        <section class="content-section details-grid" aria-label="KicksWrap 統合管理画面の取り組みと担当範囲">
+        <section class="content-section" aria-labelledby="brain-app-screens-title">
+          <div class="section-head">
+            <h3 id="brain-app-screens-title">3アプリを見渡す統合画面</h3>
+            <p class="section-note">共通メニューからダッシュボード、AI質問ボット、メールCS、診断へ移動。アプリごとに記録の単位と取得範囲を確かめます。</p>
+          </div>
+          <ol class="screen-flow" aria-label="3アプリ統合画面の操作順">
+            <li>全体の状況を見る</li><li>アプリを選ぶ</li><li>記録・状態を確認する</li><li>対応・改善の論点を整理する</li>
+          </ol>
+          <p class="media-note screen-disclosure">以下の4枚は第1段階の実装UIに、架空の集計値・履歴を表示して撮影した説明用モックです。実データや本番の顧客情報は使用していません。画面内の件数は運用成果ではありません。画像を押すと拡大できます。</p>
+          <figure>
+            <a class="case-visual" href="assets/selected-work/brain-dashboard-mock-20261022.jpg" target="_blank" rel="noopener" aria-label="01 / 統合ダッシュボードの画像を拡大して見る">
+              <img src="assets/selected-work/brain-dashboard-mock-20261022.jpg" alt="架空データで表示した実装UIの統合ダッシュボード。AI質問、CS受信、未確定の指標と各アプリへの入口が並ぶ。" width="1425" height="950" loading="lazy" decoding="async">
+            </a>
+            <figcaption><strong>01 / 統合ダッシュボード</strong><span>共通ナビゲーションから3アプリの情報へ。取得できた範囲と、未取得の指標を分けて表示。</span></figcaption>
+          </figure>
+
+          <div class="screen-gallery">
+          <figure>
+            <a class="case-visual" href="assets/selected-work/brain-bot-mock-20261022.jpg" target="_blank" rel="noopener" aria-label="02 / AI質問ボットの画像を拡大して見る">
+              <img src="assets/selected-work/brain-bot-mock-20261022.jpg" alt="架空の質問数と会話数を表示したAI質問ボット画面。取得元と保持記録の範囲を示す。" width="1425" height="950" loading="lazy" decoding="async">
+            </a>
+            <figcaption><strong>02 / AI質問ボット</strong><span>保持している質問・会話の記録を取得元別に確認。全流入や正答率とは区別する。</span></figcaption>
+          </figure>
+          <figure>
+            <a class="case-visual" href="assets/selected-work/brain-cs-mock-20261022.jpg" target="_blank" rel="noopener" aria-label="03 / メールCSの画像を拡大して見る">
+              <img src="assets/selected-work/brain-cs-mock-20261022.jpg" alt="架空の問い合わせ件数と送信区分、スレッド状態と下書き状態を表示したメールCS集計画面。" width="1425" height="950" loading="lazy" decoding="async">
+            </a>
+            <figcaption><strong>03 / メールCS</strong><span>問い合わせ、自動送信、人が確認した送信、スレッド・下書きの状態を見渡す。</span></figcaption>
+          </figure>
+          <figure>
+            <a class="case-visual" href="assets/selected-work/brain-diagnosis-mock-20261022.jpg" target="_blank" rel="noopener" aria-label="04 / スニーカー診断の画像を拡大して見る">
+              <img src="assets/selected-work/brain-diagnosis-mock-20261022.jpg" alt="架空の診断イベントを表示した診断集計画面。手動集計の取得時刻と、未確定の成果を分けて示す。" width="1425" height="950" loading="lazy" decoding="async">
+            </a>
+            <figcaption><strong>04 / スニーカー診断</strong><span>開始・完了・追加・購入のイベントと取得範囲を確認。確定した購入率は表示しない。</span></figcaption>
+          </figure>
+          </div>
+        </section>
+        <section class="content-section" aria-labelledby="brain-knowledge-screens-title">
+          <div class="section-head">
+            <h3 id="brain-knowledge-screens-title">AIブレイン：資料から回答・改善へ</h3>
+            <p class="section-note">資料を選び、根拠と回答を確認し、下書きと改善候補へつなぐ操作設計。3アプリの気づきを、共通のナレッジで扱う流れです。</p>
+          </div>
+          <ol class="screen-flow" aria-label="AIブレインの操作設計の流れ">
+            <li>資料を選択</li><li>質問・引用を確認</li><li>下書きを確認・編集</li><li>改善候補をレビュー</li>
+          </ol>
+          <p class="media-note screen-disclosure">以下の2枚は、本番管理画面とは別の操作設計プロトタイプです。資料本文・回答・下書き・改善候補はすべて検証用サンプル。AI推論、外部送信、本番の知識更新や承認への接続を示すものではありません。</p>
+          <div class="screen-gallery">
+          <figure>
+            <a class="case-visual" href="assets/selected-work/brain-knowledge-prototype-20261022.jpg" target="_blank" rel="noopener" aria-label="05 / AIブレイン：資料・チャット・下書きの画像を拡大して見る">
+              <img src="assets/selected-work/brain-knowledge-prototype-20261022.jpg" alt="操作設計プロトタイプの3カラム画面。左に架空の参照資料、中央にサンプル回答と引用、右に生成メニューと未公開の下書きが並ぶ。" width="1425" height="950" loading="lazy" decoding="async">
+            </a>
+            <figcaption><strong>05 / AIブレイン：資料・チャット・下書き</strong><span>左で資料を選び、中央で質問・引用を確認し、右でサンプル下書きを扱う3カラムの操作設計。</span></figcaption>
+          </figure>
+          <figure>
+            <a class="case-visual" href="assets/selected-work/brain-queue-prototype-20261022.jpg" target="_blank" rel="noopener" aria-label="06 / 改善キューの画像を拡大して見る">
+              <img src="assets/selected-work/brain-queue-prototype-20261022.jpg" alt="架空の改善候補が未着手、レビュー待ち、承認済みの3列に並ぶ操作設計プロトタイプ。" width="1440" height="960" loading="lazy" decoding="async">
+            </a>
+            <figcaption><strong>06 / 改善キュー</strong><span>3アプリ由来の改善候補を、未着手・レビュー待ち・承認済みに分ける操作設計。</span></figcaption>
+          </figure>
+          </div>
+        </section>
+        <section class="content-section details-grid" aria-label="AIブレイン・3アプリ統合の取り組みと担当範囲">
           <div>
             <h3>取り組み</h3>
             <ol class="facts">
-              <li><span class="fact-no">01</span><span>CSとBotの保持データ、診断の手動集計、回答履歴・出典・評価を確認する画面を構成</span></li>
-              <li><span class="fact-no">02</span><span>既存の管理者認証下に参照用の画面とデータ取得をまとめ、第1段階を本番反映</span></li>
-              <li><span class="fact-no">03</span><span>診断タブを開く・更新する時に集計を取得する追加候補を、合成データ環境で動作検証</span></li>
+              <li><span class="fact-no">01</span><span>AI質問ボット・メールCS・診断の情報を、共通のナビゲーションと状況確認画面へ整理</span></li>
+              <li><span class="fact-no">02</span><span>既存認証下の参照用画面を第1段階として本番反映し、保持範囲と未取得の指標を分けて表示</span></li>
+              <li><span class="fact-no">03</span><span>資料・チャット・生成コンテンツを3カラムで扱う操作設計を、サンプル質問・引用・下書きで確認</span></li>
+              <li><span class="fact-no">04</span><span>各アプリの論点を改善キューへまとめ、人のレビューから知識整理へつなぐプロトタイプを作成</span></li>
             </ol>
           </div>
           <aside class="role">
             <h3>AN担当範囲</h3>
-            <p>運用要件の整理、情報設計、管理画面・連携方針の設計、実装・検証と段階的な反映。</p>
+            <p>運用要件の整理、3アプリ共通の情報設計、AIブレインの操作設計、管理画面・連携方針、実装・検証と段階的な反映。</p>
           </aside>
         </section>
         <section class="content-section" aria-labelledby="brain-stage-title">
           <div class="section-head">
             <h3 id="brain-stage-title">現在の段階</h3>
-            <p class="section-note">2026年10月22日の反映記録に基づき、第1段階は本番反映・画面確認済みです。診断の必要時取得は合成環境での検証までで、本番は手動集計です。診断と購入の紐付け、確定した購入率、新しいAI生成機能は未接続です。</p>
+            <p class="section-note">2026年10月22日の記録では、状況確認の第1段階は本番反映・画面確認済みです。診断の必要時取得は合成環境での検証までで、本番は手動集計。AIブレインの3カラム操作と改善キューは独立したプロトタイプで、新しいAI生成・承認、本番の知識更新、診断と購入の紐付けは未接続です。</p>
           </div>
-          <p class="publication-note">管理画面は非公開です。顧客情報、実データの画面、内部URLは掲載していません。</p>
+          <p class="publication-note">写真内の数値・履歴・回答は架空です。実際の管理画面のアクセス先、顧客情報、問い合わせ原文は掲載していません。本番反映済みの確認基盤と、設計・検証中の機能を分けて紹介しています。</p>
         </section>
       </div>
     </article>
@@ -1386,7 +1448,7 @@
 
     <footer class="document-footer wrap">
       <h2>掲載注記</h2>
-      <p>本資料はリンク共有先での閲覧を想定した代表事例集です。既存事例は2026年10月7日の確認を基本に、卸受注・商品ページ・在庫管理の段階を各欄の記録日へ更新しています。統合管理画面は2026年10月22日の反映記録に基づきます。企画・設計中の3件は各欄に記録日を明記しています。開発背景は各案件の目的・要件をもとに整理したものです。Tamaryの動画は開発中のモック、Dr.SHINの動画は2026年9月4日に公開ページで収録したものです。各案件の導入実績と、開発・調査・改善の段階を併記しています。業務アプリの画像は実装コードを用いた架空データのモック、商品ページとFAQは2026年10月13日の公開画面です。実際の顧客・取引先情報や受注・問い合わせデータは掲載していません。</p>
+      <p>本資料はリンク共有先での閲覧を想定した代表事例集です。既存事例は2026年10月7日の確認を基本に、卸受注・商品ページ・在庫管理の段階を各欄の記録日へ更新しています。3アプリの確認基盤は2026年10月22日の反映記録に基づき、AIブレインの操作設計プロトタイプと区別しています。企画・設計中の3件は各欄に記録日を明記しています。開発背景は各案件の目的・要件をもとに整理したものです。Tamaryの動画は開発中のモック、Dr.SHINの動画は2026年9月4日に公開ページで収録したものです。各案件の導入実績と、開発・調査・改善の段階を併記しています。業務アプリの画像は実装コードを用いた架空データのモック、AIブレインの資料・チャット・改善キュー画像2枚は独立した操作設計プロトタイプです。商品ページとFAQは2026年10月13日の公開画面です。実際の顧客・取引先情報や受注・問い合わせデータは掲載していません。</p>
     </footer>
   </main>
 
