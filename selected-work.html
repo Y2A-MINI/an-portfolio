@@ -619,7 +619,7 @@
       </div>
       <dl class="document-meta">
         <div><dt>用途</dt><dd>新規取引先向け資料</dd></div>
-        <div><dt>更新</dt><dd>2026年11月16日（技術構成を追記）</dd></div>
+        <div><dt>更新</dt><dd>2026年11月16日（技術構成・ワイヤー画面を追記）</dd></div>
       </dl>
     </section>
 
@@ -1339,27 +1339,140 @@
         </section>
         <section class="content-section" aria-labelledby="brain-knowledge-screens-title">
           <div class="section-head">
-            <h3 id="brain-knowledge-screens-title">AIブレイン：資料から回答・改善へ</h3>
-            <p class="section-note">資料を選び、根拠と回答を確認し、下書きと改善候補へつなぐ操作設計。3アプリの気づきを、共通のナレッジで扱う流れです。</p>
+            <h3 id="brain-knowledge-screens-title">AIブレイン：匿名化ワイヤーの各画面</h3>
+            <p class="section-note">既存ワイヤーの構成と操作を保ち、社内資料名・ファイル名・固有表記を公開用の仮名へ置き換えました。主要13画面と、会話・診断・引用・下書きの詳細4画面を紹介します。各見出しを開くと画像が表示され、画像を押すと拡大できます。</p>
           </div>
           <ol class="screen-flow" aria-label="AIブレインの操作設計の流れ">
-            <li>資料を選択</li><li>質問・引用を確認</li><li>下書きを確認・編集</li><li>改善候補をレビュー</li>
+            <li>全体の状況を見る</li><li>会話・診断の根拠を確認</li><li>資料から下書きを作る</li><li>改善候補をレビュー</li>
           </ol>
-          <p class="media-note screen-disclosure">以下の2枚は、本番管理画面とは別の操作設計プロトタイプです。資料本文・回答・下書き・改善候補はすべて検証用サンプル。AI推論、外部送信、本番の知識更新や承認への接続を示すものではありません。</p>
-          <div class="screen-gallery">
-          <figure>
-            <a class="case-visual" href="assets/selected-work/brain-knowledge-prototype-20261022.jpg" target="_blank" rel="noopener" aria-label="05 / AIブレイン：資料・チャット・下書きの画像を拡大して見る">
-              <img src="assets/selected-work/brain-knowledge-prototype-20261022.jpg" alt="操作設計プロトタイプの3カラム画面。左に架空の参照資料、中央にサンプル回答と引用、右に生成メニューと未公開の下書きが並ぶ。" width="1425" height="950" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>05 / AIブレイン：資料・チャット・下書き</strong><span>左で資料を選び、中央で質問・引用を確認し、右でサンプル下書きを扱う3カラムの操作設計。</span></figcaption>
-          </figure>
-          <figure>
-            <a class="case-visual" href="assets/selected-work/brain-queue-prototype-20261022.jpg" target="_blank" rel="noopener" aria-label="06 / 改善キューの画像を拡大して見る">
-              <img src="assets/selected-work/brain-queue-prototype-20261022.jpg" alt="架空の改善候補が未着手、レビュー待ち、承認済みの3列に並ぶ操作設計プロトタイプ。" width="1440" height="960" loading="lazy" decoding="async">
-            </a>
-            <figcaption><strong>06 / 改善キュー</strong><span>3アプリ由来の改善候補を、未着手・レビュー待ち・承認済みに分ける操作設計。</span></figcaption>
-          </figure>
-          </div>
+          <p class="media-note screen-disclosure">以下の17枚は、本番管理画面とは別の操作設計プロトタイプです。数値・会話・資料本文・下書きは架空のサンプルで、診断画像は模擬イラストです。AI推論、メール送信、実際の購入計測、本番の知識更新や承認には接続していません。2026年11月16日収録。</p>
+          <details class="content-section" open>
+            <summary><strong>ナレッジ：資料から回答・改善へ（5画面）</strong></summary>
+            <div class="screen-gallery">
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-notebooks-20261116.jpg" target="_blank" rel="noopener" aria-label="01 / ノートブック一覧のワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-notebooks-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。テーマごとに資料と会話をまとめ、作業するノートを選択。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>01 / ノートブック一覧</strong><span>テーマごとに資料と会話をまとめ、作業するノートを選択。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-notebook-20261116.jpg" target="_blank" rel="noopener" aria-label="02 / 資料・チャット・生成コンテンツのワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-notebook-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。左で資料を選び、中央で質問と引用、右で未公開の下書きを扱う3カラム。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>02 / 資料・チャット・生成コンテンツ</strong><span>左で資料を選び、中央で質問と引用、右で未公開の下書きを扱う3カラム。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-source-20261116.jpg" target="_blank" rel="noopener" aria-label="03 / 引用元の確認のワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-source-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。回答の引用番号から原文を開き、資料と回答が一致しているか確認。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>03 / 引用元の確認</strong><span>回答の引用番号から原文を開き、資料と回答が一致しているか確認。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-draft-20261116.jpg" target="_blank" rel="noopener" aria-label="04 / 下書きの編集のワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-draft-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。参照資料から作成したサンプル下書きを開き、公開前に内容を編集・確認。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>04 / 下書きの編集</strong><span>参照資料から作成したサンプル下書きを開き、公開前に内容を編集・確認。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-queue-20261116.jpg" target="_blank" rel="noopener" aria-label="05 / 改善キューのワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-queue-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。各アプリから見つかった論点を、未着手・レビュー待ち・承認済みに整理。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>05 / 改善キュー</strong><span>各アプリから見つかった論点を、未着手・レビュー待ち・承認済みに整理。</span></figcaption>
+              </figure>
+            </div>
+          </details>
+          <details class="content-section">
+            <summary><strong>全体・共通機能（3画面）</strong></summary>
+            <div class="screen-gallery">
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-home-20261116.jpg" target="_blank" rel="noopener" aria-label="06 / 統合ダッシュボードのワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-home-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。質問・未対応・診断・改善候補を見渡し、次に確認する画面へ移動。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>06 / 統合ダッシュボード</strong><span>質問・未対応・診断・改善候補を見渡し、次に確認する画面へ移動。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-map-20261116.jpg" target="_blank" rel="noopener" aria-label="07 / 画面マップのワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-map-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。3アプリとナレッジの画面構成、確認から改善までのつながりを一覧に。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>07 / 画面マップ</strong><span>3アプリとナレッジの画面構成、確認から改善までのつながりを一覧に。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-settings-20261116.jpg" target="_blank" rel="noopener" aria-label="08 / ワークスペース設定のワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-settings-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。アプリの接続状態と、デモデータの保存・書き出し条件を確認。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>08 / ワークスペース設定</strong><span>アプリの接続状態と、デモデータの保存・書き出し条件を確認。</span></figcaption>
+              </figure>
+            </div>
+          </details>
+          <details class="content-section">
+            <summary><strong>AI質問ボット（4画面）</strong></summary>
+            <div class="screen-gallery">
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-bot-20261116.jpg" target="_blank" rel="noopener" aria-label="09 / AI質問ボット：概要・回答品質のワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-bot-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。質問ジャンル、回答状況、品質レビューを確認し、詳しいログへ進む。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>09 / AI質問ボット：概要・回答品質</strong><span>質問ジャンル、回答状況、品質レビューを確認し、詳しいログへ進む。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-bot-logs-20261116.jpg" target="_blank" rel="noopener" aria-label="10 / 会話ログのワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-bot-logs-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。原文・ジャンル・回答・評価で絞り込み、各会話を開く。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>10 / 会話ログ</strong><span>原文・ジャンル・回答・評価で絞り込み、各会話を開く。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-bot-insights-20261116.jpg" target="_blank" rel="noopener" aria-label="11 / 質問・AEOインサイトのワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-bot-insights-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。質問の意図とキーワードをまとめ、資料を補う優先度を考える。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>11 / 質問・AEOインサイト</strong><span>質問の意図とキーワードをまとめ、資料を補う優先度を考える。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-bot-detail-20261116.jpg" target="_blank" rel="noopener" aria-label="12 / 会話・回答根拠の詳細のワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-bot-detail-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。質問と回答を照合し、品質を評価。改善キューやナレッジへつなぐ。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>12 / 会話・回答根拠の詳細</strong><span>質問と回答を照合し、品質を評価。改善キューやナレッジへつなぐ。</span></figcaption>
+              </figure>
+            </div>
+          </details>
+          <details class="content-section">
+            <summary><strong>メールCS（2画面）</strong></summary>
+            <div class="screen-gallery">
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-cs-inbox-20261116.jpg" target="_blank" rel="noopener" aria-label="13 / メールCS：インボックスのワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-cs-inbox-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。受信一覧と会話を並べ、テンプレート・下書き・根拠確認へ進む。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>13 / メールCS：インボックス</strong><span>受信一覧と会話を並べ、テンプレート・下書き・根拠確認へ進む。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-cs-analytics-20261116.jpg" target="_blank" rel="noopener" aria-label="14 / CS対応分析のワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-cs-analytics-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。問い合わせジャンルと、AI・人の対応状況を同じ期間で確認。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>14 / CS対応分析</strong><span>問い合わせジャンルと、AI・人の対応状況を同じ期間で確認。</span></figcaption>
+              </figure>
+            </div>
+          </details>
+          <details class="content-section">
+            <summary><strong>スニーカー診断（3画面）</strong></summary>
+            <div class="screen-gallery">
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-diagnosis-20261116.jpg" target="_blank" rel="noopener" aria-label="15 / スニーカー診断：ダッシュボードのワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-diagnosis-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。開始・完了・カート追加・購入の集計例と、リザルト別の違いを確認。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>15 / スニーカー診断：ダッシュボード</strong><span>開始・完了・カート追加・購入の集計例と、リザルト別の違いを確認。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-diagnosis-logs-20261116.jpg" target="_blank" rel="noopener" aria-label="16 / 診断ログのワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-diagnosis-logs-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。画像・判定・提案・購入段階を検索し、各診断の詳細を開く。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>16 / 診断ログ</strong><span>画像・判定・提案・購入段階を検索し、各診断の詳細を開く。</span></figcaption>
+              </figure>
+              <figure>
+                <a class="case-visual" href="assets/selected-work/brain-wireframe-diagnosis-detail-20261116.jpg" target="_blank" rel="noopener" aria-label="17 / 診断画像・判定・提案の詳細のワイヤー画像を拡大して見る">
+                  <img src="assets/selected-work/brain-wireframe-diagnosis-detail-20261116.jpg" alt="公開用に固有表記を匿名化した操作ワイヤー。模擬画像、素材の推定、提案商品、行動段階を照合して人がレビュー。数値と内容は架空。" width="1280" height="906" loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>17 / 診断画像・判定・提案の詳細</strong><span>模擬画像、素材の推定、提案商品、行動段階を照合して人がレビュー。</span></figcaption>
+              </figure>
+            </div>
+          </details>
         </section>
         <section class="content-section details-grid" aria-label="AIブレイン・3アプリ統合の取り組みと担当範囲">
           <div>
@@ -1544,7 +1657,7 @@
 
     <footer class="document-footer wrap">
       <h2>掲載注記</h2>
-      <p>本資料はリンク共有先での閲覧を想定した代表事例集です。既存事例は2026年10月7日の確認を基本に、卸受注・商品ページ・在庫管理の段階を各欄の記録日へ更新しています。3アプリの確認基盤は2026年10月22日の反映記録に基づき、AIブレインの操作設計プロトタイプと区別しています。企画・設計中の3件は各欄に記録日を明記しています。開発背景は各案件の目的・要件をもとに整理したものです。開発言語・開発環境は2026年11月16日に実装資料・設計資料と照合して追記しました。各案件の進捗は記載した記録日時点のもので、採用予定・未確定の構成は実装済みの構成と分けています。Tamaryの動画は開発中のモック、Dr.SHINの動画は2026年9月4日に公開ページで収録したものです。各案件の導入実績と、開発・調査・改善の段階を併記しています。業務アプリの画像は実装コードを用いた架空データのモック、AIブレインの資料・チャット・改善キュー画像2枚は独立した操作設計プロトタイプです。商品ページとFAQは2026年10月13日の公開画面です。実際の顧客・取引先情報や受注・問い合わせデータは掲載していません。</p>
+      <p>本資料はリンク共有先での閲覧を想定した代表事例集です。既存事例は2026年10月7日の確認を基本に、卸受注・商品ページ・在庫管理の段階を各欄の記録日へ更新しています。3アプリの確認基盤は2026年10月22日の反映記録に基づき、AIブレインの操作設計プロトタイプと区別しています。企画・設計中の3件は各欄に記録日を明記しています。開発背景は各案件の目的・要件をもとに整理したものです。開発言語・開発環境は2026年11月16日に実装資料・設計資料と照合して追記しました。各案件の進捗は記載した記録日時点のもので、採用予定・未確定の構成は実装済みの構成と分けています。Tamaryの動画は開発中のモック、Dr.SHINの動画は2026年9月4日に公開ページで収録したものです。各案件の導入実績と、開発・調査・改善の段階を併記しています。業務アプリの画像は実装コードを用いた架空データのモック、AIブレインの匿名化ワイヤー17枚は、主要13画面と4つの詳細操作を示す独立した操作設計プロトタイプです。商品ページとFAQは2026年10月13日の公開画面です。実際の顧客・取引先情報や受注・問い合わせデータは掲載していません。</p>
     </footer>
   </main>
 
