@@ -1075,7 +1075,7 @@ def story_html(slug,w,i):
   out+=m+plain_story(f)
  cast=f'''<div class="cast reveal"><p class="k">P R O F I L E</p>
  <div class="person"><span class="plate" aria-hidden="true">{cmark}</span><b>{cname}</b><p>{cdesc}</p></div>
- <div class="person"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b><p>横浜を拠点とするデザイナー／開発者。余白を、設計する。</p></div></div>'''
+ <div class="person"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b><p>横浜を拠点とするデザイナー／開発者。夢と人の、間に立つ。</p></div></div>'''
  if slug=="tamary": cast=cast; cast+=plain_story('<figure class="hero wipe"><img src="../assets/selected-work/tamary-poster.jpg" alt="会員証のプロトタイプ。カード、チケット、履歴"><figcaption><span>Tamary ― 会員体験のプロトタイプ</span><span>Figma／プロトタイプ</span></figcaption></figure>')
  return f"""<script>document.documentElement.classList.add("js")</script><div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{w[1]}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">この仕事の話</span></p>
  <h1>{title}</h1></div>
@@ -1148,13 +1148,16 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
  (R/"works"/f"{s}.html").write_text(page(n,body,"../",story=(s+".html",s+"-story.html",n,"works") if s in STORIES else None))
 about='''<div class="profile"><div class="head"><div>
 <p class="eyebrow">Design the Margin</p>
-<h1>余白を、<span class="gap"></span><em>設計する。</em></h1></div>
+<h1>夢と人の、<span class="gap"></span><em>間に立つ。</em></h1></div>
 <figure><img src="images/ayumu-20261221.jpg" alt="中島 歩夢" width="591" height="591">
 <figcaption>中島 歩夢</figcaption></figure></div>
 <div class="intro"><p class="role">横浜を拠点とするデザイナー／開発者</p>
-<p class="seq">Subject → Question → Structure → Margin → Action</p>
-<p class="creed">AIと実装は、デザインの判断を速くするための手段とし、AIにおけるデザイナーの価値を日々模索している。</p></div>
+<p class="creed" style="margin-top:3.2vh!important">まだ見えないものを、使える形にすること。<br>人は考えて判断する時間に、AIは走らせる仕事に。</p></div>
 <div class="dim"><span>余 白</span></div></div>
+<h2 class="sec">余 白 の こ と</h2>
+<p>余白は、私の生き方と仕事のテーマです。正直に言えば、デザイナーのエゴでもあります。すべての画面や仕組みを縛る決まりではなく、案件ごとに「ここに余白があります」と探してもらうものでもありません。</p>
+<p>AIの登場で、デザイナーの価値は大きく変わりました。人に任せることとAIに任せることの境界線が大事だと言われますが、現場ではもっと細かい線引きが必要です。人は、時間を考えて判断することに使う。AIには、仕事を走らせる。それがあるべき姿だと思っています。</p>
+<p>その現場の先にあるのは、目指したいゴールです。夢や希望を掲げているのは、会社であり、一人の人間です。その夢と人の間に立ち、まだ見えないものを形にできることが、デザイナーの仕事だと思っています。間に立って、線を結び、使える形にする。余白という言葉で考えてきたことの真髄は、そこにあります。</p>
 <h2 class="sec">経 歴</h2><div class="diagram">
 <div class="row"><b>2019–2021</b><span>ABC-MART</span><span></span></div>
 <div class="row"><b>2021–2022</b><span>GORIDE</span><span>並行して 2021– youthfull</span></div>
