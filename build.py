@@ -276,6 +276,32 @@ font-family:var(--sans);border-top:1px solid var(--ink);padding-top:14px;margin:
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:760px){.msg{max-width:88%}.scene>h2 b{font-size:21px}.decided{grid-template-columns:1fr}
 .decided b{border-right:0;border-bottom:1px solid var(--line)}}
+/* ---- About プロフィール（2026-12-21歩夢提示の形）----
+   左に題字、右に円形の顔写真と名前、下に中央寄せの肩書きと順序。
+   円は図面の中で唯一の曲線。寸法線と罫はそのまま残し、影・装飾は足さない */
+.profile{padding-top:15vh}
+.profile .head{display:grid;grid-template-columns:1fr auto;gap:6vw;align-items:center}
+.profile .eyebrow{font-family:var(--serif);font-size:15px;letter-spacing:.14em;border-left:1px solid var(--ink);
+padding-left:16px;line-height:1.6;margin:0 0 7vh}
+.profile h1{font-size:clamp(42px,5.4vw,76px);line-height:1.24;letter-spacing:.01em;margin:0}
+.profile h1 .gap{display:block;height:.32em}
+.profile h1 em{font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:.06em}
+.profile figure{margin:0;text-align:center}
+.profile figure img{width:min(200px,24vw);aspect-ratio:1;object-fit:cover;border-radius:50%;
+border:1px solid var(--line);display:block}
+.profile figcaption{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.12em;margin-top:20px}
+.profile .intro{text-align:center;margin-top:9vh}
+.profile .intro p{margin:0 auto;max-width:34em}
+.profile .role{font-family:var(--serif);font-size:16px;letter-spacing:.08em}
+.profile .seq{font-weight:600;font-family:var(--serif);font-size:17px;letter-spacing:.04em;
+margin-top:3.2vh!important;max-width:none!important}
+.profile .creed{margin-top:1.2vh!important;font-size:14px;line-height:2}
+@media(max-width:760px){.profile{padding-top:12vh}.profile .head{gap:5vw}
+.profile .eyebrow{font-size:12px;margin-bottom:5vh;padding-left:12px}
+.profile h1{font-size:7.4vw}.profile figure img{width:29vw}
+.profile figcaption{font-size:16px;margin-top:12px}
+.profile .intro{margin-top:7vh}.profile .seq{font-size:14px;line-height:1.9}
+.profile .role{font-size:14px}}
 '''
 # 画像: 既存PF selected-work（最新掲載）を正とし、ファイル名の日付で新旧を判定。
 # (src, 注釈, 実寸, class) / videoは ("video", src, poster, 注釈)
@@ -532,9 +558,14 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
  {pager}
  <p class="more">{ref("../about.html","About")}</p>{FLOW_JS if s in FLOWS else ""}'''
  (R/"works"/f"{s}.html").write_text(page(n,body,"../"))
-about='''<div class="cover" style="min-height:auto"><p class="vert">Design the Margin</p>
-<h1>余白を、<span class="gap"></span><em>設計する。</em></h1>
-<p class="note">中島歩夢。横浜を拠点とするデザイナー／開発者。検討の順序は Subject → Question → Structure → Margin → Action。AIと実装は、デザインの判断を速く形にするための手段です。先に決めるのは、何を見せ、何を見せないかです。</p>
+about='''<div class="profile"><div class="head"><div>
+<p class="eyebrow">Design the Margin</p>
+<h1>余白を、<span class="gap"></span><em>設計する。</em></h1></div>
+<figure><img src="images/profile-face.jpg" alt="中島 歩夢" width="190" height="190">
+<figcaption>中島 歩夢</figcaption></figure></div>
+<div class="intro"><p class="role">横浜を拠点とするデザイナー／開発者</p>
+<p class="seq">Subject → Question → Structure → Margin → Action</p>
+<p class="creed">AIと実装は、デザインの判断を速くするための手段とし、AIにおけるデザイナーの価値を日々模索している。</p></div>
 <div class="dim"><span>余 白</span></div></div>
 <h2 class="sec">経 歴</h2><div class="diagram">
 <div class="row"><b>2019–2021</b><span>ABC-MART</span><span></span></div>
