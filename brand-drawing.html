@@ -1,0 +1,152 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Works ― 三つ割りを図面に入れた試作</title><link rel="stylesheet" href="style.css?v=231a84f6">
+<style>
+/* 三つ割りは新しい画面にしない。今の図面の中の「図0」として、一葉に一回だけ置く。
+   枠・罫・表のセル・検図の四角・墨の反転は style.css の言葉のまま。
+   全画面の黒も、スクロールで貼り付く人も使わない。案件を切り替えても真ん中だけが動かないことで、
+   「ずっと間にいる」を図面の操作として見せる。寸法線の「間」の真下に、本人が立つ。 */
+.mafig{margin:5vh 0 0;border:1px solid var(--ink);background:var(--bg)}
+.mafig .head{display:flex;align-items:stretch;border-bottom:1px solid var(--ink);font-size:11px;line-height:1}
+.mafig .head span{display:flex;align-items:center;padding:13px 18px;letter-spacing:.22em}
+.mafig .head .t{font-family:var(--serif);font-size:15px;letter-spacing:.1em}
+.mafig .head .r{margin-left:auto;border-left:1px solid var(--line);letter-spacing:.14em;white-space:nowrap}
+.mafig .tri{display:grid;grid-template-columns:1fr 17% 1fr;height:clamp(430px,64svh,640px)}
+.mafig .voice{background:var(--ink);color:#F4F1EA;padding:clamp(24px,4vw,56px);
+display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mafig .who{font-size:10.5px;letter-spacing:.3em;opacity:.55;margin:0 0 4.5vh}
+.mafig .say{font-family:var(--serif);font-weight:500;font-size:clamp(25px,3.1vw,44px);
+line-height:1.66;letter-spacing:.02em;margin:0;max-width:none}
+.mafig .sub{font-size:12.5px;line-height:2;opacity:.62;margin:4.5vh 0 0;max-width:20em}
+/* 真ん中：図面の中で、ここだけが人。色もここだけはそのまま */
+.mafig .person{position:relative;overflow:hidden;border-left:1px solid var(--ink);border-right:1px solid var(--ink);background:#1a1712}
+.mafig .person img{width:100%;height:100%;object-fit:cover;object-position:56% 26%;border:0;display:block}
+.mafig .person .name{position:absolute;left:0;right:0;bottom:0;background:var(--bg);color:var(--ink);
+border-top:1px solid var(--ink);padding:12px 6px 13px;text-align:center;line-height:1.5}
+.mafig .person .name b{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.26em;display:block;padding-left:.26em}
+.mafig .person .name small{font-size:9px;letter-spacing:.14em;display:block;margin-top:2px}
+/* 右：実画面は今までどおり切り抜かない。図枠の中で全体 */
+.mafig .form{background:#fff;display:flex;align-items:center;justify-content:center;
+padding:clamp(18px,3vw,44px);min-width:0}
+.mafig .form img{width:100%;height:100%;object-fit:contain;border:0;background:transparent;display:block}
+.mafig .voice,.mafig .form{transition:opacity 180ms ease,transform 240ms var(--ease)}
+.mafig.swap .voice{opacity:0;transform:translateX(-10px)}
+.mafig.swap .form{opacity:0;transform:translateX(10px)}
+/* 下の欄：左は状態、右はその図への参照。真ん中の幅は空けて、人の帯を下まで通す */
+.mafig .foot{display:grid;grid-template-columns:1fr 17% 1fr;border-top:1px solid var(--ink);font-size:11px;line-height:1.7}
+.mafig .foot .l{padding:13px 18px;letter-spacing:.18em;display:flex;align-items:center}
+.mafig .foot .c{border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.mafig .foot a{padding:13px 18px;text-decoration:none;display:flex;align-items:center;gap:14px;
+transition:background-color 160ms ease,color 160ms ease}
+.mafig .foot a b{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.06em}
+.mafig .foot a svg{margin-left:auto}
+/* 切り替えは検図欄。押せるものは墨の枠、今の図だけ塗る（右上タブと同じ合図） */
+.masw{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);border-top:0}
+.masw button{appearance:none;background:var(--bg);color:var(--ink);border:0;cursor:pointer;
+font-family:var(--sans);min-height:58px;padding:10px 12px;text-align:left;line-height:1.6;
+display:flex;align-items:center;gap:11px;transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+.masw button+button{border-left:1px solid var(--line)}
+.masw button::before{content:"";width:6px;height:6px;border:1px solid currentColor;flex:none}
+.masw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.masw button[aria-pressed="true"]::before{background:currentColor}
+.masw .n{font-size:10px;letter-spacing:.18em;display:block}
+.masw .v{font-family:var(--serif);font-size:15px;letter-spacing:.04em;display:block;white-space:nowrap}
+.masw button:active{transform:scale(.98)}
+.manote{font-size:11.5px;line-height:2;margin:16px 0 0;max-width:38em}
+/* フッターの小さな印：目録の行ごとに顔は繰り返さない。印は一葉の終わりに一つだけ */
+.mark{display:inline-flex;width:66px;height:22px;border:1px solid var(--ink);overflow:hidden;vertical-align:middle}
+.mark i{flex:1;background:var(--ink)}.mark u{flex:1;background:var(--bg);text-decoration:none}
+.mark img{width:17%;height:100%;object-fit:cover;object-position:56% 20%;border:0;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+@media(hover:hover) and (pointer:fine){
+ .masw button:not([aria-pressed="true"]):hover{background:#F0F0EE}
+ .mafig .foot a:hover{background:var(--ink);color:var(--bg)}
+ .mafig .foot a:hover svg.arr{transform:translateX(4px)}}
+.masw button:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+.mafig .foot a:focus-visible{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){.mafig .voice,.mafig .form{transition:none}
+ .mafig.swap .voice,.mafig.swap .form{opacity:1;transform:none}.masw button:active{transform:none}}
+@media(max-width:760px){
+ .mafig{margin-top:4vh}
+ /* 図0だけ本文の幅を少し越え、図面枠の内側まで使う。枠の外へは出ない */
+ .mafig,.masw{margin-left:-5vw;margin-right:-5vw}
+ .mafig .head span{padding:11px 13px}.mafig .head .t{font-size:13.5px}.mafig .head .r{display:none}
+ .mafig .tri{grid-template-columns:1fr 72px 1fr;height:min(66svh,520px)}
+ .mafig .voice{padding:22px 16px}
+ .mafig .who{font-size:9px;letter-spacing:.2em;margin-bottom:3vh}
+ .mafig .say{font-size:18px;line-height:1.78}
+ .mafig .sub{font-size:11px;margin-top:3vh}
+ .mafig .form{padding:14px 10px}
+ .mafig .person .name{padding:9px 2px 10px}
+ .mafig .person .name b{font-size:12.5px;letter-spacing:.12em;padding-left:.12em}
+ .mafig .person .name small{display:none}
+ .mafig .foot{grid-template-columns:1fr 72px 1fr}
+ .mafig .foot .l{padding:11px 13px;font-size:9.5px;letter-spacing:.1em}
+ .mafig .foot a{padding:11px 13px;gap:8px}.mafig .foot a b{font-size:12.5px}
+ .mafig .foot a svg{display:none}
+ .masw{grid-template-columns:1fr 1fr}
+ .masw button{min-height:54px;padding:8px 13px}
+ .masw button:nth-child(3){border-left:0}
+ .masw button:nth-child(n+3){border-top:1px solid var(--line)}
+ .masw .v{font-size:14px}
+}
+</style>
+</head><body>
+<a class="skip" href="#main">本文へ</a>
+<header><nav aria-label="主要" style="display:contents"><a href="index.html" aria-current="page">Works</a><a href="wire-about.html">About</a></nav></header>
+<main id="main"><div class="cover"><p class="vert">希望や夢を掲げているのは、会社。一人の人間。</p>
+<h1>夢と、人の間に立つ。<span class="gap"></span><em>見えないものを、形にする。</em></h1>
+<p class="note">中島 歩夢。横浜を拠点とするデザイナー／開発者です。人は考え、判断する。AIは仕事を走らせる。その間に立って、掲げられたゴールと人を結び、画面や仕組みや場の形にしています。ここにあるのは、その仕事の実物です。画のあるものと、本番で動いているものだけを載せています。</p>
+<div class="dim"><span>間</span></div>
+<figure class="mafig" id="mafig">
+<div class="head"><span>図 0</span><span class="t">声と、形の間</span><span class="r">左 ― まだ言葉のまま　／　右 ― 動くもの</span></div>
+<div class="tri">
+<div class="voice"><p class="who" id="ma-who">まだ、言葉のまま</p><p class="say" id="ma-say">この汚れ、<br>どうすれば<br>いいか<br>分からない。</p><p class="sub" id="ma-sub">店舗も相談窓口もないのに、自分の靴をプロに見てもらう機会がない。</p></div>
+<div class="person"><img src="images/ayumu-20261221.jpg" alt="中島歩夢"><div class="name"><b>中島歩夢</b><small>デザイナー／開発者</small></div></div>
+<div class="form"><img id="ma-img" src="images/kw/dr-shin-top.png" alt="靴の汚れ診断の画面"></div>
+</div>
+<div class="foot"><span class="l" id="ma-state">言葉のまま、受け取る</span><span class="c" aria-hidden="true"></span><a id="ma-link" href="works/diagnosis.html"><span><b id="ma-work">靴の汚れ診断</b><br><span id="ma-st">本番稼働</span></span><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></a></div>
+</figure>
+<div class="masw" role="group" aria-label="図0の案件を切り替える">
+<button type="button" data-i="0" aria-pressed="true"><span><span class="n">図 2</span><span class="v">靴の汚れ診断</span></span></button>
+<button type="button" data-i="1" aria-pressed="false"><span><span class="n">図 1</span><span class="v">Tamary</span></span></button>
+<button type="button" data-i="2" aria-pressed="false"><span><span class="n">図 7</span><span class="v">在庫一元管理</span></span></button>
+<button type="button" data-i="3" aria-pressed="false"><span><span class="n">図 16</span><span class="v">まるっと岩手</span></span></button>
+</div>
+<p class="manote">案件が替わっても、真ん中だけは動きません。まだ言葉のままの夢と、動くもの。その二つは直接くっつかず、いつも間に同じ人がいます。</p>
+
+<div class="titleblock"><div><b>図名</b><span>中島 歩夢 ― 十六図・四部</span></div>
+<div><b>対象</b><span>顧客の画面／業務の仕組み／運用と導入／場の設計</span></div>
+<div><b>縮尺</b><span>実寸 ― 画面は切り抜かず、全体を示す</span></div>
+<div><b>色</b><span>図面は墨一色。色は作品に委ねる</span></div><div><b>備考</b><span>構想・設計段階で画の無いものは載せない。架空データは注釈に明記する</span></div></div>
+<p class="toindex"><a class="ref" href="#index"><span class="k">参照</span><span class="v">図面目録</span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a></p></div>
+<section class="index" id="index"><h2>図 面 目 録</h2><p class="how">十六図はここで一望できます。その仕事で何を決めたかの一行と小図で選び、本文と画面の全体は各図の一葉で読んでください。仕事の背景は、各図の「この仕事の話」にあります。</p><h3><span style="margin:0">第一部</span><b>顧客の画面</b><span>図 1 ― 5</span></h3><div class="ledger"><a href="works/tamary.html" aria-label="図 1 Tamaryの詳細を見る"><span class="thumb"><img src="assets/selected-work/tamary-figma-home.png" alt="" loading="lazy"></span><span class="tx"><span class="no">図 1　スマホUI／会員証</span><span class="nm">Tamary</span><span class="jd">会員証を出す時間と、特典を探す時間を、同じ画面で競わせない。</span><span class="st">Figma／プロトタイプ</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/diagnosis.html" aria-label="図 2 靴の汚れ診断の詳細を見る"><span class="thumb"><img src="images/kw/dr-shin-top.png" alt="" loading="lazy"></span><span class="tx"><span class="no">図 2　診断UI／靴のケア</span><span class="nm">靴の汚れ診断</span><span class="jd">商品名の前に、「これは落とせるか」から入る。</span><span class="st">本番稼働／動作動画 2026.09.04</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/drshin.html" aria-label="図 3 Dr.SHIN相談室の詳細を見る"><span class="thumb"><img src="assets/drshin-public.jpg" alt="" loading="lazy"></span><span class="tx"><span class="no">図 3　AI問い合わせ／シューケア相談</span><span class="nm">Dr.SHIN相談室</span><span class="jd">答えられる質問と、答えられない質問を、入口で分ける。</span><span class="st">本番稼働／公開画面 2026.12.21</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/storefront.html" aria-label="図 4 KicksWrap 商品ページ改善の詳細を見る"><span class="thumb"><img src="assets/selected-work/storefront-comparison-live-20261013.jpg" alt="" loading="lazy"></span><span class="tx"><span class="no">図 4　情報設計／商品ページ</span><span class="nm">KicksWrap 商品ページ改善</span><span class="jd">人にも、検索とAIにも、同じ構造で伝える。</span><span class="st">公開画面 2026.10.13／本番反映</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/product-photos.html" aria-label="図 5 商品画像作成の詳細を見る"><span class="thumb"><img src="images/kw/product-keeper.webp" alt="" loading="lazy"></span><span class="tx"><span class="no">図 5　グラフィック／商品画像</span><span class="nm">商品画像作成</span><span class="jd">一枚の上手さより、増えても崩れない決まりを作る。</span><span class="st">2024–／EC・Amazon両対応</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a></div><h3><span style="margin:0">第二部</span><b>業務の仕組み</b><span>図 6 ― 11</span></h3><div class="ledger"><a href="works/wholesale.html" aria-label="図 6 KicksWrap 卸受注の詳細を見る"><span class="thumb"><img src="assets/selected-work/wholesale-orders-mock-20261013.jpg" alt="" loading="lazy"></span><span class="tx"><span class="no">図 6　業務UI／卸受注</span><span class="nm">KicksWrap 卸受注</span><span class="jd">注文の状態ではなく、次にすべきことが見える画面にする。</span><span class="st">UIモック（架空データ） 2026.10.13</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/inventory.html" aria-label="図 7 KicksWrap 在庫一元管理の詳細を見る"><span class="thumb"><img src="assets/inventory-demo.png" alt="" loading="lazy"></span><span class="tx"><span class="no">図 7　業務UI／在庫・補充</span><span class="nm">KicksWrap 在庫一元管理</span><span class="jd">在庫の数より、その数がいつ・どこから来たかを見せる。</span><span class="st">本番稼働／架空データ 2026.12.21</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/cs.html" aria-label="図 8 KicksWrap CSの詳細を見る"><span class="thumb"><img src="assets/brain-cs-inbox-synthetic.jpg" alt="" loading="lazy"></span><span class="tx"><span class="no">図 8　業務UI／問い合わせ対応</span><span class="nm">KicksWrap CS</span><span class="jd">AIに任せる判断と、人が持つ判断を、画面で分ける。</span><span class="st">Brain内UI／架空データ 2026.12.21</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/brain.html" aria-label="図 9 AI Brainの詳細を見る"><span class="thumb"><img src="assets/selected-work/brain-dashboard-mock-20261022.jpg" alt="" loading="lazy"></span><span class="tx"><span class="no">図 9　情報設計／知識基盤</span><span class="nm">AI Brain</span><span class="jd">知識を貯める場所ではなく、使う場所につながる形にする。</span><span class="st">UIモック 2026.10.22／ワイヤーフレーム 2026.11.16</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/asklayer.html" aria-label="図 10 KicksWrap 自作AskLayerの詳細を見る"><span class="thumb"><img src="assets/asklayer-dev-synthetic-response.png" alt="" loading="lazy"></span><span class="tx"><span class="no">図 10　業務UI／顧客アンケート</span><span class="nm">KicksWrap 自作AskLayer</span><span class="jd">顧客の声を、借りた仕組みの外へ出さない。</span><span class="st">本店配備済み・配信OFF</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/analytics.html" aria-label="図 11 売上分析の詳細を見る"><span class="thumb"><img src="images/diagrams/dashboard.svg" alt="" loading="lazy"></span><span class="tx"><span class="no">図 11　情報設計／売上分析</span><span class="nm">売上分析</span><span class="jd">数字を並べるより、優先度を決められる切り口を置く。</span><span class="st">図解／スプレッドシート</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a></div><h3><span style="margin:0">第三部</span><b>運用と導入</b><span>図 12 ― 14</span></h3><div class="ledger"><a href="works/shiftai.html" aria-label="図 12 SHIFT AIの詳細を見る"><span class="thumb"><img src="assets/selected-work/broadcast-screen-recreated-20261012.png" alt="" loading="lazy"></span><span class="tx"><span class="no">図 12　運用UI／告知配信</span><span class="nm">SHIFT AI</span><span class="jd">作る工程と、承認する工程を混ぜない。</span><span class="st">再現画面（架空データ） 2026.10.12</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/sagyo-hisho.html" aria-label="図 13 作業秘書の詳細を見る"><span class="thumb"><img src="images/diagrams/sagyo-hisho.svg" alt="" loading="lazy"></span><span class="tx"><span class="no">図 13　運用設計／告知運用</span><span class="nm">作業秘書</span><span class="jd">作業を自動化する前に、作業の決まりを資産にする。</span><span class="st">図解／守秘案件</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/ai-intro.html" aria-label="図 14 AI導入支援の詳細を見る"><span class="thumb"><img src="images/diagrams/ai-intro-cover.png" alt="" loading="lazy"></span><span class="tx"><span class="no">図 14　教育／勉強会</span><span class="nm">AI導入支援</span><span class="jd">怖さを取る順番から、資料を設計する。</span><span class="st">勉強会資料 基礎編25枚</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a></div><h3><span style="margin:0">第四部</span><b>場の設計</b><span>図 15 ― 16</span></h3><div class="ledger"><a href="works/yamaguchi.html" aria-label="図 15 ふくふく山口の詳細を見る"><span class="thumb"><img src="images/yamaguchi/kv.png" alt="" loading="lazy"></span><span class="tx"><span class="no">図 15　場の設計／イベント</span><span class="nm">ふくふく山口</span><span class="jd">土地の魅力を、説明ではなく音の熱量で伝える。</span><span class="st">KITTE丸の内 2025／来場者6,000名超</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a><a href="works/iwate.html" aria-label="図 16 まるっと岩手の詳細を見る"><span class="thumb"><img src="images/iwate/kv.png" alt="" loading="lazy"></span><span class="tx"><span class="no">図 16　場の設計／イベント</span><span class="nm">まるっと岩手</span><span class="jd">物産展に写真展を重ね、素通りされる土地に顔を作る。</span><span class="st">KITTE丸の内／物産展×写真展</span></span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a></div></section>
+<p class="more"><a class="ref" href="wire-about.html"><span class="k">参照</span><span class="v">About</span><span class="go"><svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg></span></a></p><footer><span>夢と、人の間に立つ</span><span class="mark" aria-hidden="true"><i></i><img src="images/ayumu-20261221.jpg" alt=""><u></u></span><span>縮尺 ― 実寸</span></footer></main>
+<script>
+(function(){
+var D=[
+{who:"まだ、言葉のまま",say:"この汚れ、<br>どうすれば<br>いいか<br>分からない。",sub:"店舗も相談窓口もないのに、自分の靴をプロに見てもらう機会がない。",img:"images/kw/dr-shin-top.png",alt:"靴の汚れ診断の画面",work:"靴の汚れ診断",st:"本番稼働",href:"works/diagnosis.html",state:"言葉のまま、受け取る"},
+{who:"お店の声",say:"うちさ、ポイント<br>アプリみたいなの<br>やりたいんだけど。",sub:"今のレジは、そのまま使いたい。",img:"assets/selected-work/tamary-figma-home.png",alt:"Tamary 会員ホーム",work:"Tamary",st:"会員証",href:"works/tamary.html",state:"言葉のまま、受け取る"},
+{who:"会社の側",say:"借りた仕組みは、<br>高い。<br>データも、<br>出てこない。",sub:"契約を続けるほど、自分たちのことが分からなくなる。",img:"assets/inventory-demo.png",alt:"在庫一元管理の画面",work:"在庫一元管理",st:"本番稼働",href:"works/inventory.html",state:"言葉のまま、受け取る"},
+{who:"土地の側",say:"いい土地なのに、<br>素通りされる。",sub:"",img:"images/iwate/kv.png",alt:"まるっと岩手",work:"まるっと岩手",st:"物産展×写真展",href:"works/iwate.html",state:"言葉のまま、受け取る"}
+];
+D.forEach(function(d){var i=new Image();i.src=d.img});
+var fig=document.getElementById("mafig"),btns=[].slice.call(document.querySelectorAll(".masw button"));
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,cur=0,busy=false;
+function put(d){
+ document.getElementById("ma-who").textContent=d.who;
+ document.getElementById("ma-say").innerHTML=d.say;
+ document.getElementById("ma-sub").textContent=d.sub;
+ var im=document.getElementById("ma-img");im.src=d.img;im.alt=d.alt;
+ document.getElementById("ma-work").textContent=d.work;
+ document.getElementById("ma-st").textContent=d.st;
+ document.getElementById("ma-link").href=d.href;
+ document.getElementById("ma-state").textContent=d.state;
+}
+btns.forEach(function(b){b.addEventListener("click",function(){
+ var i=+b.dataset.i;if(i===cur||busy)return;cur=i;
+ btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+ if(reduced){put(D[i]);return}
+ busy=true;fig.classList.add("swap");
+ setTimeout(function(){put(D[i]);fig.classList.remove("swap");busy=false},190);
+})});
+})();
+</script>
+</body></html>
