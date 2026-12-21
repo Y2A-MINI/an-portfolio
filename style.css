@@ -1,0 +1,199 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Noto+Sans+JP:wght@400;500&display=swap");
+:root{--bg:#FBFBFA;--ink:#050505;--line:#D7D7D7;--ease:cubic-bezier(.16,1,.3,1);
+--serif:"Shippori Mincho","Hiragino Mincho ProN",serif;--sans:"Noto Sans JP",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.9;font-size:15px;font-variant-numeric:tabular-nums}
+::selection{background:#050505;color:#FBFBFA}
+a{color:inherit;text-underline-offset:5px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(5,5,5,.12)}
+:focus-visible{outline:2px solid #050505;outline-offset:3px}
+svg.arr{width:20px;height:12px;flex:none;transition:transform 180ms var(--ease)}
+/* 操作部品は図面の言葉で：表のセル、検図の四角、見出し札。角丸・カプセル・影は使わない。
+   押せるものは必ず墨の枠を持ち、触れると墨に反転する（これが唯一の合図） */
+.skip{position:fixed;top:14px;left:14px;z-index:10;background:var(--bg);border:1px solid var(--ink);
+padding:0 20px;min-height:48px;display:flex;align-items:center;font-size:12px;letter-spacing:.14em;
+text-decoration:none;transform:translateY(-220%)}
+.skip:focus{transform:none}
+.ref{display:inline-flex;align-items:stretch;min-height:52px;border:1px solid var(--ink);background:var(--bg);
+text-decoration:none;transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+.ref .k{display:flex;align-items:center;padding:0 14px 0 17px;border-right:1px solid var(--line);
+font-size:11px;letter-spacing:.3em}
+.ref .v{display:flex;align-items:center;padding:0 24px;font-family:var(--serif);font-size:17px;letter-spacing:.06em;line-height:1.4}
+.ref .go{display:flex;align-items:center;padding:0 18px;border-left:1px solid var(--line)}
+.ref:active{transform:scale(.98)}
+/* 図面枠：ページそのものが一葉。内側の余白は飾りではなく、この設計の最初の判断 */
+body::before{content:"";position:fixed;inset:14px;border:1px solid var(--ink);pointer-events:none;z-index:5}
+header{position:fixed;top:14px;right:14px;z-index:6;display:flex;background:var(--bg);border-left:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+header a{display:flex;align-items:center;gap:11px;min-height:48px;text-decoration:none;font-size:12px;
+letter-spacing:.14em;padding:0 26px;line-height:1;
+transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+header a+a{border-left:1px solid var(--line)}
+/* 検図欄の四角：今いる葉だけ塗る */
+header a::before{content:"";width:6px;height:6px;border:1px solid currentColor;flex:none}
+header a[aria-current="page"]::before{background:currentColor}
+header a:active{transform:scale(.97)}
+main{padding:0 7vw 0}
+h1,h2,.dec{font-family:var(--serif);font-weight:500}
+p{max-width:36em;margin:0 0 1em}
+.small{font-size:11px;letter-spacing:.06em;line-height:2}
+.vert{writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.42em}
+/* ---- 表紙 ---- */
+.cover{min-height:100svh;position:relative;padding-top:16vh}
+.cover .vert{position:absolute;right:-2vw;top:12vh;font-size:15px;height:62vh}
+.cover h1{font-size:clamp(44px,8.2vw,118px);line-height:1.28;letter-spacing:.01em;margin:0}
+.cover h1 .gap{display:block;height:.9em}
+.cover h1 em{font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:.06em}
+.cover .note{margin-top:9vh;max-width:24em;font-size:13px}
+/* 寸法線：余白そのものを測って見せる */
+.dim{position:relative;border-top:1px solid var(--ink);margin:10vh 0 0;height:0}
+.dim::before,.dim::after{content:"";position:absolute;top:-6px;width:1px;height:12px;background:var(--ink)}
+.dim::before{left:0}.dim::after{right:0}
+.dim span{position:absolute;top:-.9em;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 18px;font-size:11px;letter-spacing:.2em;white-space:nowrap}
+/* 表題欄：図面の右下に置く、あの表 */
+.titleblock{margin:12vh 0 0 auto;width:min(430px,100%);border:1px solid var(--ink);font-size:11px}
+.titleblock div{display:grid;grid-template-columns:7em 1fr;border-bottom:1px solid var(--line)}
+.titleblock div:last-child{border:0}
+.titleblock b{font-weight:400;letter-spacing:.3em;padding:9px 14px;border-right:1px solid var(--line)}
+.titleblock span{padding:9px 14px}
+/* ---- 図面目録 ---- */
+.index{margin:22vh 0 0}
+.index h2,.sec{font-size:13px;font-family:var(--sans);letter-spacing:.5em;font-weight:500;margin:0 0 34px}
+.index a{display:grid;grid-template-columns:4em 1fr auto 64px;gap:3vw;align-items:center;
+padding:0 0 0 2px;min-height:76px;border-top:1px solid var(--line);text-decoration:none;
+transition:background-color 160ms ease}
+.index .go{align-self:stretch;display:flex;align-items:center;justify-content:center;
+border-left:1px solid var(--line);transition:background-color 160ms ease,color 160ms ease}
+.index a:active .go{background:var(--ink);color:var(--bg)}
+.index a:last-child{border-bottom:1px solid var(--line)}
+.index .no{font-size:11px;letter-spacing:.15em}
+.index .nm{font-family:var(--serif);font-size:clamp(20px,3vw,34px);line-height:1.4}
+.index .st{font-size:11px;text-align:right}
+/* ---- 一葉ずつ。余白のリズムは均等にしない ---- */
+.sheet{position:relative;margin-top:20vh}
+.sheet:nth-of-type(odd){margin-top:15vh}
+.sheet .vert{position:absolute;top:0;font-size:12px;color:var(--ink)}
+.sheet.l .vert{left:-4.5vw}.sheet.r .vert{right:-4.5vw}
+.dec{font-size:clamp(28px,4.2vw,58px);line-height:1.5;letter-spacing:.01em;margin:0 0 8vh;max-width:13em}
+.sheet.r .dec{margin-left:auto}
+figure{margin:0}
+img,video{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+figcaption{font-size:11px;letter-spacing:.05em;margin-top:12px;display:flex;gap:2em;flex-wrap:wrap}
+figcaption .px{margin-left:auto;letter-spacing:.15em}
+.portrait{max-width:360px}.mid{max-width:78%}.off{margin-left:22%}.off2{margin-left:12%}
+.sheet .meta{display:grid;grid-template-columns:repeat(3,auto);gap:0;width:fit-content;
+border:1px solid var(--ink);font-size:11px;margin-bottom:6vh}
+.sheet .meta span{padding:8px 18px}.sheet .meta span+span{border-left:1px solid var(--line)}
+.sheet.r .meta{margin-left:auto}
+.more{margin-top:6vh;max-width:none}
+/* 画面の見出し札：下の罫に食い込ませ、押せる画面であることを札で示す */
+.shot{position:relative;display:block;text-decoration:none}
+.shot img{transition:border-color 160ms ease}
+.shot .tag{position:absolute;right:0;bottom:0;transform:translateY(50%);display:flex;align-items:stretch;
+min-height:42px;border:1px solid var(--ink);background:var(--bg);font-size:11px;letter-spacing:.14em;line-height:1;
+transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+.shot .tag span{display:flex;align-items:center;padding:0 16px}
+.shot .tag .go{display:flex;align-items:center;padding:0 14px;border-left:1px solid var(--line)}
+.shot:active .tag{transform:translateY(50%) scale(.97)}
+figure.linked figcaption{margin-top:36px}
+/* 部：15図を4つの束に分ける。目録も本文も同じ分け方で、数が増えても迷子にならない */
+.index h3{display:flex;align-items:baseline;gap:2em;margin:9vh 0 18px;font-size:11px;letter-spacing:.3em;font-weight:500}
+.index h3:first-of-type{margin-top:0}
+.index h3 b{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:.08em}
+.index h3 span{margin-left:auto;letter-spacing:.15em}
+.part{margin-top:30vh;border-top:1px solid var(--ink);padding-top:22px;display:flex;align-items:baseline;gap:3vw}
+.part .k{font-size:11px;letter-spacing:.4em}
+.part h2{font-size:clamp(26px,3.6vw,46px);margin:0;letter-spacing:.04em}
+.part .n{margin-left:auto;font-size:11px;letter-spacing:.2em;white-space:nowrap}
+.part+.sheet{margin-top:12vh}
+/* 画像待ちの枠：無い画面を作らない。図枠と寸法線と理由だけを置く */
+.wait{border:1px solid var(--ink);min-height:340px;position:relative;display:flex;flex-direction:column;
+justify-content:center;padding:8vh 7vw;background:var(--bg)}
+.wait::before,.wait::after{content:"";position:absolute;left:7vw;right:7vw;height:1px;background:var(--line)}
+.wait::before{top:34px}.wait::after{bottom:34px}
+.wait .k{font-size:11px;letter-spacing:.5em;margin:0 0 18px}
+.wait .t{font-family:var(--serif);font-size:clamp(24px,3.2vw,40px);line-height:1.6;margin:0;max-width:14em}
+.wait .d{font-size:12px;margin:22px 0 0;max-width:32em}
+.shot .wait{transition:background-color 160ms ease}
+@media(hover:hover) and (pointer:fine){.shot:hover .wait{background:#F0F0EE}}
+.poster{max-width:520px}.square{max-width:500px}
+/* ---- 詳細 ---- */
+.lead{padding:18vh 0 6vh;position:relative}
+.lead h1{font-size:clamp(34px,5.6vw,76px);line-height:1.5;margin:0;max-width:12em}
+h2.sec{margin-top:20vh}
+.diagram{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:10em 1fr 1fr;gap:4vw;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row b{font-family:var(--serif);font-weight:500;font-size:22px}
+.stack figure{margin-top:14vh}.stack figure:first-child{margin-top:0}
+footer{margin:26vh 0 0;padding:26px 0 60px;border-top:1px solid var(--ink);
+display:flex;justify-content:space-between;gap:4vw;font-size:11px;letter-spacing:.15em}
+@media(hover:hover) and (pointer:fine){
+header a:hover,.ref:hover{background:var(--ink);color:var(--bg)}
+.ref:hover .k,.ref:hover .go,.shot:hover .tag .go{border-color:#454543}
+.ref:hover svg.arr,.index a:hover svg.arr,.shot:hover svg.arr{transform:translateX(4px)}
+.ref.back:hover svg.arr{transform:translateX(-4px)}
+.index a:hover{background:#F0F0EE}
+.index a:hover .go{background:var(--ink);color:var(--bg)}
+.index a:hover .nm{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.shot:hover img{border-color:var(--ink)}
+.shot:hover .tag{background:var(--ink);color:var(--bg)}}
+/* キーボードでも触れたときと同じ反転（輪郭だけに頼らない） */
+header a:focus-visible,.ref:focus-visible{background:var(--ink);color:var(--bg)}
+.index a:focus-visible{background:#F0F0EE}.index a:focus-visible .go{background:var(--ink);color:var(--bg)}
+.shot:focus-visible img{border-color:var(--ink)}.shot:focus-visible .tag{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+a,svg.arr,.shot .tag{transition:background-color 120ms ease,color 120ms ease!important}
+a:hover svg.arr,a:focus-visible svg.arr{transform:none!important}
+.ref:active,header a:active{transform:none}.shot:active .tag{transform:translateY(50%)}}
+@media(max-width:760px){body::before{inset:8px}header{top:8px;right:8px}main{padding:0 8vw}
+.cover .vert{right:-4vw}.sheet .vert{display:none}.mid{max-width:100%}.off,.off2{margin-left:0}
+.row{grid-template-columns:1fr;gap:2px}.index a{grid-template-columns:3em 1fr 48px;gap:4vw;min-height:68px}.index .st{display:none}
+.ref .v{padding:0 18px}.ref .go{padding:0 14px}header a{padding:0 20px}
+.sheet,.sheet:nth-of-type(odd){margin-top:14vh}.part{margin-top:20vh}.portrait{max-width:82%}.wait{min-height:260px;padding:7vh 8vw}}
+/* ---- トップは表紙と目録だけ。案件の本文は詳細の一葉で読む ---- */
+.cover{min-height:auto;padding-top:13vh}
+.cover .note{margin-top:6vh}.dim{margin-top:6vh}.titleblock{margin-top:7vh}
+.cover .toindex{margin-top:5vh}
+.index{margin-top:14vh;scroll-margin-top:70px}
+.index .how{font-size:12px;margin:-14px 0 4vh;max-width:34em}
+.index h3{margin:7vh 0 0;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.index h3:first-of-type{margin-top:0}
+/* 目録は図面の台帳。二列の罫の中に、図番・小図・判断一行を置く。カードにはしない */
+.ledger{display:grid;grid-template-columns:1fr 1fr;column-gap:4vw}
+.index .ledger a{display:grid;grid-template-columns:132px 1fr 44px;gap:20px;align-items:center;
+min-height:0;padding:18px 0 18px 2px;border-top:0;border-bottom:1px solid var(--line)}
+.index .ledger a:last-child{border-bottom:1px solid var(--line)}
+/* 小図：切り抜かない。図枠の中で全体を縮尺表示する（contain） */
+.thumb{width:132px;height:96px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:border-color 160ms ease}
+.thumb img{width:100%;height:100%;object-fit:contain;border:0;background:transparent}
+.thumb.waiting{background:var(--bg);border-color:var(--ink);font-size:10px;letter-spacing:.35em;text-align:center;line-height:2;padding:6px}
+.index .tx{min-width:0}
+.index .no{display:block;font-size:10px;letter-spacing:.18em;margin-bottom:5px}
+.index .nm{display:block;font-size:19px;line-height:1.45}
+.index .jd{display:block;font-size:12px;line-height:1.8;margin-top:6px}
+.index .st{display:block;font-size:10px;letter-spacing:.06em;margin-top:7px;text-align:left}
+.index .ledger .go{align-self:stretch;min-height:96px}
+.index a:active{transform:scale(.995)}
+/* 詳細の送り：前の図／目録／次の図を一枚の表に */
+.pager{display:grid;grid-template-columns:1fr auto 1fr;border:1px solid var(--ink);margin-top:12vh}
+.pager a{display:flex;flex-direction:column;gap:4px;padding:20px 22px;text-decoration:none;min-height:96px;justify-content:center;
+transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+.pager a+a{border-left:1px solid var(--line)}
+.pager .k{font-size:10px;letter-spacing:.3em}
+.pager .v{font-family:var(--serif);font-size:18px;line-height:1.5}
+.pager .next{text-align:right;align-items:flex-end}
+.pager .home{align-items:center;text-align:center}
+.pager a:active{transform:scale(.99)}
+.pager .none{padding:20px 22px;min-height:96px;display:flex;align-items:center;font-size:10px;letter-spacing:.3em}
+.pager .none+.home{border-left:1px solid var(--line)}
+@media(hover:hover) and (pointer:fine){
+.index .ledger a:hover .thumb{border-color:var(--ink)}
+.pager a:hover{background:var(--ink);color:var(--bg)}}
+.index .ledger a:focus-visible .thumb{border-color:var(--ink)}
+.pager a:focus-visible{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.ledger{grid-template-columns:1fr}}
+@media(max-width:760px){
+.index .ledger a{grid-template-columns:96px 1fr 40px;gap:16px;padding:16px 0 16px 2px}
+.thumb{width:96px;height:76px}.index .ledger .go{min-height:76px}
+.index .st{display:block}.index .nm{font-size:17px}
+.pager{grid-template-columns:1fr}.pager a+a,.pager .none+.home{border-left:0;border-top:1px solid var(--line)}
+.pager .next{text-align:left;align-items:flex-start}.pager a,.pager .none{min-height:72px}}
