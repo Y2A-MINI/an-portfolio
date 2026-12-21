@@ -322,14 +322,17 @@ opacity:1;transform:none;clip-path:none;transition:none}html{scroll-behavior:aut
    左に題字、右に円形の顔写真と名前、下に中央寄せの肩書きと順序。
    円は図面の中で唯一の曲線。寸法線と罫はそのまま残し、影・装飾は足さない */
 .profile{padding-top:15vh}
-.profile .head{display:grid;grid-template-columns:1fr auto;gap:6vw;align-items:center}
+/* PCでは全幅に広げない。題字と顔写真を一つの構図として中央に置く（2026-12-21歩夢）。
+   提示画像の比率：題字と写真の間は題字一行の半分ほど、写真の下端と名前は題字の下線に揃える */
+.profile .head{display:grid;grid-template-columns:auto auto;justify-content:space-between;
+gap:64px;align-items:end;max-width:840px;margin:0 auto}
 .profile .eyebrow{font-family:var(--serif);font-size:15px;letter-spacing:.14em;border-left:1px solid var(--ink);
 padding-left:16px;line-height:1.6;margin:0 0 7vh}
 .profile h1{font-size:clamp(42px,5.4vw,76px);line-height:1.24;letter-spacing:.01em;margin:0}
 .profile h1 .gap{display:block;height:.32em}
 .profile h1 em{font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:.06em}
 .profile figure{margin:0;text-align:center}
-.profile figure img{width:min(200px,24vw);aspect-ratio:1;object-fit:cover;border-radius:50%;
+.profile figure img{width:min(220px,26vw);aspect-ratio:1;object-fit:cover;border-radius:50%;
 border:1px solid var(--line);display:block;object-position:50% 28%}
 .profile figcaption{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.12em;margin-top:20px}
 .profile .intro{text-align:center;margin-top:9vh}
@@ -338,7 +341,7 @@ border:1px solid var(--line);display:block;object-position:50% 28%}
 .profile .seq{font-weight:600;font-family:var(--serif);font-size:17px;letter-spacing:.04em;
 margin-top:3.2vh!important;max-width:none!important}
 .profile .creed{margin-top:1.2vh!important;font-size:14px;line-height:2}
-@media(max-width:760px){.profile{padding-top:12vh}.profile .head{gap:5vw}
+@media(max-width:760px){.profile{padding-top:12vh}.profile .head{gap:5vw;max-width:none;align-items:center}
 .profile .eyebrow{font-size:12px;margin-bottom:5vh;padding-left:12px}
 .profile h1{font-size:7.4vw}.profile figure img{width:29vw}
 .profile figcaption{font-size:16px;margin-top:12px}
