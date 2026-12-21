@@ -244,6 +244,38 @@ transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ea
 .node:focus-visible,.fnav button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.stage figure.on{animation:none}.node:active,.fnav button:active{transform:none}}
 @media(max-width:760px){.flow{padding:20px 16px 4px}.node{flex-basis:128px}.edge{flex-basis:70px}}
+
+/* ---- この仕事の話：記録にある課題と決定を、図面の中の会話として置く ---- */
+.story{max-width:820px;margin:0 auto}
+.story .how{border:1px solid var(--ink);padding:18px 22px;font-size:12px;line-height:2;margin:6vh 0 0;max-width:none}
+.story .how b{font-weight:400;letter-spacing:.3em;display:block;font-size:11px;margin-bottom:6px}
+.scene{margin-top:11vh}
+.scene>h2{display:flex;align-items:baseline;gap:18px;font-size:13px;letter-spacing:.14em;font-weight:400;
+font-family:var(--sans);border-top:1px solid var(--ink);padding-top:14px;margin:0 0 5vh}
+.scene>h2 b{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.04em}
+.scene>h2 span{margin-left:auto;font-size:11px;letter-spacing:.2em}
+.msg{display:flex;flex-direction:column;margin:0 0 18px;max-width:78%}
+.msg .who{font-size:10px;letter-spacing:.3em;margin-bottom:7px}
+.msg .bub{border:1px solid var(--ink);padding:16px 20px;font-size:15px;line-height:1.95;background:var(--bg)}
+.msg.client{align-items:flex-start}
+.msg.an{align-items:flex-end;margin-left:auto}
+.msg.an .bub{background:var(--ink);color:var(--bg)}
+/* 吹き出しの尾は図面の引き出し線。角丸は使わない */
+.msg .bub{position:relative}
+.msg.client .bub::before{content:"";position:absolute;left:-14px;top:18px;width:14px;border-top:1px solid var(--ink)}
+.msg.an .bub::before{content:"";position:absolute;right:-14px;top:18px;width:14px;border-top:1px solid var(--ink)}
+.decided{display:grid;grid-template-columns:7em 1fr;border:1px solid var(--ink);margin:5vh 0 0;font-size:13px}
+.decided b{font-weight:400;letter-spacing:.2em;padding:14px 16px;border-right:1px solid var(--line);font-size:11px}
+.decided span{padding:14px 20px;font-family:var(--serif);font-size:17px;line-height:1.7}
+.story figure{margin:5vh auto 0;max-width:440px}
+.story .end{margin-top:11vh;border-top:1px solid var(--ink);padding-top:18px;font-size:12px;line-height:2}
+/* スクロールで会話が増える。動きは opacity と transform だけ、既存の --ease を使う。
+   JSが無いとき・動きを減らす設定では、最初から全部見える */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity 420ms var(--ease),transform 420ms var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:760px){.msg{max-width:88%}.scene>h2 b{font-size:21px}.decided{grid-template-columns:1fr}
+.decided b{border-right:0;border-bottom:1px solid var(--line)}}
 '''
 # 画像: 既存PF selected-work（最新掲載）を正とし、ファイル名の日付で新旧を判定。
 # (src, 注釈, 実寸, class) / videoは ("video", src, poster, 注釈)
@@ -409,6 +441,49 @@ def flow_html(slug,imgs):
   stage+=h.replace("<figure",'<figure class="on"',1) if k==0 and 'class=' not in h.split(">")[0] else (h.replace('class="','class="on ',1) if k==0 else h)
  return f'<h2 class="sec">{title} ― 触って確かめる</h2><div class="flow"><p class="fnote">{note} 札を押すと、その画面が下に全体で開きます。矢印の線は実際に移る関係、細い線は関係や過程です。</p><div class="nodes">{"".join(parts)}</div><div class="stage">{stage}</div><div class="fnav"><button type="button" class="fprev"></button><button type="button" class="fnext"></button><span class="pos" aria-live="polite"></span></div></div>'
 
+# この仕事の話。記録にある課題と決定だけを会話に組み直す。実際の発言の引用ではない。
+# (場面名, [(client/an, 台詞)], 決めたこと, 素材番号 or None)
+STORIES={
+"tamary":("紙のカードを、ひとつの会員証にするまで",[
+ ("出発点",[("client","会員の識別も、回数券や特典の確認も、来店のたびに迷わず扱えるようにしたいんです。"),
+   ("an","では、機能を並べる前に「来店した瞬間に何が要るか」から決めましょう。会員情報、特典、履歴、会員QR。この四つを、店舗で扱える一つの会員アプリにまとめます。")],
+  "会員情報・特典・履歴・会員QRを、ひとつの会員アプリに。",None),
+ ("レジは、入れ替えない",[("client","決済は今のレジがあります。そこまで作り替える話ではありません。"),
+   ("an","入れ替えません。既存のレジ決済と組み合わせて使う前提で設計します。ポイントと特典の状態の正はSquareに置いて、アプリの側に別の数字を正として立てない。数字が二つあると、どちらを信じるかで必ず迷います。")],
+  "残高の正はSquare。アプリは、それを読む側に立つ。",None),
+ ("画面は、二人分",[("client","お客さまの画面だけ作れば、済みますか。"),
+   ("an","済みません。来店の場面には、提示する人と、確かめる人がいます。お客さま向けの会員画面と、スタッフ向けの確認操作。その両方を設計して、情報の呼び方と順番を揃えます。片側だけ整えても、店頭で言葉が合いません。")],
+  "顧客の画面とスタッフの確認操作を、同じ情報設計で。",None),
+ ("急ぐ時間と、選ぶ時間",[("client","会員証も特典も履歴も、全部一画面に入れたいんです。"),
+   ("an","入ります。ただし、同じ重さでは置きません。会員証の提示は数秒で済ませたい。特典探しは、比べて選ぶ時間そのものに価値があります。急ぐものを上に固定し、選ぶものには下に広い面積を渡す。優先順位は機能の数ではなく、使う場面の時間で決めます。")],
+  "提示する／探す／確認する。時間で分ける。",0),
+ ("何で作るか",[("client","Webですか、アプリですか。"),
+   ("an","両方を見据えます。WebはNext.js、NativeはReact Native。認証はClerk、データはSupabase、レジとはSquare APIでつなぎます。画面はFigmaで詰めてから、実装の方針とレビュー、操作モックの動作確認までを担当します。"),
+   ("an","置き場所はCloudflare Workersに決めました。")],
+  "Next.js／React Native／Supabase／Clerk／Square API。",1),
+],"ここまでが、記録に残る課題と決定です。掲載しているのはFigmaと、会員体験を確認するためのプロトタイプで、本番公開を示すものではありません。QRや会員IDなどの識別情報は伏せています。"),
+}
+STORY_JS="""<script>
+(function(){var els=[].slice.call(document.querySelectorAll(".reveal"));
+if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},
+ {rootMargin:"0px 0px -12% 0px",threshold:.1});
+els.forEach(function(e){io.observe(e)})})();
+</script>"""
+def story_html(slug,w,i):
+ title,scenes,end=STORIES[slug]; imgs=w[8]; out=""
+ for k,(name,msgs,dec,im) in enumerate(scenes):
+  m="".join(f'<div class="msg {who} reveal"><span class="who">{"お 店" if who=="client" else "A N"}</span><div class="bub">{t}</div></div>' for who,t in msgs)
+  f=f'<div class="reveal">{fig(imgs[im])}</div>' if im is not None else ""
+  out+=f'<section class="scene"><h2 class="reveal"><span style="margin:0">場 面 {k+1}</span><b>{name}</b></h2>{m}{f}<div class="decided reveal"><b>決めたこと</b><span>{dec}</span></div></section>'
+ return f"""<script>document.documentElement.classList.add("js")</script><div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{w[1]}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">この仕事の話</span></p>
+ <h1>{title}</h1></div>
+ <div class="story"><p class="how"><b>読 み 方</b>記録に残る課題と決定を、打ち合わせの会話の形に組み直したものです。実際の発言の引用ではありません。記録に無い要望・日付・数字は足していません。下へ読むごとに、会話と「決めたこと」が増えていきます。</p>
+ {out}
+ <p class="end">{end}</p>
+ <p class="more">{ref(slug+".html","図 "+str(i+1)+"　"+w[1]+"の画面へ戻る",back=True)}</p></div>{STORY_JS}"""
+
 def page(title,body,root="",current="works"):
  return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="{root}style.css"></head><body>
 <a class="skip" href="#main">本文へ</a>
@@ -450,6 +525,7 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
  body=f'''<div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{n}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{st}</span></p>
  <h1>{dec}</h1></div>
  <h2 class="sec memo">設 計 の メ モ</h2><p style="font-size:16px">{why}</p><div class="diagram" style="margin-top:6vh">{d}</div>
+ {f'<p class="more">{ref(s+"-story.html","この仕事の話 ― 会話で追う")}</p>' if s in STORIES else ""}
  {flow_html(s,imgs)}
  <h2 class="sec">{"画 像 ― 待 ち" if all(x[0]=="wait" for x in imgs) else "画 面 ― 全 体"}</h2><div class="stack">{"".join(fig(x) for x in imgs)}</div>
  <p class="small" style="margin-top:8vh">画面と写真は切り抜かず、全体を示しています。実装UI・操作設計プロトタイプ・モック・再現画面・図解・架空データは、注釈にその旨を明記しています。</p>
@@ -467,5 +543,9 @@ about='''<div class="cover" style="min-height:auto"><p class="vert">Design the M
 <div class="row"><b>2023</b><span>エニグモ</span><span></span></div>
 <div class="row"><b>2024–</b><span>KicksWrap</span><span></span></div>
 <div class="row"><b>2025.12–</b><span>デザイン×AIコーディング</span><span></span></div></div>'''
+for i,w in enumerate(works):
+ if w[0] in STORIES: (R/"works"/f"{w[0]}-story.html").write_text(page(w[1]+" ― この仕事の話",story_html(w[0],w,i),"../"))
+stories="".join(f'<p class="more">{ref("works/"+w[0]+"-story.html","図 "+str(i+1)+"　"+w[1]+" ― この仕事の話")}</p>' for i,w in enumerate(works) if w[0] in STORIES)
+about+=f'<h2 class="sec">仕 事 の 話</h2><p>実績ごとに、課題がどう決まっていったかを会話の形で読めます。記録にある課題と決定の組み直しで、実際の発言の引用ではありません。</p>{stories}'
 (R/"about.html").write_text(page("About",about,current="about"))
-print("pages",2+len(works))
+print("pages",2+len(works)+len(STORIES))
