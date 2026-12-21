@@ -120,6 +120,8 @@ justify-content:center;padding:8vh 7vw;background:var(--bg)}
 .lead{padding:18vh 0 6vh;position:relative}
 .lead h1{font-size:clamp(34px,5.6vw,76px);line-height:1.5;margin:0;max-width:12em}
 h2.sec{margin-top:20vh}
+/* 設計のメモ：題字の直後に置く控えめな見出し。大きな空きは作らない */
+h2.sec.memo{margin-top:0;margin-bottom:26px}
 .diagram{border-top:1px solid var(--ink)}
 .row{display:grid;grid-template-columns:10em 1fr 1fr;gap:4vw;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .row b{font-family:var(--serif);font-weight:500;font-size:22px}
