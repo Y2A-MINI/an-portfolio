@@ -1,0 +1,7 @@
+
+.wirebar{border:1px dashed var(--ink);padding:10px 14px;font-size:12px;letter-spacing:.08em;margin:0 0 4vh;display:flex;gap:18px;flex-wrap:wrap}
+.wirebar b{font-weight:600}.wirebar a{text-decoration:underline;text-underline-offset:3px}
+.note-w{border-left:1px dashed var(--ink);padding:6px 0 6px 14px;margin:18px 0;font-size:12.5px;line-height:1.9;color:#555;max-width:34em}
+.note-w b{color:var(--ink);font-size:11px;letter-spacing:.2em;display:block}
+.theme{max-width:36em;margin:6vh 0}.theme p{line-height:2.1;margin:0 0 1.2em}
+.theme .small-note{font-size:13px;color:#555}
