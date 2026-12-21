@@ -4,6 +4,9 @@
    真ん中はAboutと同じ丸い顔写真。暗く背景のある写真を帯に伸ばさず、図面の中の円として置く。
    線は目録と同じ罫一本。締めの言葉は置かず、最後は文字だけの案件一覧。
    高さは中身なり（2026-12-21歩夢：上下の空白が目立つのでコンパクトに）。案件ひとつに一画面は使わない。 */
+/* 表紙の題字は二文で二行（2026-12-21歩夢）。長い二行目が13字なので、
+   本文86vwに収まる6.3vwに。元の8.2vwは短い題字用で、この文では「る。」が三行目に落ちた */
+.cover h1{font-size:clamp(36px,6.3vw,118px);white-space:nowrap}
 .between{margin-top:72px;display:grid;grid-template-columns:1fr 184px 1fr;position:relative}
 .between .cell{display:flex;align-items:center;min-width:0;
 border-top:1px solid var(--line);padding:88px 0}
@@ -51,6 +54,7 @@ border-left:1px solid var(--line);transition:background-color 160ms ease,color 1
 /* スマホ（2026-12-21歩夢：上下の余白をもう少し広げる。34px→52px）。
    393px幅で真ん中68px、左右は約147/154px。言葉は8字ほどで一行に収まり、
    横長画面の案件は約230px、縦長でも画230px＋余白で約370pxに収まる計算 */
+.cover h1{font-size:6.1vw}
 .between{grid-template-columns:1fr 68px 1.05fr;margin:52px -5vw 0}
 .between .cell{padding:52px 0}
 .between .say{padding-right:10px}
