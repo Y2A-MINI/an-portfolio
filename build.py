@@ -2,7 +2,7 @@
 # 世界観: 余白を測る図面。PF自体は一枚の設計図面で、各実績は図面目録に載る一葉。
 # 線・注釈・寸法は意味のあるものだけ（実際の余白、画像の実寸、画面の状態）。
 # 画像は一切切り抜かない。全体を原寸比率で見せ、文字と画面の緊張は配置で作る。
-import pathlib
+import pathlib,hashlib
 R=pathlib.Path(__file__).parent
 # 素材はリポジトリ内の既存 assets/ images/ media/ を相対パスで指す
 B="../"  # works/ の詳細ページから
@@ -554,7 +554,7 @@ els.forEach(function(e){io.observe(e)})})();
 </script>"""
 def story_html(slug,w,i):
  title,scenes,end=STORIES[slug]; imgs=w[8]; out=""
- face=f'<img class="av" src="../images/profile-face.jpg" alt="" loading="lazy">'
+ face=f'<img class="av" src="../images/ayumu-20261221.jpg" alt="" loading="lazy">'
  plate='<span class="av plate" aria-hidden="true">店</span>'
  for k,(name,msgs,dec,im) in enumerate(scenes):
   m=""
@@ -569,7 +569,7 @@ def story_html(slug,w,i):
   out+=f'<section class="scene"><h2 class="reveal"><span>{k+1:02d}</span><b>{name}</b><i></i></h2><div class="chat">{m}</div>{f}<div class="decided reveal"><b>決めたこと</b><span>{dec}</span></div></section>'
  cast='''<div class="cast reveal"><p class="k">P R O F I L E</p>
  <div class="person"><span class="plate" aria-hidden="true">店</span><b>お店</b><p>会員証と特典を、来店のたびに迷わず扱いたい。決済は今のレジのまま。</p></div>
- <div class="person"><img class="face" src="../images/profile-face.jpg" alt="中島 歩夢"><b>中島 歩夢</b><p>横浜を拠点とするデザイナー／開発者。余白を、設計する。</p></div></div>
+ <div class="person"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b><p>横浜を拠点とするデザイナー／開発者。余白を、設計する。</p></div></div>
  <figure class="hero wipe"><img src="../assets/selected-work/tamary-poster.jpg" alt="会員証のプロトタイプ。カード、チケット、履歴"><figcaption><span>Tamary ― 会員体験のプロトタイプ</span><span>Figma／プロトタイプ</span></figcaption></figure>'''
  return f"""<script>document.documentElement.classList.add("js")</script><div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{w[1]}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">この仕事の話</span></p>
  <h1>{title}</h1></div>
@@ -579,7 +579,7 @@ def story_html(slug,w,i):
  <p class="more">{ref(slug+".html","図 "+str(i+1)+"　"+w[1]+"の画面へ戻る",back=True)}</p></div>{STORY_JS}"""
 
 def page(title,body,root="",current="works"):
- return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="{root}style.css"></head><body>
+ return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="{root}style.css?v={hashlib.md5(CSS.encode()).hexdigest()[:8]}"></head><body>
 <a class="skip" href="#main">本文へ</a>
 <header><nav aria-label="主要" style="display:contents"><a href="{root}index.html"{' aria-current="page"' if current=="works" else ''}>Works</a><a href="{root}about.html"{' aria-current="page"' if current=="about" else ''}>About</a></nav></header>
 <main id="main">{body}<footer><span>余白は、空きではない</span><span>縮尺 ― 実寸</span></footer></main></body></html>'''
@@ -629,7 +629,7 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
 about='''<div class="profile"><div class="head"><div>
 <p class="eyebrow">Design the Margin</p>
 <h1>余白を、<span class="gap"></span><em>設計する。</em></h1></div>
-<figure><img src="images/profile-face.jpg" alt="中島 歩夢" width="591" height="591">
+<figure><img src="images/ayumu-20261221.jpg" alt="中島 歩夢" width="591" height="591">
 <figcaption>中島 歩夢</figcaption></figure></div>
 <div class="intro"><p class="role">横浜を拠点とするデザイナー／開発者</p>
 <p class="seq">Subject → Question → Structure → Margin → Action</p>
