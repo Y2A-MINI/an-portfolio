@@ -246,10 +246,9 @@ transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ea
 @media(max-width:760px){.flow{padding:20px 16px 4px}.node{flex-basis:128px}.edge{flex-basis:70px}}
 
 /* ---- この仕事の話：雑誌のクロストーク（2026-12-21歩夢、AH.H cross_talk_18参考）
-   PROFILEで二人を見せ、発言ごとに顔と名前、話の切れ目に大きな写真と小さな注釈。
-   会話面はベージュの帯。丸いアイコンの隣に、白い長方形の吹き出しと小さな尾。
-   左の人（お店）と右の人（AN）でアイコンの位置も入れ替える（2026-12-21歩夢スクショ）。
-   図面の罫と「決めたこと」は帯の外に残す ---- */
+   PROFILEで二人を見せ、あとは地続きの会話だけ。背景色・場面の見出し・まとめのセルは置かない
+   （2026-12-21歩夢）。丸いアイコンの隣に、罫で描いた長方形の吹き出しと小さな尾。
+   左の人（お店）と右の人（AN）でアイコンの位置も入れ替える。写真は会話の途中にそのまま入る ---- */
 .story{max-width:760px;margin:0 auto}
 .story .cast{display:grid;grid-template-columns:1fr 1fr;gap:7vw;margin:8vh 0 0}
 .story .cast .k{font-size:11px;letter-spacing:.34em;margin:0 0 4vh;grid-column:1/-1}
@@ -264,34 +263,25 @@ display:flex;align-items:center;justify-content:center;margin:0 auto;font-family
 .story .hero img,.story .shot img,.story .shot video{width:100%;display:block}
 .story .hero figcaption,.story .shot figcaption{font-size:11px;letter-spacing:.06em;margin-top:12px;
 display:flex;justify-content:space-between;gap:20px}
-.scene{margin-top:15vh}
-.scene>h2{margin:0 0 7vh;text-align:center;font-weight:400}
-.scene>h2 span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.34em;margin-bottom:18px}
-.scene>h2 b{font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);font-weight:500;letter-spacing:.05em;line-height:1.5}
-.scene>h2 i{display:block;width:56px;border-top:1px solid var(--ink);margin:26px auto 0}
-/* 対談面：図面の紙の上に置くベージュの帯。白い吹き出しがここでだけ立つ */
-.chat{background:#D2CBBC;padding:52px 44px 20px}
+.talkflow{margin-top:12vh}
 .talk{display:flex;gap:20px;margin:0 0 34px;align-items:flex-start}
 .talk .av{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 28%}
 .talk .av.plate{display:flex;align-items:center;justify-content:center;
-font-family:var(--serif);font-size:24px;background:#E4EDE7;color:var(--ink)}
-/* 吹き出し：角丸にしない白い長方形。尾はアイコンの中心の高さで、アイコンを指す */
-.talk p{position:relative;flex:1;margin:0;max-width:none;background:#FFFFFF;padding:24px 30px;
+font-family:var(--serif);font-size:24px;border:1px solid var(--ink);color:var(--ink)}
+/* 吹き出し：背景色は使わず、角丸にしない罫の長方形。尾も同じ罫で、アイコンの中心の高さでアイコンを指す */
+.talk p{position:relative;flex:1;margin:0;max-width:none;background:var(--bg);border:1px solid var(--line);padding:24px 30px;
 font-size:16px;line-height:2.1;letter-spacing:.02em}
-.talk p::before{content:"";position:absolute;top:27px;width:14px;height:18px;background:#FFFFFF}
+.talk p::before{content:"";position:absolute;top:30px;width:12px;height:12px;background:var(--bg);transform:rotate(45deg)}
 .talk p b{font-weight:600;letter-spacing:.08em;margin-right:.4em}
 /* 左の人：アイコンが左、尾は左向き。右側に間合いを残す */
 .talk.client{margin-right:11%}
-.talk.client p::before{left:-13px;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.talk.client p::before{left:-7px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
 /* 右の人：アイコンが右、尾は右向き。文は読みやすく左寄せのまま */
 .talk.an{flex-direction:row-reverse;margin-left:11%}
-.talk.an p::before{right:-13px;clip-path:polygon(0 0,100% 50%,0 100%)}
-.story .shot{margin:8vh auto;max-width:520px}
+.talk.an p::before{right:-7px;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+.story .shot{margin:7vh auto;max-width:520px}
 .story .shot.portrait{max-width:380px}
 .story .shot.wide{max-width:none;margin-left:calc(50% - 50vw + 7vw);margin-right:calc(50% - 50vw + 7vw)}
-.decided{display:grid;grid-template-columns:7em 1fr;border:1px solid var(--ink);margin:7vh 0 0;font-size:13px}
-.decided b{font-weight:400;letter-spacing:.2em;padding:14px 16px;border-right:1px solid var(--line);font-size:11px}
-.decided span{padding:14px 20px;font-family:var(--serif);font-size:17px;line-height:1.7}
 .story .end{margin-top:13vh;border-top:1px solid var(--ink);padding-top:18px;font-size:12px;line-height:2;text-align:center;max-width:none}
 /* 動的モーション：スクロールで会話が順に立ち上がり、写真は幕が上がるように開く。
    opacity / transform / clip-path だけ、既存 --ease。JSなし・reduced-motionでは全部見える */
@@ -304,21 +294,17 @@ transition:opacity 640ms var(--ease) var(--d,0ms),transform 640ms var(--ease) va
 .js .talk.client.reveal{transform:translate(-18px,14px)}
 .js .talk.an.reveal{transform:translate(18px,14px)}
 .js .talk.reveal.in{transform:none}
-.js .scene>h2 i{transform:scaleX(0);transition:transform 720ms var(--ease) 120ms}
-.js .scene>h2.in i{transform:none}
 .js .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 900ms var(--ease)}
 .js .wipe.in{clip-path:inset(0 0 0 0)}
 .js .wipe img{transform:scale(1.035);transition:transform 1200ms var(--ease)}
 .js .wipe.in img{transform:none}
-@media(prefers-reduced-motion:reduce){.js .reveal,.js .talk.client.reveal,.js .talk.an.reveal,.js .talk .av,.js .scene>h2 i,.js .wipe,.js .wipe img{
+@media(prefers-reduced-motion:reduce){.js .reveal,.js .talk.client.reveal,.js .talk.an.reveal,.js .talk .av,.js .wipe,.js .wipe img{
 opacity:1;transform:none;clip-path:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:760px){.story .cast{gap:6vw}.story .person .face,.story .person .plate{width:96px;height:96px}
-.chat{padding:36px 16px 8px}
 .talk{gap:14px;margin-bottom:26px}.talk .av{width:50px;height:50px;font-size:18px}
-.talk p{font-size:15px;line-height:2;padding:18px 20px}.talk p::before{top:17px;width:11px;height:15px}
-.talk.client p::before{left:-10px}.talk.an p::before{right:-10px}
-.talk.an{margin-left:7%}.talk.client{margin-right:7%}
-.decided{grid-template-columns:1fr}.decided b{border-right:0;border-bottom:1px solid var(--line)}}
+.talk p{font-size:15px;line-height:2;padding:18px 20px}.talk p::before{top:20px;width:10px;height:10px}
+.talk.client p::before{left:-6px}.talk.an p::before{right:-6px}
+.talk.an{margin-left:7%}.talk.client{margin-right:7%}}
 /* ---- About プロフィール（2026-12-21歩夢提示の形）----
    左に題字、右に円形の顔写真と名前、下に中央寄せの肩書きと順序。
    円は図面の中で唯一の曲線。寸法線と罫はそのまま残し、影・装飾は足さない */
@@ -511,37 +497,37 @@ def flow_html(slug,imgs):
  return f'<h2 class="sec">{title} ― 触って確かめる</h2><div class="flow"><p class="fnote">{note} 札を押すと、その画面が下に全体で開きます。矢印の線は実際に移る関係、細い線は関係や過程です。</p><div class="nodes">{"".join(parts)}</div><div class="stage">{stage}</div><div class="fnav"><button type="button" class="fprev"></button><button type="button" class="fnext"></button><span class="pos" aria-live="polite"></span></div></div>'
 
 # この仕事の話。記録にある課題と決定だけを会話に組み直す。実際の発言の引用ではない。
-# (場面名, [(client/an, 台詞)], 決めたこと, 素材番号 or None)
+# ([(client/an, 台詞)], そのあとに入る素材番号 or None)。見出しもまとめも置かず、地続きに流す
 STORIES={
 "tamary":("紙のカードを、ひとつの会員証にするまで",[
- ("出発点",[("client","会員の識別も、回数券や特典の確認も、来店のたびに迷わず扱えるようにしたいんです。"),
+ ([("client","会員の識別も、回数券や特典の確認も、来店のたびに迷わず扱えるようにしたいんです。"),
    ("an","では、機能を並べる前に「来店した瞬間に何が要るか」から決めましょう。会員情報、特典、履歴、会員QR。この四つを、店舗で扱える一つの会員アプリにまとめます。")],
-  "会員情報・特典・履歴・会員QRを、ひとつの会員アプリに。",None),
- ("レジは、入れ替えない",[("client","決済は今のレジがあります。そこまで作り替える話ではありません。"),
+  None),
+ ([("client","決済は今のレジがあります。そこまで作り替える話ではありません。"),
    ("an","入れ替えません。既存のレジ決済と組み合わせて使う前提で設計します。ポイントと特典の状態の正はSquareに置いて、アプリの側に別の数字を正として立てない。数字が二つあると、どちらを信じるかで必ず迷います。")],
-  "残高の正はSquare。アプリは、それを読む側に立つ。",None),
- ("画面は、二人分",[("client","お客さまの画面だけ作れば、済みますか。"),
+  None),
+ ([("client","お客さまの画面だけ作れば、済みますか。"),
    ("an","済みません。来店の場面には、提示する人と、確かめる人がいます。お客さま向けの会員画面と、スタッフ向けの確認操作。その両方を設計して、情報の呼び方と順番を揃えます。片側だけ整えても、店頭で言葉が合いません。")],
-  "顧客の画面とスタッフの確認操作を、同じ情報設計で。","screens"),
- ("急ぐ時間と、選ぶ時間",[("client","会員証も特典も履歴も、全部一画面に入れたいんです。"),
+  "screens"),
+ ([("client","会員証も特典も履歴も、全部一画面に入れたいんです。"),
    ("an","入ります。ただし、同じ重さでは置きません。会員証の提示は数秒で済ませたい。特典探しは、比べて選ぶ時間そのものに価値があります。急ぐものを上に固定し、選ぶものには下に広い面積を渡す。優先順位は機能の数ではなく、使う場面の時間で決めます。")],
-  "提示する／探す／確認する。時間で分ける。",0),
- ("QRは、出すだけでなく隠せる",[("client","画面の絵ができたら、確認は済みですか。"),
+  0),
+ ([("client","画面の絵ができたら、確認は済みですか。"),
    ("an","済みません。カード、チケット、履歴、メニューに加えて、会員QRを上へスライドして隠し、下へ戻して再び出す操作まで、実際に触る動きで追いました。提示するものは、出る速さだけではなく、見せたくないときにしまえることまでが設計です。"),
    ("an","その一連の操作は、31秒の確認動画に残しています。下の動画がそれです。")],
-  "会員QRは、スライドで隠して、戻して再表示。31秒の動画で実操作を検証。",1),
- ("先にWeb、あとからネイティブ",[("client","Webですか、アプリですか。"),
+  1),
+ ([("client","Webですか、アプリですか。"),
    ("an","順番を決めます。先にWebで確かめて、ネイティブは後続。全部を同時に作ると、画面の判断と端末の都合が絡んで、どちらで詰まっているか分からなくなります。手元の受け入れと、外部との接続試験も分けて進める計画です。"),
    ("an","WebはNext.js、ネイティブはReact NativeとTypeScriptで、NFCまで含めた段階開発。認証はClerk、データはSupabase、レジとはSquare API、置き場所はCloudflare Workersです。")],
-  "Web先行、ネイティブ後続。React Native／TypeScript／NFCの段階開発。",None),
- ("つなぎ目を、型で決める",[("client","Webとアプリは、どうつながるんですか。"),
+  None),
+ ([("client","Webとアプリは、どうつながるんですか。"),
    ("an","会員情報、チケット、NFCの読み取りをWebのAPIとして置き、ネイティブの側は型の付いた接続で受けます。渡すものの形を先に決めておけば、画面と裏側で呼び方がずれても、店頭で気づくのではなく、作る途中で気づけます。"),
    ("an","この接続は6本のドラフトPRとして実装され、CIと独立したレビューを通っています。ドラフトですから、公開されたという話ではありません。つなぎ目が形になった、という記録です。")],
-  "会員情報・チケット・NFC読み取りのAPIと、型付き接続。ドラフトPR 6本、CI・独立レビュー通過。",None),
- ("返事が途切れたら、成功にしない",[("client","レジとの通信が、途中で切れたらどうなりますか。"),
+  None),
+ ([("client","レジとの通信が、途中で切れたらどうなりますか。"),
    ("an","いちばん危ないのは、分からないまま成功にすることです。Squareからの応答が途切れたら成功とはみなさず、復旧してから保存された結果を確かめる方針にしました。特典や残高の数字は、楽観で進めていいものではありません。"),
    ("an","故障の想定は6件置いて、テストは全430件を通っています。ただし、これは試験の結果です。本番で動いた証拠として置き換えたりはしません。")],
-  "応答が途切れたら成功にしない。復旧後に保存結果を確認。故障想定6件、テスト430件通過。",None),
+  None),
 ],"Figmaとプロトタイプの記録です。本番公開や導入の効果を示すものではありません。QRや会員IDなどの識別情報は伏せています。"),
 }
 STORY_JS="""<script>
@@ -556,7 +542,7 @@ def story_html(slug,w,i):
  title,scenes,end=STORIES[slug]; imgs=w[8]; out=""
  face=f'<img class="av" src="../images/ayumu-20261221.jpg" alt="" loading="lazy">'
  plate='<span class="av plate" aria-hidden="true">店</span>'
- for k,(name,msgs,dec,im) in enumerate(scenes):
+ for msgs,im in scenes:
   m=""
   for j,(who,t) in enumerate(msgs):
    av=face if who=="an" else plate; nm="AN" if who=="an" else "お店"
@@ -566,7 +552,7 @@ def story_html(slug,w,i):
   elif im is not None:
    f=fig(imgs[im]).replace("<figure",'<figure class="shot wipe"',1) if 'class=' not in fig(imgs[im]).split(">")[0] else fig(imgs[im]).replace('class="','class="shot wipe ',1)
   else: f=""
-  out+=f'<section class="scene"><h2 class="reveal"><span>{k+1:02d}</span><b>{name}</b><i></i></h2><div class="chat">{m}</div>{f}<div class="decided reveal"><b>決めたこと</b><span>{dec}</span></div></section>'
+  out+=m+f
  cast='''<div class="cast reveal"><p class="k">P R O F I L E</p>
  <div class="person"><span class="plate" aria-hidden="true">店</span><b>お店</b><p>会員証と特典を、来店のたびに迷わず扱いたい。決済は今のレジのまま。</p></div>
  <div class="person"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b><p>横浜を拠点とするデザイナー／開発者。余白を、設計する。</p></div></div>
@@ -574,7 +560,7 @@ def story_html(slug,w,i):
  return f"""<script>document.documentElement.classList.add("js")</script><div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{w[1]}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">この仕事の話</span></p>
  <h1>{title}</h1></div>
  <div class="story">{cast}
- {out}
+ <div class="talkflow">{out}</div>
  <p class="end">{end}</p>
  <p class="more">{ref(slug+".html","図 "+str(i+1)+"　"+w[1]+"の画面へ戻る",back=True)}</p></div>{STORY_JS}"""
 
