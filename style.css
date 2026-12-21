@@ -324,8 +324,9 @@ padding-left:16px;line-height:1.6;margin:0 0 7vh}
 .profile h1 em{font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:.06em}
 .profile figure{margin:0;text-align:center}
 .profile figure img{width:min(220px,26vw);aspect-ratio:1;object-fit:cover;border-radius:50%;
-border:1px solid var(--line);display:block;object-position:50% 28%}
-.profile figcaption{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.12em;margin-top:20px}
+border:1px solid var(--line);display:block;margin:0 auto;object-position:50% 28%}
+/* figcaption全般はflex（左寄せ）なので、名前は写真の中心に置き直す。字間の末尾分も補正 */
+.profile figcaption{display:block;text-align:center;font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.12em;padding-left:.12em;margin-top:20px}
 .profile .intro{text-align:center;margin-top:9vh}
 .profile .intro p{margin:0 auto;max-width:34em}
 .profile .role{font-family:var(--serif);font-size:16px;letter-spacing:.08em}
