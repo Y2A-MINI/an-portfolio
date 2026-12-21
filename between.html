@@ -4,9 +4,9 @@
    真ん中はAboutと同じ丸い顔写真。暗く背景のある写真を帯に伸ばさず、図面の中の円として置く。
    線は目録と同じ罫一本。締めの言葉は置かず、最後は文字だけの案件一覧。
    高さは中身なり（2026-12-21歩夢：上下の空白が目立つのでコンパクトに）。案件ひとつに一画面は使わない。 */
-.between{margin-top:64px;display:grid;grid-template-columns:1fr 184px 1fr;position:relative}
+.between{margin-top:72px;display:grid;grid-template-columns:1fr 184px 1fr;position:relative}
 .between .cell{display:flex;align-items:center;min-width:0;
-border-top:1px solid var(--line);padding:72px 0}
+border-top:1px solid var(--line);padding:88px 0}
 .between .cell.first{border-top:0}
 .between .say{padding-right:3.5vw}
 .between .say p{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,38px);
@@ -28,7 +28,7 @@ border:1px solid var(--line);display:block;margin:0 auto}
 .between .mid b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.14em;margin-top:16px;padding-left:.14em}
 .between .mid small{display:block;font-size:10px;letter-spacing:.14em;margin-top:5px}
 /* 最下部は文字だけのリスト（2026-12-21歩夢）。サムネイルも部の分け方も置かず、目録と同じ罫だけ */
-.worklist{margin-top:72px;scroll-margin-top:70px}
+.worklist{margin-top:88px;scroll-margin-top:70px}
 .worklist h2{font-size:13px;font-family:var(--sans);letter-spacing:.5em;font-weight:500;margin:0 0 34px}
 .worklist ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .worklist li{border-bottom:1px solid var(--line)}
@@ -48,11 +48,11 @@ border-left:1px solid var(--line);transition:background-color 160ms ease,color 1
 .worklist a:focus-visible{background:#F0F0EE}
 .worklist a:focus-visible .go{background:var(--ink);color:var(--bg)}
 @media(max-width:760px){
-/* スマホ（2026-12-21歩夢：詰めすぎたので上下の余白を少し戻す。20px→34px）。
+/* スマホ（2026-12-21歩夢：上下の余白をもう少し広げる。34px→52px）。
    393px幅で真ん中68px、左右は約147/154px。言葉は8字ほどで一行に収まり、
-   横長画面の案件は約190px、縦長でも画230px＋余白で約330pxに収まる計算 */
-.between{grid-template-columns:1fr 68px 1.05fr;margin:40px -5vw 0}
-.between .cell{padding:34px 0}
+   横長画面の案件は約230px、縦長でも画230px＋余白で約370pxに収まる計算 */
+.between{grid-template-columns:1fr 68px 1.05fr;margin:52px -5vw 0}
+.between .cell{padding:52px 0}
 .between .say{padding-right:10px}
 .between .say p{font-size:16px;line-height:1.7}
 .between .say .no{margin-bottom:12px;letter-spacing:.1em}
@@ -63,7 +63,7 @@ border-left:1px solid var(--line);transition:background-color 160ms ease,color 1
 .between .mid .stay{top:calc(50svh - 56px);padding:8px 0 6px}
 .between .mid img{width:64px;height:64px}
 .between .mid b{font-size:11px;letter-spacing:.06em;margin-top:8px;padding-left:.06em;white-space:nowrap}
-.worklist{margin-top:60px}
+.worklist{margin-top:76px}
 .worklist h2{margin-bottom:20px}
 .between .mid small{display:none}
 .worklist a{grid-template-columns:3.2em 1fr 42px;gap:4vw;min-height:60px;padding-top:10px;padding-bottom:10px}
