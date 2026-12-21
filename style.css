@@ -120,6 +120,8 @@ justify-content:center;padding:8vh 7vw;background:var(--bg)}
 .lead{padding:18vh 0 6vh;position:relative}
 .lead h1{font-size:clamp(34px,5.6vw,76px);line-height:1.5;margin:0;max-width:12em}
 h2.sec{margin-top:20vh}
+/* 設計のメモ：題字の直後に置く控えめな見出し。大きな空きは作らない */
+h2.sec.memo{margin-top:0;margin-bottom:26px}
 .diagram{border-top:1px solid var(--ink)}
 .row{display:grid;grid-template-columns:10em 1fr 1fr;gap:4vw;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .row b{font-family:var(--serif);font-weight:500;font-size:22px}
@@ -197,3 +199,31 @@ transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ea
 .index .st{display:block}.index .nm{font-size:17px}
 .pager{grid-template-columns:1fr}.pager a+a,.pager .none+.home{border-left:0;border-top:1px solid var(--line)}
 .pager .next{text-align:left;align-items:flex-start}.pager a,.pager .none{min-height:72px}}
+
+/* 遷移図：図面の配線図。画面は札、遷移は線と操作の言葉。押すと下の台に実寸で開く */
+.flow{margin-top:6vh;border:1px solid var(--ink);padding:28px 28px 8px}
+.flow .fnote{font-size:12px;max-width:38em;margin:0 0 26px}
+.nodes{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:thin}
+.node{flex:1 0 150px;max-width:230px;background:var(--bg);border:1px solid var(--line);padding:10px;text-align:left;cursor:pointer;font-family:var(--sans);color:var(--ink);transition:border-color 160ms ease,background-color 160ms ease,transform 140ms var(--ease)}
+.node img{width:100%;height:92px;object-fit:contain;border:0;background:#fff}
+.node .nk{display:block;font-size:10px;letter-spacing:.25em;margin-top:10px}
+.node .nv{display:block;font-family:var(--serif);font-size:16px;line-height:1.5;margin-top:2px}
+.node[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.node:active{transform:scale(.98)}
+.edge{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 4px}
+.edge i{display:block;width:100%;height:1px;background:var(--ink);position:relative}
+.edge i::after{content:"";position:absolute;right:0;top:-3px;border-left:7px solid var(--ink);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.edge.rel i{background:var(--line)}.edge.rel i::after{display:none}
+.edge span{font-size:10px;letter-spacing:.04em;text-align:center;line-height:1.7}
+.stage{margin-top:10px}
+.stage figure{display:none}
+.stage figure.on{display:block;animation:stagein 200ms var(--ease)}
+@keyframes stagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fnav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:24px 0 20px}
+.fnav button{min-height:48px;border:1px solid var(--ink);background:var(--bg);padding:0 20px;font-family:var(--sans);font-size:12px;letter-spacing:.1em;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+.fnav button:active{transform:scale(.97)}.fnav button:disabled{opacity:.35;cursor:default}
+.fnav .pos{font-size:11px;letter-spacing:.2em;margin-left:auto}
+@media(hover:hover) and (pointer:fine){.node:hover{border-color:var(--ink)}.fnav button:not(:disabled):hover{background:var(--ink);color:var(--bg)}}
+.node:focus-visible,.fnav button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.stage figure.on{animation:none}.node:active,.fnav button:active{transform:none}}
+@media(max-width:760px){.flow{padding:20px 16px 4px}.node{flex-basis:128px}.edge{flex-basis:70px}}

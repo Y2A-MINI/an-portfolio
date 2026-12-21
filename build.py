@@ -129,6 +129,8 @@ justify-content:center;padding:8vh 7vw;background:var(--bg)}
 .lead{padding:18vh 0 6vh;position:relative}
 .lead h1{font-size:clamp(34px,5.6vw,76px);line-height:1.5;margin:0;max-width:12em}
 h2.sec{margin-top:20vh}
+/* 設計のメモ：題字の直後に置く控えめな見出し。大きな空きは作らない */
+h2.sec.memo{margin-top:0;margin-bottom:26px}
 .diagram{border-top:1px solid var(--ink)}
 .row{display:grid;grid-template-columns:10em 1fr 1fr;gap:4vw;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .row b{font-family:var(--serif);font-weight:500;font-size:22px}
@@ -206,6 +208,34 @@ transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ea
 .index .st{display:block}.index .nm{font-size:17px}
 .pager{grid-template-columns:1fr}.pager a+a,.pager .none+.home{border-left:0;border-top:1px solid var(--line)}
 .pager .next{text-align:left;align-items:flex-start}.pager a,.pager .none{min-height:72px}}
+
+/* 遷移図：図面の配線図。画面は札、遷移は線と操作の言葉。押すと下の台に実寸で開く */
+.flow{margin-top:6vh;border:1px solid var(--ink);padding:28px 28px 8px}
+.flow .fnote{font-size:12px;max-width:38em;margin:0 0 26px}
+.nodes{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:thin}
+.node{flex:1 0 150px;max-width:230px;background:var(--bg);border:1px solid var(--line);padding:10px;text-align:left;cursor:pointer;font-family:var(--sans);color:var(--ink);transition:border-color 160ms ease,background-color 160ms ease,transform 140ms var(--ease)}
+.node img{width:100%;height:92px;object-fit:contain;border:0;background:#fff}
+.node .nk{display:block;font-size:10px;letter-spacing:.25em;margin-top:10px}
+.node .nv{display:block;font-family:var(--serif);font-size:16px;line-height:1.5;margin-top:2px}
+.node[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.node:active{transform:scale(.98)}
+.edge{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 4px}
+.edge i{display:block;width:100%;height:1px;background:var(--ink);position:relative}
+.edge i::after{content:"";position:absolute;right:0;top:-3px;border-left:7px solid var(--ink);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.edge.rel i{background:var(--line)}.edge.rel i::after{display:none}
+.edge span{font-size:10px;letter-spacing:.04em;text-align:center;line-height:1.7}
+.stage{margin-top:10px}
+.stage figure{display:none}
+.stage figure.on{display:block;animation:stagein 200ms var(--ease)}
+@keyframes stagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fnav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:24px 0 20px}
+.fnav button{min-height:48px;border:1px solid var(--ink);background:var(--bg);padding:0 20px;font-family:var(--sans);font-size:12px;letter-spacing:.1em;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+.fnav button:active{transform:scale(.97)}.fnav button:disabled{opacity:.35;cursor:default}
+.fnav .pos{font-size:11px;letter-spacing:.2em;margin-left:auto}
+@media(hover:hover) and (pointer:fine){.node:hover{border-color:var(--ink)}.fnav button:not(:disabled):hover{background:var(--ink);color:var(--bg)}}
+.node:focus-visible,.fnav button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.stage figure.on{animation:none}.node:active,.fnav button:active{transform:none}}
+@media(max-width:760px){.flow{padding:20px 16px 4px}.node{flex-basis:128px}.edge{flex-basis:70px}}
 '''
 # 画像: 既存PF selected-work（最新掲載）を正とし、ファイル名の日付で新旧を判定。
 # (src, 注釈, 実寸, class) / videoは ("video", src, poster, 注釈)
@@ -324,6 +354,53 @@ def fig(im,link=None,tag=None,label=None):
   img=f'<a class="shot" href="{link}" aria-label="{label or tag}">{img}<span class="tag" aria-hidden="true"><span>{tag}</span><span class="go">{ARR}</span></span></a>'
   cls=(cls+" linked").strip()
  return f'<figure class="{cls}">{img}<figcaption><span>{cap}</span><span class="px">{px}</span></figcaption></figure>'
+
+# 遷移図のデータ。実素材から言える関係だけを線にする。
+# kind: 遷移=実際に画面が移る / 関係=同じ場・同じページの区画 / 過程=ワイヤーや前段
+# (見出し, 注記, [(素材番号, 札の名前, 種別)], [(線の言葉, 線の種類)])
+FLOWS={
+"tamary":("遷移図","会員ホームから会員証の提示まで。動作はプロトタイプ動画でそのまま確かめられます。",[(0,"会員ホーム","Figma"),(1,"会員証を提示する","動画")],[("会員QRを開く","go")]),
+"drshin":("画面の関係","顧客が触る入口と、運用が確かめる画面は別の場所にあります。線は画面遷移ではなく、相談が運用へ渡る関係です。",[(0,"シューケア相談室","公開画面"),(3,"写真から診断まで","本番動画・旧収録"),(1,"診断の状況確認","Brain内"),(2,"診断の集計","プロトタイプ")],[("相談する","go"),("運用が確かめる","rel"),("集計の設計","rel")]),
+"storefront":("ページの区画","別の画面への遷移ではなく、同じ商品ページの中の区画です。比べる表と、質問に答える場所を並べています。",[(0,"比較表","公開画面"),(1,"FAQ","公開画面")],[("同じ商品ページ","rel")]),
+"product-photos":("型の展開","画面遷移はありません。同じ決まりが商品ごとにどう展開するかを示します。",[(0,"キーパー","商品画像"),(1,"シューレース","商品画像"),(2,"消しゴム","商品画像")],[("同じ決まり","rel"),("同じ決まり","rel")]),
+"wholesale":("遷移図","卸先が商品を選んで注文し、管理側の一覧に届き、詳細で承認するまで。カートと精算の画面素材は無いため、線の言葉だけで示し、画面は作っていません。",[(1,"商品一覧","卸先・モック"),(0,"受注一覧","管理側・モック"),(2,"注文詳細","管理側・モック")],[("カート・精算を経て注文が届く","go"),("一覧から開く","go")]),
+"inventory":("遷移図","在庫の一覧で数と鮮度を見て、発注シートで判定の根拠を確かめる。どちらも本番と同じ画面、架空データです。",[(0,"在庫一覧","本番画面"),(1,"発注シート・欠品判定","本番画面")],[("判定を確かめる","go")]),
+"cs":("画面と過程","現行の受信箱では、左の一覧で件を選び、会話を読み、AIの下書きを人が編集して送るまでが一画面で済みます。後ろの2枚は前段とプロトタイプで、現行からの遷移ではありません。",[(0,"受信箱","Brain内・現行"),(1,"メールCSの状況確認","2026.10.22"),(2,"CS対応の分析","プロトタイプ")],[("前段の画面","rel"),("分析の設計","rel")]),
+"brain":("画面とワイヤー","統合管理のモックと、その後に役割を分けたワイヤーフレームです。ワイヤーが先にあって実画面になった順番ではないため、過程として正直に並べています。",[(0,"統合管理画面","モック"),(1,"資料・チャット・下書き","ワイヤー"),(2,"画面の関係図","ワイヤー")],[("役割を分ける","rel"),("つながりを示す","rel")]),
+"asklayer":("遷移図","回答する側の画面と、集める側の集計。合成試験の回答1件が、そのまま集計に出ています。",[(0,"回答プレビュー","合成試験"),(1,"集計と書き出し","合成試験")],[("回答が完了すると","go")]),
+"ai-intro":("資料の順番","画面遷移ではなく、勉強会資料の進み方です。",[(0,"表紙","資料"),(1,"セクション","資料"),(2,"内容","資料")],[("進む","go"),("進む","go")]),
+"yamaguchi":("場の流れ","画面ではなく場の設計です。顔になる意匠が、入口からブースまでどう続くかを示します。",[(0,"キービジュアル","意匠"),(1,"入口","会場"),(2,"ブース","会場"),(3,"当日","会場")],[("場へ展開する","rel"),("回る","rel"),("集まる","rel")]),
+"iwate":("場の流れ","画面ではなく場の設計です。顔、回り方の地図、会場の順に並べています。",[(0,"キービジュアル","意匠"),(1,"会場の地図","案内"),(2,"会場","写真"),(3,"会場","写真")],[("回り方を示す","rel"),("回る","rel"),("回る","rel")]),
+}
+FLOW_JS="""<script>
+document.querySelectorAll(".flow").forEach(function(f){
+ var nodes=[].slice.call(f.querySelectorAll(".node")),figs=[].slice.call(f.querySelectorAll(".stage figure")),
+ prev=f.querySelector(".fprev"),next=f.querySelector(".fnext"),pos=f.querySelector(".pos"),i=0;
+ function show(n){i=Math.max(0,Math.min(nodes.length-1,n));
+  nodes.forEach(function(b,k){b.setAttribute("aria-pressed",k===i?"true":"false")});
+  figs.forEach(function(g,k){g.classList.toggle("on",k===i);var v=g.querySelector("video");if(v&&k!==i)v.pause()});
+  prev.disabled=i===0;next.disabled=i===nodes.length-1;pos.textContent=(i+1)+" / "+nodes.length;
+  next.textContent=i<nodes.length-1?"次へ ― "+nodes[i+1].dataset.name:"最後の画面";
+  prev.textContent=i>0?"戻る ― "+nodes[i-1].dataset.name:"最初の画面";}
+ nodes.forEach(function(b,k){b.addEventListener("click",function(){show(k)})});
+ prev.addEventListener("click",function(){show(i-1)});next.addEventListener("click",function(){show(i+1)});show(0);});
+</script>"""
+def flow_html(slug,imgs):
+ if slug not in FLOWS: return ""
+ title,note,nodes,edges=FLOWS[slug]
+ parts=[]
+ for k,(idx,name,kind) in enumerate(nodes):
+  if k:
+   lab,typ=edges[k-1]
+   parts.append(f'<span class="edge{" rel" if typ=="rel" else ""}" aria-hidden="true"><span>{lab}</span><i></i></span>')
+  im=imgs[idx]; src=im[2] if im[0]=="video" else im[0]
+  parts.append(f'<button type="button" class="node" data-name="{name}" aria-pressed="{"true" if k==0 else "false"}" aria-label="{name}を開く"><img src="{B}{src}" alt="" loading="lazy"><span class="nk">{kind}</span><span class="nv">{name}</span></button>')
+ stage=""
+ for k,(idx,name,kind) in enumerate(nodes):
+  h=fig(imgs[idx])
+  stage+=h.replace("<figure",'<figure class="on"',1) if k==0 and 'class=' not in h.split(">")[0] else (h.replace('class="','class="on ',1) if k==0 else h)
+ return f'<h2 class="sec">{title} ― 触って確かめる</h2><div class="flow"><p class="fnote">{note} 札を押すと、その画面が下に全体で開きます。矢印の線は実際に移る関係、細い線は関係や過程です。</p><div class="nodes">{"".join(parts)}</div><div class="stage">{stage}</div><div class="fnav"><button type="button" class="fprev"></button><button type="button" class="fnext"></button><span class="pos" aria-live="polite"></span></div></div>'
+
 def page(title,body,root="",current="works"):
  return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="{root}style.css"></head><body>
 <a class="skip" href="#main">本文へ</a>
@@ -364,11 +441,12 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
  pager=f'<nav class="pager" aria-label="図の移動">{left}<a class="home" href="../index.html#index"><span class="k">目 録</span><span class="v">図面目録</span></a>{right}</nav>'
  body=f'''<div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{n}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{st}</span></p>
  <h1>{dec}</h1></div>
- <h2 class="sec">判 断 の 根 拠</h2><p style="font-size:16px">{why}</p><div class="diagram" style="margin-top:6vh">{d}</div>
+ <h2 class="sec memo">設 計 の メ モ</h2><p style="font-size:16px">{why}</p><div class="diagram" style="margin-top:6vh">{d}</div>
+ {flow_html(s,imgs)}
  <h2 class="sec">{"画 像 ― 待 ち" if all(x[0]=="wait" for x in imgs) else "画 面 ― 全 体"}</h2><div class="stack">{"".join(fig(x) for x in imgs)}</div>
  <p class="small" style="margin-top:8vh">画面と写真は切り抜かず、全体を示しています。実装UI・操作設計プロトタイプ・モック・再現画面・図解・架空データは、注釈にその旨を明記しています。</p>
  {pager}
- <p class="more">{ref("../about.html","About")}</p>'''
+ <p class="more">{ref("../about.html","About")}</p>{FLOW_JS if s in FLOWS else ""}'''
  (R/"works"/f"{s}.html").write_text(page(n,body,"../"))
 about='''<div class="cover" style="min-height:auto"><p class="vert">Design the Margin</p>
 <h1>余白を、<span class="gap"></span><em>設計する。</em></h1>
