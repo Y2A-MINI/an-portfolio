@@ -272,6 +272,8 @@ display:flex;align-items:center;justify-content:center;margin:0 auto;font-family
 .story .hero figcaption,.story .shot figcaption{font-size:11px;letter-spacing:.06em;margin-top:12px;
 display:flex;justify-content:space-between;gap:20px}
 .talkflow{margin-top:12vh}
+/* 会話の間（後日…）。見出しにはせず、中央に小さく置くだけ */
+.talkflow .pause{margin:9vh 0;text-align:center;font-family:var(--serif);font-size:15px;letter-spacing:.34em}
 .talk{display:flex;gap:20px;margin:0 0 34px;align-items:flex-start}
 .talk .av{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 28%}
 .talk .av.plate{display:flex;align-items:center;justify-content:center;
@@ -512,13 +514,23 @@ def flow_html(slug,imgs):
 # ([(client/an, 台詞)], そのあとに入る素材番号 or None)。見出しもまとめも置かず、地続きに流す
 STORIES={
 "tamary":("紙のカードを、ひとつの会員証にするまで",[
+ # 冒頭は歩夢本人の記憶（2026-12-21）。言い回しは本人の原文のまま
+ ([("client","歩夢くんって今なんの仕事してるの？"),
+   ("an","僕はAIにコード書かせて、デザインとセキュリティチェックする感じでアプリ作ったりしてます。"),
+   ("client","うちさ、ポイントアプリみたいなのやりたいんだけどそういうの作れたりしないの？"),
+   ("an","ス〇〇☕️みたいなアプリですか？"),
+   ("client","そうそう。"),
+   ("an","初経験なんで、できるかはわかんないですけど調べてみます。"),
+   ("pause","後日……"),
+   ("an","ある程度、調べてみたんですけど、今使ってるレジのシステムにそもそもアプリにできる機能ありそうです。これなら作れます。")],
+  None),
  ([("client","会員さんの確認とか、回数券とか、特典とか。来店のたびに、迷わず出せるようにしたいんですよね。"),
    ("an","ああ、そこですね。じゃあ機能を並べる前に、お客さんが来た瞬間に何が要るかから決めましょう。"),
    ("client","機能の前に？"),
    ("an","そうです。会員情報、特典、履歴、会員QR。まずはこの四つを、お店で扱える一つの会員アプリにまとめます。")],
   None),
- ([("client","ただ、決済は今のレジがあるんですよ。そこまで作り替える話じゃなくて。"),
-   ("an","大丈夫です、入れ替えません。今のレジと組み合わせて使う前提でいきましょう。"),
+ ([("client","決済は、今のレジのままでいいの？"),
+   ("an","そのままです。入れ替えないで、今のレジと組み合わせて使う前提でいきましょう。"),
    ("client","助かります。"),
    ("an","あと、ポイントと特典の数字の正はSquareに置きます。アプリの側に別の数字を正として立てない。数字が二つあると、「で、どっちが正しいの？」って必ずなるので。")],
   None),
@@ -1024,6 +1036,7 @@ def story_html(slug,w,i):
  for msgs,im in scenes:
   m=""
   for j,(who,t) in enumerate(msgs):
+   if who=="pause": m+=f'<p class="pause reveal">{t}</p>'; continue
    av=face if who=="an" else plate; nm="AN" if who=="an" else cname
    m+=f'<div class="talk {who} reveal" style="--d:{min(j,4)*70}ms">{av}<p><b>{nm}：</b>{t}</p></div>'
   if im=="screens":
