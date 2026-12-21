@@ -294,10 +294,12 @@ transition:opacity 640ms var(--ease) var(--d,0ms),transform 640ms var(--ease) va
 .js .talk.client.reveal{transform:translate(-18px,14px)}
 .js .talk.an.reveal{transform:translate(18px,14px)}
 .js .talk.reveal.in{transform:none}
-.js .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 900ms var(--ease)}
-.js .wipe.in{clip-path:inset(0 0 0 0)}
+/* clip-pathで全体を切り隠すとIntersectionObserverが交差を検知できず空白のまま残る（2026-12-21動画） */
+.js .wipe{opacity:0;transform:translateY(26px);transition:opacity 800ms var(--ease),transform 800ms var(--ease)}
+.js .wipe.in{opacity:1;transform:none}
 .js .wipe img{transform:scale(1.035);transition:transform 1200ms var(--ease)}
 .js .wipe.in img{transform:none}
+.story .shot:has(video){max-width:420px}
 @media(prefers-reduced-motion:reduce){.js .reveal,.js .talk.client.reveal,.js .talk.an.reveal,.js .talk .av,.js .wipe,.js .wipe img{
 opacity:1;transform:none;clip-path:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:760px){.story .cast{gap:6vw}.story .person .face,.story .person .plate{width:96px;height:96px}
@@ -535,7 +537,7 @@ STORY_JS="""<script>
 if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
  if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},
- {rootMargin:"0px 0px -12% 0px",threshold:.1});
+ {rootMargin:"0px 0px -8% 0px",threshold:0});
 els.forEach(function(e){io.observe(e)})})();
 </script>"""
 def story_html(slug,w,i):
