@@ -624,10 +624,12 @@ def story_html(slug,w,i):
 def page(title,body,root="",current="works",story=None):
  # story=(実績詳細のhref, 話のhref, 実績名, "works"|"story")。
  # 話のある実績は詳細と話の両画面で同じ切り替えを保持する：Works＝詳細、About｜この仕事の話＝話。
- # トップ・About・話の無い実績は通常のWorks（目録）／About（プロフィール）
+ # ただし詳細を開いている時にWorks（現在地）をもう一回押したらホーム（目録）へ戻る（2026-12-21歩夢）。
+ # 話の画面ではWorks＝詳細のまま。トップ・About・話の無い実績は通常のWorks（目録）／About（プロフィール）
  if story:
   d,s,n,cur=story
-  nav=(f'<a class="sw" href="{d}" aria-label="Works ― {n}の実績"{" aria-current=\"page\"" if cur=="works" else ""}>Works</a>'
+  wh, wl = (root+"index.html","Works ― 図面目録へ戻る") if cur=="works" else (d,f"Works ― {n}の実績")
+  nav=(f'<a class="sw" href="{wh}" aria-label="{wl}"{" aria-current=\"page\"" if cur=="works" else ""}>Works</a>'
        f'<a class="sw" href="{s}" aria-label="About ― {n}のこの仕事の話"{" aria-current=\"page\"" if cur=="story" else ""}>About<small>この仕事の話</small></a>')
  else:
   nav=(f'<a href="{root}index.html"{" aria-current=\"page\"" if current=="works" else ""}>Works</a>'
