@@ -6,7 +6,7 @@
    高さは中身なり（2026-12-21歩夢：上下の空白が目立つのでコンパクトに）。案件ひとつに一画面は使わない。 */
 .between{margin-top:64px;display:grid;grid-template-columns:1fr 184px 1fr;position:relative}
 .between .cell{display:flex;align-items:center;min-width:0;
-border-top:1px solid var(--line);padding:64px 0}
+border-top:1px solid var(--line);padding:72px 0}
 .between .cell.first{border-top:0}
 .between .say{padding-right:3.5vw}
 .between .say p{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,38px);
@@ -48,22 +48,22 @@ border-left:1px solid var(--line);transition:background-color 160ms ease,color 1
 .worklist a:focus-visible{background:#F0F0EE}
 .worklist a:focus-visible .go{background:var(--ink);color:var(--bg)}
 @media(max-width:760px){
-/* スマホはさらに詰める（2026-12-21歩夢：上下の幅も短く）。
+/* スマホ（2026-12-21歩夢：詰めすぎたので上下の余白を少し戻す。20px→34px）。
    393px幅で真ん中68px、左右は約147/154px。言葉は8字ほどで一行に収まり、
-   横長画面の案件は約160px、縦長でも画230px＋余白で約300pxに収まる計算 */
-.between{grid-template-columns:1fr 68px 1.05fr;margin:28px -5vw 0}
-.between .cell{padding:20px 0}
+   横長画面の案件は約190px、縦長でも画230px＋余白で約330pxに収まる計算 */
+.between{grid-template-columns:1fr 68px 1.05fr;margin:40px -5vw 0}
+.between .cell{padding:34px 0}
 .between .say{padding-right:10px}
 .between .say p{font-size:16px;line-height:1.7}
-.between .say .no{margin-bottom:8px;letter-spacing:.1em}
+.between .say .no{margin-bottom:12px;letter-spacing:.1em}
 .between .made{padding-left:10px}
 .between .made img{max-height:230px}
-.between .made figcaption{margin-top:8px}
+.between .made figcaption{margin-top:12px}
 .between .made figcaption a{font-size:13px}
 .between .mid .stay{top:calc(50svh - 56px);padding:8px 0 6px}
 .between .mid img{width:64px;height:64px}
 .between .mid b{font-size:11px;letter-spacing:.06em;margin-top:8px;padding-left:.06em;white-space:nowrap}
-.worklist{margin-top:44px}
+.worklist{margin-top:60px}
 .worklist h2{margin-bottom:20px}
 .between .mid small{display:none}
 .worklist a{grid-template-columns:3.2em 1fr 42px;gap:4vw;min-height:60px;padding-top:10px;padding-bottom:10px}
