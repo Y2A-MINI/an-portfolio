@@ -245,37 +245,62 @@ transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ea
 @media(prefers-reduced-motion:reduce){.stage figure.on{animation:none}.node:active,.fnav button:active{transform:none}}
 @media(max-width:760px){.flow{padding:20px 16px 4px}.node{flex-basis:128px}.edge{flex-basis:70px}}
 
-/* ---- この仕事の話：記録にある課題と決定を、図面の中の会話として置く ---- */
-.story{max-width:820px;margin:0 auto}
-.story .how{border:1px solid var(--ink);padding:18px 22px;font-size:12px;line-height:2;margin:6vh 0 0;max-width:none}
-.story .how b{font-weight:400;letter-spacing:.3em;display:block;font-size:11px;margin-bottom:6px}
-.scene{margin-top:11vh}
-.scene>h2{display:flex;align-items:baseline;gap:18px;font-size:13px;letter-spacing:.14em;font-weight:400;
-font-family:var(--sans);border-top:1px solid var(--ink);padding-top:14px;margin:0 0 5vh}
-.scene>h2 b{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.04em}
-.scene>h2 span{margin-left:auto;font-size:11px;letter-spacing:.2em}
-.msg{display:flex;flex-direction:column;margin:0 0 18px;max-width:78%}
-.msg .who{font-size:10px;letter-spacing:.3em;margin-bottom:7px}
-.msg .bub{border:1px solid var(--ink);padding:16px 20px;font-size:15px;line-height:1.95;background:var(--bg)}
-.msg.client{align-items:flex-start}
-.msg.an{align-items:flex-end;margin-left:auto}
-.msg.an .bub{background:var(--ink);color:var(--bg)}
-/* 吹き出しの尾は図面の引き出し線。角丸は使わない */
-.msg .bub{position:relative}
-.msg.client .bub::before{content:"";position:absolute;left:-14px;top:18px;width:14px;border-top:1px solid var(--ink)}
-.msg.an .bub::before{content:"";position:absolute;right:-14px;top:18px;width:14px;border-top:1px solid var(--ink)}
-.decided{display:grid;grid-template-columns:7em 1fr;border:1px solid var(--ink);margin:5vh 0 0;font-size:13px}
+/* ---- この仕事の話：雑誌のクロストーク（2026-12-21歩夢、AH.H cross_talk_18参考）
+   PROFILEで二人を見せ、発言ごとに顔と名前、話の切れ目に大きな写真と小さな注釈。
+   吹き出しは使わない。会話そのものが本文で、図面の罫と「決めたこと」だけ残す ---- */
+.story{max-width:760px;margin:0 auto}
+.story .cast{display:grid;grid-template-columns:1fr 1fr;gap:7vw;margin:8vh 0 0}
+.story .cast .k{font-size:11px;letter-spacing:.34em;margin:0 0 4vh;grid-column:1/-1}
+.story .person{text-align:center}
+.story .person .face{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 28%;
+display:block;margin:0 auto;border:1px solid var(--line)}
+.story .person .plate{width:132px;height:132px;border-radius:50%;border:1px solid var(--ink);
+display:flex;align-items:center;justify-content:center;margin:0 auto;font-family:var(--serif);font-size:40px}
+.story .person b{display:block;font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.12em;margin:20px 0 8px}
+.story .person p{font-size:12px;line-height:2;margin:0 auto;max-width:22em}
+.story .hero{margin:10vh auto 0;max-width:620px}
+.story .hero img,.story .shot img,.story .shot video{width:100%;display:block}
+.story .hero figcaption,.story .shot figcaption{font-size:11px;letter-spacing:.06em;margin-top:12px;
+display:flex;justify-content:space-between;gap:20px}
+.scene{margin-top:15vh}
+.scene>h2{margin:0 0 7vh;text-align:center;font-weight:400}
+.scene>h2 span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.34em;margin-bottom:18px}
+.scene>h2 b{font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);font-weight:500;letter-spacing:.05em;line-height:1.5}
+.scene>h2 i{display:block;width:56px;border-top:1px solid var(--ink);margin:26px auto 0}
+.talk{display:grid;grid-template-columns:64px 1fr;gap:22px;margin:0 0 5.5vh;align-items:start}
+.talk .av{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:1px solid var(--line)}
+.talk .av.plate{border-color:var(--ink);display:flex;align-items:center;justify-content:center;
+font-family:var(--serif);font-size:22px;background:var(--bg)}
+.talk p{margin:0;max-width:none;font-size:16.5px;line-height:2.15;letter-spacing:.02em}
+.talk p b{font-weight:600;letter-spacing:.08em;margin-right:.4em}
+.talk.an{margin-left:9%}
+.talk.client{margin-right:9%}
+.story .shot{margin:8vh auto;max-width:520px}
+.story .shot.portrait{max-width:380px}
+.story .shot.wide{max-width:none;margin-left:calc(50% - 50vw + 7vw);margin-right:calc(50% - 50vw + 7vw)}
+.decided{display:grid;grid-template-columns:7em 1fr;border:1px solid var(--ink);margin:7vh 0 0;font-size:13px}
 .decided b{font-weight:400;letter-spacing:.2em;padding:14px 16px;border-right:1px solid var(--line);font-size:11px}
 .decided span{padding:14px 20px;font-family:var(--serif);font-size:17px;line-height:1.7}
-.story figure{margin:5vh auto 0;max-width:440px}
-.story .end{margin-top:11vh;border-top:1px solid var(--ink);padding-top:18px;font-size:12px;line-height:2}
-/* スクロールで会話が増える。動きは opacity と transform だけ、既存の --ease を使う。
-   JSが無いとき・動きを減らす設定では、最初から全部見える */
-.js .reveal{opacity:0;transform:translateY(14px);transition:opacity 420ms var(--ease),transform 420ms var(--ease)}
+.story .end{margin-top:13vh;border-top:1px solid var(--ink);padding-top:18px;font-size:12px;line-height:2;text-align:center;max-width:none}
+/* 動的モーション：スクロールで会話が順に立ち上がり、写真は幕が上がるように開く。
+   opacity / transform / clip-path だけ、既存 --ease。JSなし・reduced-motionでは全部見える */
+.js .reveal{opacity:0;transform:translateY(22px);
+transition:opacity 640ms var(--ease) var(--d,0ms),transform 640ms var(--ease) var(--d,0ms)}
 .js .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-@media(max-width:760px){.msg{max-width:88%}.scene>h2 b{font-size:21px}.decided{grid-template-columns:1fr}
-.decided b{border-right:0;border-bottom:1px solid var(--line)}}
+.js .talk .av{transform:scale(.88);transition:transform 640ms var(--ease) var(--d,0ms)}
+.js .talk.in .av{transform:none}
+.js .scene>h2 i{transform:scaleX(0);transition:transform 720ms var(--ease) 120ms}
+.js .scene>h2.in i{transform:none}
+.js .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 900ms var(--ease)}
+.js .wipe.in{clip-path:inset(0 0 0 0)}
+.js .wipe img{transform:scale(1.035);transition:transform 1200ms var(--ease)}
+.js .wipe.in img{transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal,.js .talk .av,.js .scene>h2 i,.js .wipe,.js .wipe img{
+opacity:1;transform:none;clip-path:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:760px){.story .cast{gap:6vw}.story .person .face,.story .person .plate{width:96px;height:96px}
+.talk{grid-template-columns:48px 1fr;gap:14px}.talk .av{width:48px;height:48px;font-size:18px}
+.talk p{font-size:15.5px;line-height:2.05}.talk.an{margin-left:0}.talk.client{margin-right:0}
+.decided{grid-template-columns:1fr}.decided b{border-right:0;border-bottom:1px solid var(--line)}}
 /* ---- About プロフィール（2026-12-21歩夢提示の形）----
    左に題字、右に円形の顔写真と名前、下に中央寄せの肩書きと順序。
    円は図面の中で唯一の曲線。寸法線と罫はそのまま残し、影・装飾は足さない */
@@ -288,7 +313,7 @@ padding-left:16px;line-height:1.6;margin:0 0 7vh}
 .profile h1 em{font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:.06em}
 .profile figure{margin:0;text-align:center}
 .profile figure img{width:min(200px,24vw);aspect-ratio:1;object-fit:cover;border-radius:50%;
-border:1px solid var(--line);display:block}
+border:1px solid var(--line);display:block;object-position:50% 28%}
 .profile figcaption{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.12em;margin-top:20px}
 .profile .intro{text-align:center;margin-top:9vh}
 .profile .intro p{margin:0 auto;max-width:34em}
@@ -479,7 +504,7 @@ STORIES={
   "残高の正はSquare。アプリは、それを読む側に立つ。",None),
  ("画面は、二人分",[("client","お客さまの画面だけ作れば、済みますか。"),
    ("an","済みません。来店の場面には、提示する人と、確かめる人がいます。お客さま向けの会員画面と、スタッフ向けの確認操作。その両方を設計して、情報の呼び方と順番を揃えます。片側だけ整えても、店頭で言葉が合いません。")],
-  "顧客の画面とスタッフの確認操作を、同じ情報設計で。",None),
+  "顧客の画面とスタッフの確認操作を、同じ情報設計で。","screens"),
  ("急ぐ時間と、選ぶ時間",[("client","会員証も特典も履歴も、全部一画面に入れたいんです。"),
    ("an","入ります。ただし、同じ重さでは置きません。会員証の提示は数秒で済ませたい。特典探しは、比べて選ぶ時間そのものに価値があります。急ぐものを上に固定し、選ぶものには下に広い面積を渡す。優先順位は機能の数ではなく、使う場面の時間で決めます。")],
   "提示する／探す／確認する。時間で分ける。",0),
@@ -499,10 +524,10 @@ STORIES={
    ("an","いちばん危ないのは、分からないまま成功にすることです。Squareからの応答が途切れたら成功とはみなさず、復旧してから保存された結果を確かめる方針にしました。特典や残高の数字は、楽観で進めていいものではありません。"),
    ("an","故障の想定は6件置いて、テストは全430件を通っています。ただし、これは試験の結果です。本番で動いた証拠として置き換えたりはしません。")],
   "応答が途切れたら成功にしない。復旧後に保存結果を確認。故障想定6件、テスト430件通過。",None),
-],"ここまでが、セカンドブレインのプロジェクト概要と、技術の決定・検証の記録に残る範囲です。顧客との打ち合わせ議事録と正式な要件書の本文は、確認できた記録にはありません。掲載しているのはFigmaと会員体験のプロトタイプで、ドラフトPRとテストの記録も、本番公開や導入の効果を示すものではありません。QRや会員IDなどの識別情報は伏せています。"),
+],"Figmaとプロトタイプの記録です。本番公開や導入の効果を示すものではありません。QRや会員IDなどの識別情報は伏せています。"),
 }
 STORY_JS="""<script>
-(function(){var els=[].slice.call(document.querySelectorAll(".reveal"));
+(function(){var els=[].slice.call(document.querySelectorAll(".reveal,.wipe"));
 if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
  if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},
@@ -511,13 +536,26 @@ els.forEach(function(e){io.observe(e)})})();
 </script>"""
 def story_html(slug,w,i):
  title,scenes,end=STORIES[slug]; imgs=w[8]; out=""
+ face=f'<img class="av" src="../images/profile-face.jpg" alt="" loading="lazy">'
+ plate='<span class="av plate" aria-hidden="true">店</span>'
  for k,(name,msgs,dec,im) in enumerate(scenes):
-  m="".join(f'<div class="msg {who} reveal"><span class="who">{"お 店" if who=="client" else "A N"}</span><div class="bub">{t}</div></div>' for who,t in msgs)
-  f=f'<div class="reveal">{fig(imgs[im])}</div>' if im is not None else ""
-  out+=f'<section class="scene"><h2 class="reveal"><span style="margin:0">場 面 {k+1}</span><b>{name}</b></h2>{m}{f}<div class="decided reveal"><b>決めたこと</b><span>{dec}</span></div></section>'
+  m=""
+  for j,(who,t) in enumerate(msgs):
+   av=face if who=="an" else plate; nm="AN" if who=="an" else "お店"
+   m+=f'<div class="talk {who} reveal" style="--d:{min(j,4)*70}ms">{av}<p><b>{nm}：</b>{t}</p></div>'
+  if im=="screens":
+   f='<figure class="shot wide wipe"><img src="../assets/selected-work/tamary-figma-screens.png" alt="Figma — カード、チケット、履歴、メニュー、スタッフ確認までの一連の画面" loading="lazy"><figcaption><span>Figma ― お客さまの画面から、スタッフの確認まで</span><span>1024 × 158</span></figcaption></figure>'
+  elif im is not None:
+   f=fig(imgs[im]).replace("<figure",'<figure class="shot wipe"',1) if 'class=' not in fig(imgs[im]).split(">")[0] else fig(imgs[im]).replace('class="','class="shot wipe ',1)
+  else: f=""
+  out+=f'<section class="scene"><h2 class="reveal"><span>{k+1:02d}</span><b>{name}</b><i></i></h2>{m}{f}<div class="decided reveal"><b>決めたこと</b><span>{dec}</span></div></section>'
+ cast='''<div class="cast reveal"><p class="k">P R O F I L E</p>
+ <div class="person"><span class="plate" aria-hidden="true">店</span><b>お店</b><p>会員証と特典を、来店のたびに迷わず扱いたい。決済は今のレジのまま。</p></div>
+ <div class="person"><img class="face" src="../images/profile-face.jpg" alt="中島 歩夢"><b>中島 歩夢</b><p>横浜を拠点とするデザイナー／開発者。余白を、設計する。</p></div></div>
+ <figure class="hero wipe"><img src="../assets/selected-work/tamary-poster.jpg" alt="会員証のプロトタイプ。カード、チケット、履歴"><figcaption><span>Tamary ― 会員体験のプロトタイプ</span><span>Figma／プロトタイプ</span></figcaption></figure>'''
  return f"""<script>document.documentElement.classList.add("js")</script><div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{w[1]}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">この仕事の話</span></p>
  <h1>{title}</h1></div>
- <div class="story"><p class="how"><b>読 み 方</b>記録に残る課題と決定、検証の結果を、会話の形に組み直したものです。問いかけも記録の論点から置いたもので、実際の発言の引用ではありません。記録に無い要望・日付・数字は足していません。下へ読むごとに、会話と「決めたこと」が増えていきます。</p>
+ <div class="story">{cast}
  {out}
  <p class="end">{end}</p>
  <p class="more">{ref(slug+".html","図 "+str(i+1)+"　"+w[1]+"の画面へ戻る",back=True)}</p></div>{STORY_JS}"""
@@ -573,7 +611,7 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
 about='''<div class="profile"><div class="head"><div>
 <p class="eyebrow">Design the Margin</p>
 <h1>余白を、<span class="gap"></span><em>設計する。</em></h1></div>
-<figure><img src="images/profile-face.jpg" alt="中島 歩夢" width="190" height="190">
+<figure><img src="images/profile-face.jpg" alt="中島 歩夢" width="591" height="591">
 <figcaption>中島 歩夢</figcaption></figure></div>
 <div class="intro"><p class="role">横浜を拠点とするデザイナー／開発者</p>
 <p class="seq">Subject → Question → Structure → Margin → Action</p>
@@ -589,6 +627,6 @@ about='''<div class="profile"><div class="head"><div>
 for i,w in enumerate(works):
  if w[0] in STORIES: (R/"works"/f"{w[0]}-story.html").write_text(page(w[1]+" ― この仕事の話",story_html(w[0],w,i),"../"))
 stories="".join(f'<p class="more">{ref("works/"+w[0]+"-story.html","図 "+str(i+1)+"　"+w[1]+" ― この仕事の話")}</p>' for i,w in enumerate(works) if w[0] in STORIES)
-about+=f'<h2 class="sec">仕 事 の 話</h2><p>実績ごとに、課題がどう決まっていったかを会話の形で読めます。記録にある課題と決定の組み直しで、実際の発言の引用ではありません。</p>{stories}'
+about+=f'<h2 class="sec">仕 事 の 話</h2><p>実績ごとに、課題がどう決まっていったかを会話の形で読めます。</p>{stories}'
 (R/"about.html").write_text(page("About",about,current="about"))
 print("pages",2+len(works)+len(STORIES))
