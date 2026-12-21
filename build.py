@@ -1,0 +1,385 @@
+#!/usr/bin/env python3
+# 世界観: 余白を測る図面。PF自体は一枚の設計図面で、各実績は図面目録に載る一葉。
+# 線・注釈・寸法は意味のあるものだけ（実際の余白、画像の実寸、画面の状態）。
+# 画像は一切切り抜かない。全体を原寸比率で見せ、文字と画面の緊張は配置で作る。
+import pathlib
+R=pathlib.Path(__file__).parent
+# 素材はリポジトリ内の既存 assets/ images/ media/ を相対パスで指す
+B="../"  # works/ の詳細ページから
+ROOT=""  # トップから
+CSS='''
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Noto+Sans+JP:wght@400;500&display=swap");
+:root{--bg:#FBFBFA;--ink:#050505;--line:#D7D7D7;--ease:cubic-bezier(.16,1,.3,1);
+--serif:"Shippori Mincho","Hiragino Mincho ProN",serif;--sans:"Noto Sans JP",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.9;font-size:15px;font-variant-numeric:tabular-nums}
+::selection{background:#050505;color:#FBFBFA}
+a{color:inherit;text-underline-offset:5px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(5,5,5,.12)}
+:focus-visible{outline:2px solid #050505;outline-offset:3px}
+svg.arr{width:20px;height:12px;flex:none;transition:transform 180ms var(--ease)}
+/* 操作部品は図面の言葉で：表のセル、検図の四角、見出し札。角丸・カプセル・影は使わない。
+   押せるものは必ず墨の枠を持ち、触れると墨に反転する（これが唯一の合図） */
+.skip{position:fixed;top:14px;left:14px;z-index:10;background:var(--bg);border:1px solid var(--ink);
+padding:0 20px;min-height:48px;display:flex;align-items:center;font-size:12px;letter-spacing:.14em;
+text-decoration:none;transform:translateY(-220%)}
+.skip:focus{transform:none}
+.ref{display:inline-flex;align-items:stretch;min-height:52px;border:1px solid var(--ink);background:var(--bg);
+text-decoration:none;transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+.ref .k{display:flex;align-items:center;padding:0 14px 0 17px;border-right:1px solid var(--line);
+font-size:11px;letter-spacing:.3em}
+.ref .v{display:flex;align-items:center;padding:0 24px;font-family:var(--serif);font-size:17px;letter-spacing:.06em;line-height:1.4}
+.ref .go{display:flex;align-items:center;padding:0 18px;border-left:1px solid var(--line)}
+.ref:active{transform:scale(.98)}
+/* 図面枠：ページそのものが一葉。内側の余白は飾りではなく、この設計の最初の判断 */
+body::before{content:"";position:fixed;inset:14px;border:1px solid var(--ink);pointer-events:none;z-index:5}
+header{position:fixed;top:14px;right:14px;z-index:6;display:flex;background:var(--bg);border-left:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+header a{display:flex;align-items:center;gap:11px;min-height:48px;text-decoration:none;font-size:12px;
+letter-spacing:.14em;padding:0 26px;line-height:1;
+transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+header a+a{border-left:1px solid var(--line)}
+/* 検図欄の四角：今いる葉だけ塗る */
+header a::before{content:"";width:6px;height:6px;border:1px solid currentColor;flex:none}
+header a[aria-current="page"]::before{background:currentColor}
+header a:active{transform:scale(.97)}
+main{padding:0 7vw 0}
+h1,h2,.dec{font-family:var(--serif);font-weight:500}
+p{max-width:36em;margin:0 0 1em}
+.small{font-size:11px;letter-spacing:.06em;line-height:2}
+.vert{writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.42em}
+/* ---- 表紙 ---- */
+.cover{min-height:100svh;position:relative;padding-top:16vh}
+.cover .vert{position:absolute;right:-2vw;top:12vh;font-size:15px;height:62vh}
+.cover h1{font-size:clamp(44px,8.2vw,118px);line-height:1.28;letter-spacing:.01em;margin:0}
+.cover h1 .gap{display:block;height:.9em}
+.cover h1 em{font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:.06em}
+.cover .note{margin-top:9vh;max-width:24em;font-size:13px}
+/* 寸法線：余白そのものを測って見せる */
+.dim{position:relative;border-top:1px solid var(--ink);margin:10vh 0 0;height:0}
+.dim::before,.dim::after{content:"";position:absolute;top:-6px;width:1px;height:12px;background:var(--ink)}
+.dim::before{left:0}.dim::after{right:0}
+.dim span{position:absolute;top:-.9em;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 18px;font-size:11px;letter-spacing:.2em;white-space:nowrap}
+/* 表題欄：図面の右下に置く、あの表 */
+.titleblock{margin:12vh 0 0 auto;width:min(430px,100%);border:1px solid var(--ink);font-size:11px}
+.titleblock div{display:grid;grid-template-columns:7em 1fr;border-bottom:1px solid var(--line)}
+.titleblock div:last-child{border:0}
+.titleblock b{font-weight:400;letter-spacing:.3em;padding:9px 14px;border-right:1px solid var(--line)}
+.titleblock span{padding:9px 14px}
+/* ---- 図面目録 ---- */
+.index{margin:22vh 0 0}
+.index h2,.sec{font-size:13px;font-family:var(--sans);letter-spacing:.5em;font-weight:500;margin:0 0 34px}
+.index a{display:grid;grid-template-columns:4em 1fr auto 64px;gap:3vw;align-items:center;
+padding:0 0 0 2px;min-height:76px;border-top:1px solid var(--line);text-decoration:none;
+transition:background-color 160ms ease}
+.index .go{align-self:stretch;display:flex;align-items:center;justify-content:center;
+border-left:1px solid var(--line);transition:background-color 160ms ease,color 160ms ease}
+.index a:active .go{background:var(--ink);color:var(--bg)}
+.index a:last-child{border-bottom:1px solid var(--line)}
+.index .no{font-size:11px;letter-spacing:.15em}
+.index .nm{font-family:var(--serif);font-size:clamp(20px,3vw,34px);line-height:1.4}
+.index .st{font-size:11px;text-align:right}
+/* ---- 一葉ずつ。余白のリズムは均等にしない ---- */
+.sheet{position:relative;margin-top:20vh}
+.sheet:nth-of-type(odd){margin-top:15vh}
+.sheet .vert{position:absolute;top:0;font-size:12px;color:var(--ink)}
+.sheet.l .vert{left:-4.5vw}.sheet.r .vert{right:-4.5vw}
+.dec{font-size:clamp(28px,4.2vw,58px);line-height:1.5;letter-spacing:.01em;margin:0 0 8vh;max-width:13em}
+.sheet.r .dec{margin-left:auto}
+figure{margin:0}
+img,video{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+figcaption{font-size:11px;letter-spacing:.05em;margin-top:12px;display:flex;gap:2em;flex-wrap:wrap}
+figcaption .px{margin-left:auto;letter-spacing:.15em}
+.portrait{max-width:360px}.mid{max-width:78%}.off{margin-left:22%}.off2{margin-left:12%}
+.sheet .meta{display:grid;grid-template-columns:repeat(3,auto);gap:0;width:fit-content;
+border:1px solid var(--ink);font-size:11px;margin-bottom:6vh}
+.sheet .meta span{padding:8px 18px}.sheet .meta span+span{border-left:1px solid var(--line)}
+.sheet.r .meta{margin-left:auto}
+.more{margin-top:6vh;max-width:none}
+/* 画面の見出し札：下の罫に食い込ませ、押せる画面であることを札で示す */
+.shot{position:relative;display:block;text-decoration:none}
+.shot img{transition:border-color 160ms ease}
+.shot .tag{position:absolute;right:0;bottom:0;transform:translateY(50%);display:flex;align-items:stretch;
+min-height:42px;border:1px solid var(--ink);background:var(--bg);font-size:11px;letter-spacing:.14em;line-height:1;
+transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+.shot .tag span{display:flex;align-items:center;padding:0 16px}
+.shot .tag .go{display:flex;align-items:center;padding:0 14px;border-left:1px solid var(--line)}
+.shot:active .tag{transform:translateY(50%) scale(.97)}
+figure.linked figcaption{margin-top:36px}
+/* 部：15図を4つの束に分ける。目録も本文も同じ分け方で、数が増えても迷子にならない */
+.index h3{display:flex;align-items:baseline;gap:2em;margin:9vh 0 18px;font-size:11px;letter-spacing:.3em;font-weight:500}
+.index h3:first-of-type{margin-top:0}
+.index h3 b{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:.08em}
+.index h3 span{margin-left:auto;letter-spacing:.15em}
+.part{margin-top:30vh;border-top:1px solid var(--ink);padding-top:22px;display:flex;align-items:baseline;gap:3vw}
+.part .k{font-size:11px;letter-spacing:.4em}
+.part h2{font-size:clamp(26px,3.6vw,46px);margin:0;letter-spacing:.04em}
+.part .n{margin-left:auto;font-size:11px;letter-spacing:.2em;white-space:nowrap}
+.part+.sheet{margin-top:12vh}
+/* 画像待ちの枠：無い画面を作らない。図枠と寸法線と理由だけを置く */
+.wait{border:1px solid var(--ink);min-height:340px;position:relative;display:flex;flex-direction:column;
+justify-content:center;padding:8vh 7vw;background:var(--bg)}
+.wait::before,.wait::after{content:"";position:absolute;left:7vw;right:7vw;height:1px;background:var(--line)}
+.wait::before{top:34px}.wait::after{bottom:34px}
+.wait .k{font-size:11px;letter-spacing:.5em;margin:0 0 18px}
+.wait .t{font-family:var(--serif);font-size:clamp(24px,3.2vw,40px);line-height:1.6;margin:0;max-width:14em}
+.wait .d{font-size:12px;margin:22px 0 0;max-width:32em}
+.shot .wait{transition:background-color 160ms ease}
+@media(hover:hover) and (pointer:fine){.shot:hover .wait{background:#F0F0EE}}
+.poster{max-width:520px}.square{max-width:500px}
+/* ---- 詳細 ---- */
+.lead{padding:18vh 0 6vh;position:relative}
+.lead h1{font-size:clamp(34px,5.6vw,76px);line-height:1.5;margin:0;max-width:12em}
+h2.sec{margin-top:20vh}
+.diagram{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:10em 1fr 1fr;gap:4vw;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row b{font-family:var(--serif);font-weight:500;font-size:22px}
+.stack figure{margin-top:14vh}.stack figure:first-child{margin-top:0}
+footer{margin:26vh 0 0;padding:26px 0 60px;border-top:1px solid var(--ink);
+display:flex;justify-content:space-between;gap:4vw;font-size:11px;letter-spacing:.15em}
+@media(hover:hover) and (pointer:fine){
+header a:hover,.ref:hover{background:var(--ink);color:var(--bg)}
+.ref:hover .k,.ref:hover .go,.shot:hover .tag .go{border-color:#454543}
+.ref:hover svg.arr,.index a:hover svg.arr,.shot:hover svg.arr{transform:translateX(4px)}
+.ref.back:hover svg.arr{transform:translateX(-4px)}
+.index a:hover{background:#F0F0EE}
+.index a:hover .go{background:var(--ink);color:var(--bg)}
+.index a:hover .nm{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.shot:hover img{border-color:var(--ink)}
+.shot:hover .tag{background:var(--ink);color:var(--bg)}}
+/* キーボードでも触れたときと同じ反転（輪郭だけに頼らない） */
+header a:focus-visible,.ref:focus-visible{background:var(--ink);color:var(--bg)}
+.index a:focus-visible{background:#F0F0EE}.index a:focus-visible .go{background:var(--ink);color:var(--bg)}
+.shot:focus-visible img{border-color:var(--ink)}.shot:focus-visible .tag{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+a,svg.arr,.shot .tag{transition:background-color 120ms ease,color 120ms ease!important}
+a:hover svg.arr,a:focus-visible svg.arr{transform:none!important}
+.ref:active,header a:active{transform:none}.shot:active .tag{transform:translateY(50%)}}
+@media(max-width:760px){body::before{inset:8px}header{top:8px;right:8px}main{padding:0 8vw}
+.cover .vert{right:-4vw}.sheet .vert{display:none}.mid{max-width:100%}.off,.off2{margin-left:0}
+.row{grid-template-columns:1fr;gap:2px}.index a{grid-template-columns:3em 1fr 48px;gap:4vw;min-height:68px}.index .st{display:none}
+.ref .v{padding:0 18px}.ref .go{padding:0 14px}header a{padding:0 20px}
+.sheet,.sheet:nth-of-type(odd){margin-top:14vh}.part{margin-top:20vh}.portrait{max-width:82%}.wait{min-height:260px;padding:7vh 8vw}}
+/* ---- トップは表紙と目録だけ。案件の本文は詳細の一葉で読む ---- */
+.cover{min-height:auto;padding-top:13vh}
+.cover .note{margin-top:6vh}.dim{margin-top:6vh}.titleblock{margin-top:7vh}
+.cover .toindex{margin-top:5vh}
+.index{margin-top:14vh;scroll-margin-top:70px}
+.index .how{font-size:12px;margin:-14px 0 4vh;max-width:34em}
+.index h3{margin:7vh 0 0;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.index h3:first-of-type{margin-top:0}
+/* 目録は図面の台帳。二列の罫の中に、図番・小図・判断一行を置く。カードにはしない */
+.ledger{display:grid;grid-template-columns:1fr 1fr;column-gap:4vw}
+.index .ledger a{display:grid;grid-template-columns:132px 1fr 44px;gap:20px;align-items:center;
+min-height:0;padding:18px 0 18px 2px;border-top:0;border-bottom:1px solid var(--line)}
+.index .ledger a:last-child{border-bottom:1px solid var(--line)}
+/* 小図：切り抜かない。図枠の中で全体を縮尺表示する（contain） */
+.thumb{width:132px;height:96px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:border-color 160ms ease}
+.thumb img{width:100%;height:100%;object-fit:contain;border:0;background:transparent}
+.thumb.waiting{background:var(--bg);border-color:var(--ink);font-size:10px;letter-spacing:.35em;text-align:center;line-height:2;padding:6px}
+.index .tx{min-width:0}
+.index .no{display:block;font-size:10px;letter-spacing:.18em;margin-bottom:5px}
+.index .nm{display:block;font-size:19px;line-height:1.45}
+.index .jd{display:block;font-size:12px;line-height:1.8;margin-top:6px}
+.index .st{display:block;font-size:10px;letter-spacing:.06em;margin-top:7px;text-align:left}
+.index .ledger .go{align-self:stretch;min-height:96px}
+.index a:active{transform:scale(.995)}
+/* 詳細の送り：前の図／目録／次の図を一枚の表に */
+.pager{display:grid;grid-template-columns:1fr auto 1fr;border:1px solid var(--ink);margin-top:12vh}
+.pager a{display:flex;flex-direction:column;gap:4px;padding:20px 22px;text-decoration:none;min-height:96px;justify-content:center;
+transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease)}
+.pager a+a{border-left:1px solid var(--line)}
+.pager .k{font-size:10px;letter-spacing:.3em}
+.pager .v{font-family:var(--serif);font-size:18px;line-height:1.5}
+.pager .next{text-align:right;align-items:flex-end}
+.pager .home{align-items:center;text-align:center}
+.pager a:active{transform:scale(.99)}
+.pager .none{padding:20px 22px;min-height:96px;display:flex;align-items:center;font-size:10px;letter-spacing:.3em}
+.pager .none+.home{border-left:1px solid var(--line)}
+@media(hover:hover) and (pointer:fine){
+.index .ledger a:hover .thumb{border-color:var(--ink)}
+.pager a:hover{background:var(--ink);color:var(--bg)}}
+.index .ledger a:focus-visible .thumb{border-color:var(--ink)}
+.pager a:focus-visible{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.ledger{grid-template-columns:1fr}}
+@media(max-width:760px){
+.index .ledger a{grid-template-columns:96px 1fr 40px;gap:16px;padding:16px 0 16px 2px}
+.thumb{width:96px;height:76px}.index .ledger .go{min-height:76px}
+.index .st{display:block}.index .nm{font-size:17px}
+.pager{grid-template-columns:1fr}.pager a+a,.pager .none+.home{border-left:0;border-top:1px solid var(--line)}
+.pager .next{text-align:left;align-items:flex-start}.pager a,.pager .none{min-height:72px}}
+'''
+# 画像: 既存PF selected-work（最新掲載）を正とし、ファイル名の日付で新旧を判定。
+# (src, 注釈, 実寸, class) / videoは ("video", src, poster, 注釈)
+works=[
+("tamary","Tamary","会員証を出す時間と、特典を探す時間を、同じ画面で競わせない。","スマホUI","会員証","Figma／プロトタイプ",
+"会員証の提示は数秒で済ませたい。特典探しは、比べて選ぶ時間そのものに価値があります。急ぐものを上に固定し、選ぶものには下に広い面積を渡す。情報の優先順位を、機能の数ではなく、使う場面の時間で決めました。",
+[("提示する","会員証","迷わず届く位置に固定する"),("探す","特典・店舗","比べられる面積を渡す"),("確認する","残高・履歴","会員証の次に置く")],
+[("assets/selected-work/tamary-figma-home.png","Figma — 会員ホーム。残高、特典、履歴、会員QRへの導線","356 × 790","portrait"),
+ ("video","media/selected-work/tamary-membership-prototype.mp4","assets/selected-work/tamary-poster.jpg","プロトタイプ動画 — 会員証の提示までの動作")]),
+("wholesale","KicksWrap 卸受注","注文の状態ではなく、次にすべきことが見える画面にする。","業務UI","卸受注","UIモック（架空データ） 2026.10.13",
+"卸の受注では、商品・数量・精算・注文の状態が絡み合います。状態を並べるだけでは、担当者は次に何をすべきか分かりません。どの画面でも「次にすること」が一つに絞れるよう、業務の流れと画面を対応させました。",
+[("商品","選ぶ","在庫と単価を並べて見せる"),("カート・精算","確かめる","数量と金額を同じ画面で照合する"),("注文","処理する","状態より、次にすべきことを前に出す")],
+[("assets/selected-work/wholesale-orders-mock-20261013.jpg","UIモック — 受注一覧（管理側）。絞り込みと、注文・請求・発送の状態","1265 × 712",""),
+ ("assets/selected-work/wholesale-products-mock-20261013.jpg","UIモック — 商品選択（卸先）。検索とカテゴリ、価格を見て追加する","1265 × 712","mid off"),
+ ("assets/selected-work/wholesale-detail-mock-20261013.jpg","UIモック — 注文詳細（管理側）。明細の確認から承認まで","1265 × 712","")]),
+("drshin","Dr.SHIN","顧客の疑問の順番と、運用が確かめる順番を、つなぐ。","診断UI","靴のケア","本番稼働／公開画面 2026.12.21",
+"靴の汚れに困る人の出発点は、商品名ではなく「これは落とせるか」です。素材と状態を確かめ、理由を示してからケアの方法へつなぐ。裏側では、診断の状況をBrainの中で見渡し、未確定の成果を確定した数字と混ぜない。入口と確認の画面を、同じ流れとして設計しました。",
+[("疑問","落とせるか","写真と素材から入る"),("判断","なぜそう言えるか","根拠を先に示す"),("確認","どう使われたか","未確定を確定と分けて見る")],
+[("assets/drshin-public.jpg","公開画面 — シューケア相談室（2026.12.21撮影・質問未入力）。ケアの相談と、配送や注文の問い合わせ先を、入口で分ける","439 × 743","portrait"),
+ ("assets/selected-work/brain-diagnosis-mock-20261022.jpg","実装UI — Brain内の診断の状況確認（2026.10.22・架空データ）。取得時刻と、未確定の成果を分けて示す","1425 × 950",""),
+ ("assets/selected-work/brain-wireframe-diagnosis-20261116.jpg","操作設計プロトタイプ — Brain内の診断の集計（2026.11.16・架空データ・実サービス未接続）","1280 × 906","mid off"),
+ ("video","media/selected-work/drshin-shoe-diagnosis.mp4","assets/selected-work/kw-poster.jpg","本番の動作動画（2026.09.04収録） — 写真の選択から、AI診断の結果と推奨商品まで。現在の画面とは異なる場合があります")]),
+("cs","KicksWrap CS","AIに任せる判断と、人が持つ判断を、画面で分ける。","業務UI","問い合わせ対応","Brain内UI／架空データ 2026.12.21",
+"自動化の品質は、どこまで任せるかの線引きで決まります。分類と下書きはAI、送信と例外対応は人。CSは単体の画面をやめ、知識と診断と同じBrainの中へ移しました。境目が見える受信箱にし、担当者の前には確認すべきものだけが残る形にしています。",
+[("AI","分類・下書き","件数の多さを引き受ける"),("人","送信・例外対応","責任を持つ"),("画面","境目の表示","判断が要る件だけを残す")],
+[("assets/brain-cs-inbox-synthetic.jpg","Brain内の受信箱（2026.12.21撮影・架空データ）。受信一覧と会話、AIの下書き、人が編集して送る欄。氏名と連絡先は伏せた架空の問い合わせです","1576 × 898",""),
+ ("assets/selected-work/brain-cs-mock-20261022.jpg","実装UI — Brain内のメールCS（2026.10.22・架空データ）。件数、送信の区分、スレッドと下書きの状態。第1段階の状況確認で、返信操作の画面ではありません","1425 × 950","mid"),
+ ("assets/selected-work/brain-wireframe-cs-analytics-20261116.jpg","操作設計プロトタイプ — CS対応の分析（2026.11.16・架空データ・実サービス未接続）。問い合わせの種類と、AI・人の対応状況","1280 × 906","off2 mid")]),
+("brain","AI Brain","知識を貯める場所ではなく、使う場所につながる形にする。","情報設計","知識基盤","UIモック 2026.10.22／ワイヤーフレーム 2026.11.16",
+"ノート、処理待ち、関係図、診断。役割ごとに画面を分けながら、情報がどこから来て、どこで使われるかを追えるようにしました。つながりが見えることが、信頼の前提です。",
+[("取り込む","ノート・資料","出所を残す"),("整える","処理待ち・関係図","つながりを見せる"),("使う","診断・CS","参照元へ戻れる")],
+[("assets/selected-work/brain-dashboard-mock-20261022.jpg","UIモック — 統合管理画面（2026.10.22・架空データ）","1425 × 950",""),
+ ("assets/selected-work/brain-wireframe-notebook-20261116.jpg","ワイヤーフレーム — 資料・チャット・下書きの3カラム（2026.11.16）","1280 × 906","mid off"),
+ ("assets/selected-work/brain-wireframe-map-20261116.jpg","ワイヤーフレーム — 画面の関係図。確認から改善までのつながり（2026.11.16）","1280 × 906","")]),
+("shiftai","SHIFT AI","作る工程と、承認する工程を混ぜない。","運用UI","告知配信","再現画面（架空データ） 2026.10.12",
+"告知の制作では、原稿を作る速さと、出す前の確認の正確さが衝突します。工程を分け、承認の画面では日時・宛先・リンクだけが目に入るよう、情報を絞りました。",
+[("制作","原稿・画像","速さを優先する"),("確認","日時・宛先・リンク","確認項目だけを見せる"),("配信","予約・記録","配信の記録を残す")],
+[("assets/selected-work/broadcast-screen-recreated-20261012.png","再現画面 — 配信管理。実装の構成をもとに作り直した説明用の画像で、企画・件数・日程は架空","1586 × 992","")]),
+("storefront","KicksWrap 商品ページ改善","人にも、検索とAIにも、同じ構造で伝える。","情報設計","商品ページ","公開画面 2026.10.13／本番反映",
+"商品説明、比較、FAQ。情報は足すほど伝わらなくなります。見出しの階層、比較表、質問と回答の形を整え、外部のページビルダーに頼っていた対象をShopifyの標準構成へ段階的に移しました。読む人と、読み取る機械と、更新する担当者の三方に、同じ構造で渡します。",
+[("読む人","比べる・確かめる","違いを同じ表に置く"),("検索・AI","読み取る","見出しと形を整える"),("担当者","更新する","標準構成で編集できる")],
+[("assets/selected-work/storefront-comparison-live-20261013.jpg","公開画面 — 商品ページの比較表（2026.10.13撮影）。特徴、サイズ、カラー、先端チップの違い","1265 × 712",""),
+ ("assets/selected-work/storefront-faq-live-20261013.jpg","公開画面 — FAQ（2026.10.13撮影）。質問を選ぶと回答が開く","1265 × 712","mid off")]),
+("product-photos","商品画像作成","一枚の上手さより、増えても崩れない決まりを作る。","グラフィック","商品画像","2024–／EC・Amazon両対応",
+"ECの商品画像が少なく、特徴を補う画像がありませんでした。Amazonと両用できる文字主体の型を選び、文字の3階層、背景の濃さ、配色を決まりにしました。画一的な型にはせず、商品ごとに表情が出る幅を残しています。",
+[("型","文字主体","撮影に頼らず伝える"),("決まり","階層・濃さ・配色","増えても破綻しない"),("幅","商品ごとの表情","画一化しない")],
+[("images/kw/product-keeper.webp","商品画像 — キーパー","500 × 500","square"),
+ ("images/kw/product-shoelaces.webp","商品画像 — シューレース","500 × 500","square off"),
+ ("images/kw/product-eraser.webp","商品画像 — 消しゴム","500 × 500","square")]),
+("inventory","KicksWrap 在庫一元管理","在庫の数より、その数がいつ・どこから来たかを見せる。","業務UI","在庫・補充","本番稼働／架空データ 2026.12.21",
+"倉庫、物流、EC、卸で扱う在庫を、同じ業務の流れで捉えます。一覧の数字だけでは判断できないので、取得の時刻と出所、注文できる数、発注の判定、欠品の候補を同じ画面に置きました。古い数字は古いと分かる形にし、確認が要る例外は人が判断します。",
+[("数","拠点ごとの在庫","出所と取得時刻を添える"),("判定","発注・欠品","根拠の数字と並べる"),("例外","確認が要る項目","人に判断を残す")],
+[("assets/inventory-demo.png","在庫一覧 — 本番と同じ画面（2026.12.21撮影・すべて架空データ）。拠点ごとの数、販売可能数、在庫ありと要発注の状態。画面内の日付と数字も架空です","1561 × 889",""),
+ ("assets/stockout-demo.png","発注シートと欠品判定 — 本番と同じ画面（2026.12.21撮影・すべて架空データ）。販売可能数と30日売上を並べ、差と判定を示す。発報はOFFで、通知は送信されません","1561 × 889","mid")]),
+("asklayer","KicksWrap 自作AskLayer","顧客の声を、借りた仕組みの外へ出さない。","業務UI","顧客アンケート","本店配備済み・配信OFF",
+"外部サービスのアンケートに代わる、オンラインストア向けの顧客アンケートです。既存の運用を引き継ぎながら、ストアの要件に合わせて直せる形にしました。作成、公開、回答、集計、書き出しまでを一続きにし、実配信は内容を確認してから入れる順番にしています。",
+[("作る","設問・公開","ストアの中で完結する"),("集める","回答","配信は確認の後に入れる"),("使う","集計・書き出し","改善へ戻せる")],
+[("assets/asklayer-dev-synthetic-response.png","回答プレビュー — 開発店の隔離試験（2026.12.21撮影・合成データのみ、送信OFF）。設問は1問ずつ、必須と進み具合を示し、選択肢は大きく押せる形に","1400 × 738",""),
+ ("assets/asklayer-dev-synthetic-analytics.png","集計と書き出し — 同じ合成試験の回答完了1件（2026.12.21撮影）。版ごとに集計し、書き出しは1件1行。閲覧の計測記録が無い指標は、数字を作らず未計測と示す","1400 × 842","mid")]),
+("analytics","売上分析","数字を並べるより、優先度を決められる切り口を置く。","情報設計","売上分析","図解／スプレッドシート",
+"KicksWrapのShopifyの売上を、商品別・時系列・チャネル別に切って見るスプレッドシートです。41,000件の取引を対象に、売上低下の原因を特定し、改善の優先度を判断できる状態を作ることが目的でした。",
+[("取り込む","Shopifyの売上","手作業を挟まない"),("切る","商品・時期・チャネル","原因の在り処を絞る"),("決める","改善の優先度","数字の次に置く")],
+[("images/diagrams/dashboard.svg","図解 — 売上分析の構成。実画面の撮影ではなく、仕組みを示す図","800 × 500","")]),
+("sagyo-hisho","作業秘書","作業を自動化する前に、作業の決まりを資産にする。","運用設計","告知運用","図解／守秘案件",
+"週数十本の告知を、最小人数で回していました。実際の作業を記録して体系化し、ルールと流れを一つのプロジェクトとして残す。AIが初見で作業を始められ、人は最終確認だけに集中できる状態を作りました。結果の数値と運用の詳細は守秘のため出しません。",
+[("記録する","実際の作業","暗黙の決まりを出す"),("束ねる","ルールと流れ","初見で始められる"),("残す","最終確認","人の判断だけを残す")],
+[("images/diagrams/sagyo-hisho.svg","図解 — 作業秘書の仕組み。実画面ではなく、運用の詳細と数値は守秘","800 × 500","")]),
+("ai-intro","AI導入支援","怖さを取る順番から、資料を設計する。","教育","勉強会","勉強会資料 基礎編25枚",
+"AIに興味はあるが、導入の第一歩が踏めない企業向けの勉強会です。「黒い画面は怖くない」から始め、自分のPCでAIを動かせる状態まで導く。非エンジニアが業務の自動化を始めるための入門として、実演を交えた構成にしました。",
+[("入口","怖さを取る","言葉の壁を先に下げる"),("実演","自分のPCで動かす","聞くより触る"),("出口","業務へ持ち帰る","次の一手を決める")],
+[("images/diagrams/ai-intro-cover.png","勉強会資料 — 表紙","1280 × 910",""),
+ ("images/diagrams/ai-intro-agenda.png","勉強会資料 — セクション","1280 × 910","mid"),
+ ("images/diagrams/ai-intro-content.png","勉強会資料 — 内容","1280 × 910","off2 mid")]),
+("yamaguchi","ふくふく山口","土地の魅力を、説明ではなく音の熱量で伝える。","場の設計","イベント","KITTE丸の内 2025／来場者6,000名超",
+"フライヤーや看板の素材がばらばらに存在し、コンセプトが伝わりにくい状態でした。「音」「祭り」「波」を言葉に置き、バイブスとしての音、イベントとしての祭り、来場者同士の熱量の連鎖としての波を、一つの視覚の言語に束ねました。ブースは触れ合いが生まれる設計にしています。",
+[("音","バイブス","入口の熱量を作る"),("祭り","イベント","場の性格を決める"),("波","熱量の連鎖","来場者同士へ広げる")],
+[("images/yamaguchi/kv.png","キービジュアル — 波の意匠を起点に世界観を統一","2751 × 3893","poster"),
+ ("images/yamaguchi/entrance.jpg","会場写真 — 入口、波の意匠","2917 × 1944",""),
+ ("images/yamaguchi/sake.jpg","会場写真 — ブース、来場者同士の触れ合い","3374 × 2531","mid off"),
+ ("images/yamaguchi/mosaic.jpg","会場写真 — 当日","2025 × 2700","poster")]),
+("iwate","まるっと岩手","物産展に写真展を重ね、素通りされる土地に顔を作る。","場の設計","イベント","KITTE丸の内／物産展×写真展",
+"KITTE丸の内での岩手県の物産展と写真展です。素通りされてきた岩手の新しい見え方を東京で発信するため、コンセプト設計からキービジュアル、会場の地図、フォトコンの進行、当日の進行までを一続きに担いました。",
+[("顔","キービジュアル","素通りを止める"),("案内","会場の地図","回り方を先に示す"),("場","物産と写真","買うと見るを重ねる")],
+[("images/iwate/kv.png","キービジュアル — まるっと岩手","3179 × 4494","poster"),
+ ("images/iwate/map.png","会場の地図 — 回り方の設計","2000 × 1500",""),
+ ("images/iwate/photo1.jpeg","会場写真","4032 × 3024","mid"),
+ ("images/iwate/photo2.jpeg","会場写真","5712 × 4284","off2 mid")]),
+]
+ORDER=["tamary","drshin","storefront","product-photos","wholesale","inventory","cs","brain","asklayer","analytics","shiftai","sagyo-hisho","ai-intro","yamaguchi","iwate"]
+works=sorted(works,key=lambda w:ORDER.index(w[0]))
+PARTS=[("第一部","顧客の画面",4),("第二部","業務の仕組み",6),("第三部","運用と導入",3),("第四部","場の設計",2)]
+assert sum(n for _,_,n in PARTS)==len(works), (PARTS,len(works))
+def part_of(i):
+ a=0
+ for k,t,n in PARTS:
+  if a<=i<a+n: return k,t,n,a
+  a+=n
+ARR='<svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="currentColor"/></svg>'
+BACK='<svg class="arr" viewBox="0 0 20 12" aria-hidden="true"><path d="M20 6H2M7 1L2 6l5 5" fill="none" stroke="currentColor"/></svg>'
+def ref(href,label,back=False):
+ # 表題欄と同じ作りの参照セル。戻るときは矢印を先頭に置く
+ if back: return f'<a class="ref back" href="{href}"><span class="go" style="border-left:0;border-right:1px solid var(--line)">{BACK}</span><span class="v">{label}</span></a>'
+ return f'<a class="ref" href="{href}"><span class="k">参照</span><span class="v">{label}</span><span class="go">{ARR}</span></a>'
+def fig(im,link=None,tag=None,label=None):
+ if im[0]=="wait":
+  box=f'<div class="wait"><p class="k">画 像 待 ち</p><p class="t">{im[1]}</p><p class="d">{im[2]}</p></div>'
+  if link:
+   box=f'<a class="shot" href="{link}" aria-label="{label or tag}">{box}<span class="tag" aria-hidden="true"><span>{tag}</span><span class="go">{ARR}</span></span></a>'
+   return f'<figure class="linked">{box}<figcaption><span>画像待ち — 枠だけを示しています。画面の捏造はしていません</span></figcaption></figure>'
+  return f'<figure>{box}<figcaption><span>画像待ち — 枠だけを示しています。画面の捏造はしていません</span></figcaption></figure>'
+ if im[0]=="video":
+  return f'<figure><video controls playsinline preload="metadata" poster="{B}{im[2]}"><source src="{B}{im[1]}" type="video/mp4"></video><figcaption><span>{im[3]}</span></figcaption></figure>'
+ src,cap,px,cls=im
+ img=f'<img src="{B}{src}" alt="{cap}" loading="lazy">'
+ if link:
+  img=f'<a class="shot" href="{link}" aria-label="{label or tag}">{img}<span class="tag" aria-hidden="true"><span>{tag}</span><span class="go">{ARR}</span></span></a>'
+  cls=(cls+" linked").strip()
+ return f'<figure class="{cls}">{img}<figcaption><span>{cap}</span><span class="px">{px}</span></figcaption></figure>'
+def page(title,body,root="",current="works"):
+ return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="{root}style.css"></head><body>
+<a class="skip" href="#main">本文へ</a>
+<header><nav aria-label="主要" style="display:contents"><a href="{root}index.html"{' aria-current="page"' if current=="works" else ''}>Works</a><a href="{root}about.html"{' aria-current="page"' if current=="about" else ''}>About</a></nav></header>
+<main id="main">{body}<footer><span>余白は、空きではない</span><span>縮尺 ― 実寸</span></footer></main></body></html>'''
+(R/"style.css").write_text(CSS)
+# 表紙＋目録＋一葉ずつ
+def thumb(im):
+ # 小図も切り抜かない。図枠の中で全体を縮尺表示。画像待ちは枠と文字だけ
+ if im[0]=="wait": return '<span class="thumb waiting" aria-hidden="true">画 像<br>待 ち</span>'
+ if im[0]=="video": return f'<span class="thumb"><img src="{ROOT}{im[2]}" alt="" loading="lazy"></span>'
+ return f'<span class="thumb"><img src="{ROOT}{im[0]}" alt="" loading="lazy"></span>'
+idx=""
+for i,w in enumerate(works):
+ k,t,n,a=part_of(i)
+ if i==a:
+  if i: idx+="</div>"
+  idx+=f'<h3><span style="margin:0">{k}</span><b>{t}</b><span>図 {a+1} ― {a+n}</span></h3><div class="ledger">'
+ idx+=f'''<a href="works/{w[0]}.html" aria-label="図 {i+1} {w[1]}の詳細を見る">{thumb(w[8][0])}<span class="tx"><span class="no">図 {i+1}　{w[3]}／{w[4]}</span><span class="nm">{w[1]}</span><span class="jd">{w[2]}</span><span class="st">{w[5]}</span></span><span class="go">{ARR}</span></a>'''
+idx+="</div>"
+cover=f'''<div class="cover"><p class="vert">余白は、空きではない。要素同士をどう接続するかの、判断そのもの。</p>
+<h1>何を置くかより、<span class="gap"></span><em>何を、置かないか。</em></h1>
+<p class="note">画面の良し悪しは、置いたものの数ではなく、何を先に判断したかで決まります。ここに置いたのは完成品の一覧ではなく、十五の判断です。画のあるものと、本番で動いているものだけを載せています。</p>
+<div class="dim"><span>余 白</span></div>
+<div class="titleblock"><div><b>図名</b><span>設計判断 十五図 ― 四部</span></div>
+<div><b>対象</b><span>顧客の画面／業務の仕組み／運用と導入／場の設計</span></div>
+<div><b>縮尺</b><span>実寸 ― 画面は切り抜かず、全体を示す</span></div>
+<div><b>色</b><span>図面は墨一色。色は作品に委ねる</span></div><div><b>備考</b><span>構想・設計段階で画の無いものは載せない。架空データは注釈に明記する</span></div></div>
+<p class="toindex">{ref("#index","図面目録")}</p></div>
+<section class="index" id="index"><h2>図 面 目 録</h2><p class="how">十五図はここで一望できます。判断の一行と小図で選び、本文と画面の全体は各図の一葉で読んでください。小図も切り抜かず、図枠の中で全体を示しています。</p>{idx}</section>
+<p class="more">{ref("about.html","About")}</p>'''
+(R/"index.html").write_text(page("Works",cover))
+for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
+ d="".join(f'<div class="row"><b>{a}</b><span>{b}</span><span>{c}</span></div>' for a,b,c in rows)
+ pv=works[i-1] if i>0 else None; nx=works[i+1] if i+1<len(works) else None
+ left=(f'<a href="{pv[0]}.html" rel="prev"><span class="k">前の図　図 {i}</span><span class="v">{pv[1]}</span></a>' if pv else '<span class="none">図 1 ― 最初の図</span>')
+ right=(f'<a class="next" href="{nx[0]}.html" rel="next"><span class="k">次の図　図 {i+2}</span><span class="v">{nx[1]}</span></a>' if nx else '<span class="none" style="justify-content:flex-end">図 15 ― 最後の図</span>')
+ pager=f'<nav class="pager" aria-label="図の移動">{left}<a class="home" href="../index.html#index"><span class="k">目 録</span><span class="v">図面目録</span></a>{right}</nav>'
+ body=f'''<div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{n}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{st}</span></p>
+ <h1>{dec}</h1></div>
+ <h2 class="sec">判 断 の 根 拠</h2><p style="font-size:16px">{why}</p><div class="diagram" style="margin-top:6vh">{d}</div>
+ <h2 class="sec">{"画 像 ― 待 ち" if all(x[0]=="wait" for x in imgs) else "画 面 ― 全 体"}</h2><div class="stack">{"".join(fig(x) for x in imgs)}</div>
+ <p class="small" style="margin-top:8vh">画面と写真は切り抜かず、全体を示しています。実装UI・操作設計プロトタイプ・モック・再現画面・図解・架空データは、注釈にその旨を明記しています。</p>
+ {pager}
+ <p class="more">{ref("../about.html","About")}</p>'''
+ (R/"works"/f"{s}.html").write_text(page(n,body,"../"))
+about='''<div class="cover" style="min-height:auto"><p class="vert">Design the Margin</p>
+<h1>余白を、<span class="gap"></span><em>設計する。</em></h1>
+<p class="note">中島歩夢。横浜を拠点とするデザイナー／開発者。検討の順序は Subject → Question → Structure → Margin → Action。AIと実装は、デザインの判断を速く形にするための手段です。先に決めるのは、何を見せ、何を見せないかです。</p>
+<div class="dim"><span>余 白</span></div></div>
+<h2 class="sec">経 歴</h2><div class="diagram">
+<div class="row"><b>2019–2021</b><span>ABC-MART</span><span></span></div>
+<div class="row"><b>2021–2022</b><span>GORIDE</span><span>並行して 2021– youthfull</span></div>
+<div class="row"><b>2022–2023</b><span>SODA メディア部門</span><span></span></div>
+<div class="row"><b>2023</b><span>エニグモ</span><span></span></div>
+<div class="row"><b>2024–</b><span>KicksWrap</span><span></span></div>
+<div class="row"><b>2025.12–</b><span>デザイン×AIコーディング</span><span></span></div></div>'''
+(R/"about.html").write_text(page("About",about,current="about"))
+print("pages",2+len(works))
