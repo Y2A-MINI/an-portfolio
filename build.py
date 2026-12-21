@@ -51,8 +51,9 @@ p{max-width:36em;margin:0 0 1em}
 /* 縦組みは本文の外の余白に置く。罫・表題欄に食い込ませない（高さ固定で折り返さない） */
 .cover .vert{position:absolute;right:-32px;top:13vh;font-size:14px;letter-spacing:.3em;
 line-height:1;margin:0;white-space:nowrap}
-.cover h1{font-size:clamp(44px,8.2vw,118px);line-height:1.28;letter-spacing:.01em;margin:0}
-.cover h1 .gap{display:block;height:.9em}
+.cover h1{font-size:clamp(44px,8.2vw,118px);line-height:1.24;letter-spacing:.01em;margin:0}
+/* 二行の間の余白。意図は残し、題字として一塊に読めるまで詰める（2026-12-21歩夢） */
+.cover h1 .gap{display:block;height:.32em}
 .cover h1 em{font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:.06em}
 .cover .note{margin-top:9vh;max-width:24em;font-size:13px}
 /* 寸法線：余白そのものを測って見せる */
