@@ -48,7 +48,9 @@ p{max-width:36em;margin:0 0 1em}
 .vert{writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.42em}
 /* ---- 表紙 ---- */
 .cover{min-height:100svh;position:relative;padding-top:16vh}
-.cover .vert{position:absolute;right:-2vw;top:12vh;font-size:15px;height:62vh}
+/* 縦組みは本文の外の余白に置く。罫・表題欄に食い込ませない（高さ固定で折り返さない） */
+.cover .vert{position:absolute;right:-32px;top:13vh;font-size:14px;letter-spacing:.3em;
+line-height:1;margin:0;white-space:nowrap}
 .cover h1{font-size:clamp(44px,8.2vw,118px);line-height:1.28;letter-spacing:.01em;margin:0}
 .cover h1 .gap{display:block;height:.9em}
 .cover h1 em{font-style:normal;border-bottom:1px solid var(--ink);padding-bottom:.06em}
@@ -156,7 +158,12 @@ a,svg.arr,.shot .tag{transition:background-color 120ms ease,color 120ms ease!imp
 a:hover svg.arr,a:focus-visible svg.arr{transform:none!important}
 .ref:active,header a:active{transform:none}.shot:active .tag{transform:translateY(50%)}}
 @media(max-width:760px){body::before{inset:8px}header{top:8px;right:8px}main{padding:0 8vw}
-.cover .vert{right:-4vw}.sheet .vert{display:none}.mid{max-width:100%}.off,.off2{margin-left:0}
+/* スマホは縦組みを重ねない。表紙の頭に、罫を添えた横組みの注記として置く */
+.cover .vert{position:static;writing-mode:horizontal-tb;white-space:normal;font-size:12px;
+letter-spacing:.14em;line-height:2.1;margin:0 0 6vh;max-width:22em;border-left:1px solid var(--ink);padding-left:14px}
+/* 題字は一行が画面に収まる大きさに（9文字×9vw < 本文84vw） */
+.cover h1{font-size:9vw}
+.sheet .vert{display:none}.mid{max-width:100%}.off,.off2{margin-left:0}
 .row{grid-template-columns:1fr;gap:2px}.index a{grid-template-columns:3em 1fr 48px;gap:4vw;min-height:68px}.index .st{display:none}
 .ref .v{padding:0 18px}.ref .go{padding:0 14px}header a{padding:0 20px}
 .sheet,.sheet:nth-of-type(odd){margin-top:14vh}.part{margin-top:20vh}.portrait{max-width:82%}.wait{min-height:260px;padding:7vh 8vw}}
