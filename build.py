@@ -285,22 +285,23 @@ font-size:16px;line-height:2.1;letter-spacing:.02em}
 .story .end{margin-top:13vh;border-top:1px solid var(--ink);padding-top:18px;font-size:12px;line-height:2;text-align:center;max-width:none}
 /* 動的モーション：スクロールで会話が順に立ち上がり、写真は幕が上がるように開く。
    opacity / transform / clip-path だけ、既存 --ease。JSなし・reduced-motionでは全部見える */
-.js .reveal{opacity:0;transform:translateY(22px);
-transition:opacity 640ms var(--ease) var(--d,0ms),transform 640ms var(--ease) var(--d,0ms)}
+.js .reveal{opacity:0;transform:translateY(34px);
+transition:opacity 760ms var(--ease) var(--d,0ms),transform 760ms var(--ease) var(--d,0ms)}
 .js .reveal.in{opacity:1;transform:none}
-.js .talk .av{transform:scale(.88);transition:transform 640ms var(--ease) var(--d,0ms)}
+.js .talk .av{transform:scale(.82);transition:transform 760ms var(--ease) var(--d,0ms)}
 .js .talk.in .av{transform:none}
 /* 吹き出しは話者の側から入る */
-.js .talk.client.reveal{transform:translate(-18px,14px)}
-.js .talk.an.reveal{transform:translate(18px,14px)}
+.js .talk.client.reveal{transform:translate(-26px,30px)}
+.js .talk.an.reveal{transform:translate(26px,30px)}
 .js .talk.reveal.in{transform:none}
 /* clip-pathで全体を切り隠すとIntersectionObserverが交差を検知できず空白のまま残る（2026-12-21動画） */
-.js .wipe{opacity:0;transform:translateY(26px);transition:opacity 800ms var(--ease),transform 800ms var(--ease)}
+.js .wipe{opacity:0;transform:translateY(44px) scale(.985);transition:opacity 900ms var(--ease) var(--d,0ms),transform 900ms var(--ease) var(--d,0ms)}
 .js .wipe.in{opacity:1;transform:none}
-.js .wipe img{transform:scale(1.035);transition:transform 1200ms var(--ease)}
+.js .wipe img,.js .wipe video{transform:scale(1.03);transition:transform 1300ms var(--ease) var(--d,0ms)}
+.js .wipe.in video{transform:none}
 .js .wipe.in img{transform:none}
 .story .shot:has(video){max-width:420px}
-@media(prefers-reduced-motion:reduce){.js .reveal,.js .talk.client.reveal,.js .talk.an.reveal,.js .talk .av,.js .wipe,.js .wipe img{
+@media(prefers-reduced-motion:reduce){.js .reveal,.js .talk.client.reveal,.js .talk.an.reveal,.js .talk .av,.js .wipe,.js .wipe img,.js .wipe video{
 opacity:1;transform:none;clip-path:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:760px){.story .cast{gap:6vw}.story .person .face,.story .person .plate{width:96px;height:96px}
 .talk{gap:14px;margin-bottom:26px}.talk .av{width:50px;height:50px;font-size:18px}
@@ -533,12 +534,41 @@ STORIES={
 ],"Figmaとプロトタイプの記録です。本番公開や導入の効果を示すものではありません。QRや会員IDなどの識別情報は伏せています。"),
 }
 STORY_JS="""<script>
-(function(){var els=[].slice.call(document.querySelectorAll(".reveal,.wipe"));
-if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){
- if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},
- {rootMargin:"0px 0px -8% 0px",threshold:0});
-els.forEach(function(e){io.observe(e)})})();
+(function(){
+var els=[].slice.call(document.querySelectorAll(".reveal,.wipe"));
+var vids=[].slice.call(document.querySelectorAll(".story video"));
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced){els.forEach(function(e){e.classList.add("in")});return}
+/* 画面の端で出すと、読む位置に来る頃には動きが終わっている（2026-12-21歩夢）。
+   上端が画面の82%を越えたら、その回に越えた分だけ順番に出す。
+   IntersectionObserver単独に頼らず、スクロール・リサイズ・400msごとの
+   位置照合でも同じ判定をするので、出てこないまま残ることはない。
+   位置で判定するので、まだ下にあるものを先に全部出すこともない。 */
+var ticking=false;
+function show(e,d){e.style.setProperty("--d",d+"ms");e.classList.add("in");
+ var v=e.querySelector&&e.querySelector("video");
+ if(v){v.muted=true;v.setAttribute("muted","");v.loop=true;
+  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}
+function check(){ticking=false;
+ var line=window.innerHeight*0.82,batch=0,left=[];
+ els.forEach(function(e){if(e.classList.contains("in"))return;
+  var r=e.getBoundingClientRect();
+  if(r.bottom<0){show(e,0)}                       /* 既に通り過ぎた分は即座に */
+  else if(r.top<line){show(e,Math.min(batch*120,600));batch++}
+  else left.push(e)});
+ els=left;
+ /* 動画は見えている間だけミュートで再生、外れたら止める */
+ vids.forEach(function(v){var r=v.getBoundingClientRect();
+  var seen=r.bottom>80&&r.top<window.innerHeight-80;
+  if(seen&&v.closest(".in")&&v.paused){v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
+  else if(!seen&&!v.paused)v.pause()});
+ if(!els.length&&!vids.length)clearInterval(timer)}
+function ask(){if(!ticking){ticking=true;requestAnimationFrame(check)}}
+window.addEventListener("scroll",ask,{passive:true});
+window.addEventListener("resize",ask);
+window.addEventListener("load",ask);
+var timer=setInterval(check,400);   /* 保険：スクロール通知を取りこぼしても位置で拾う */
+check()})();
 </script>"""
 def story_html(slug,w,i):
  title,scenes,end=STORIES[slug]; imgs=w[8]; out=""
