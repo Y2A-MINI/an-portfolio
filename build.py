@@ -45,6 +45,10 @@ header a:active{transform:scale(.97)}
    Aboutの字はそのままに、行き先だけ小さく添えて押す前に読めるようにする */
 header a small{font-size:10px;letter-spacing:.08em;line-height:1;white-space:nowrap;
 border-left:1px solid var(--line);padding-left:11px}
+/* 実績とその話は同じ切り替えを両画面で保持する（2026-12-21歩夢）。
+   Works＝実績詳細、About｜この仕事の話＝話。今いる側は墨に塗って現在地を示す */
+header a.sw[aria-current="page"]{background:var(--ink);color:var(--bg)}
+header a.sw[aria-current="page"] small{border-left-color:rgba(251,251,250,.35)}
 main{padding:0 7vw 0}
 h1,h2,.dec{font-family:var(--serif);font-weight:500}
 p{max-width:36em;margin:0 0 1em}
@@ -595,14 +599,19 @@ def story_html(slug,w,i):
  <p class="more">{ref(slug+".html","図 "+str(i+1)+"　"+w[1]+"の画面へ戻る",back=True)}</p></div>{STORY_JS}"""
 
 def page(title,body,root="",current="works",story=None):
- # story=(話のhref, 実績名)。ある実績の詳細だけ、右上Aboutがその話を開く。
- # 話の画面そのもの・トップ・About・話の無い実績は通常のAbout（プロフィール）
- about=(f'<a href="{story[0]}" aria-label="About ― {story[1]}のこの仕事の話">About<small>この仕事の話</small></a>'
-  if story else
-  f'<a href="{root}about.html"{" aria-current=\"page\"" if current=="about" else ""}>About</a>')
+ # story=(実績詳細のhref, 話のhref, 実績名, "works"|"story")。
+ # 話のある実績は詳細と話の両画面で同じ切り替えを保持する：Works＝詳細、About｜この仕事の話＝話。
+ # トップ・About・話の無い実績は通常のWorks（目録）／About（プロフィール）
+ if story:
+  d,s,n,cur=story
+  nav=(f'<a class="sw" href="{d}" aria-label="Works ― {n}の実績"{" aria-current=\"page\"" if cur=="works" else ""}>Works</a>'
+       f'<a class="sw" href="{s}" aria-label="About ― {n}のこの仕事の話"{" aria-current=\"page\"" if cur=="story" else ""}>About<small>この仕事の話</small></a>')
+ else:
+  nav=(f'<a href="{root}index.html"{" aria-current=\"page\"" if current=="works" else ""}>Works</a>'
+       f'<a href="{root}about.html"{" aria-current=\"page\"" if current=="about" else ""}>About</a>')
  return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="{root}style.css?v={hashlib.md5(CSS.encode()).hexdigest()[:8]}"></head><body>
 <a class="skip" href="#main">本文へ</a>
-<header><nav aria-label="主要" style="display:contents"><a href="{root}index.html"{' aria-current="page"' if current=="works" else ''}>Works</a>{about}</nav></header>
+<header><nav aria-label="主要" style="display:contents">{nav}</nav></header>
 <main id="main">{body}<footer><span>余白は、空きではない</span><span>縮尺 ― 実寸</span></footer></main></body></html>'''
 (R/"style.css").write_text(CSS)
 # 表紙＋目録＋一葉ずつ
@@ -646,7 +655,7 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
  <p class="small" style="margin-top:8vh">画面と写真は切り抜かず、全体を示しています。実装UI・操作設計プロトタイプ・モック・再現画面・図解・架空データは、注釈にその旨を明記しています。</p>
  {pager}
  <p class="more">{ref("../about.html","About")}</p>{FLOW_JS if s in FLOWS else ""}'''
- (R/"works"/f"{s}.html").write_text(page(n,body,"../",story=(s+"-story.html",n) if s in STORIES else None))
+ (R/"works"/f"{s}.html").write_text(page(n,body,"../",story=(s+".html",s+"-story.html",n,"works") if s in STORIES else None))
 about='''<div class="profile"><div class="head"><div>
 <p class="eyebrow">Design the Margin</p>
 <h1>余白を、<span class="gap"></span><em>設計する。</em></h1></div>
@@ -664,7 +673,7 @@ about='''<div class="profile"><div class="head"><div>
 <div class="row"><b>2024–</b><span>KicksWrap</span><span></span></div>
 <div class="row"><b>2025.12–</b><span>デザイン×AIコーディング</span><span></span></div></div>'''
 for i,w in enumerate(works):
- if w[0] in STORIES: (R/"works"/f"{w[0]}-story.html").write_text(page(w[1]+" ― この仕事の話",story_html(w[0],w,i),"../"))
+ if w[0] in STORIES: (R/"works"/f"{w[0]}-story.html").write_text(page(w[1]+" ― この仕事の話",story_html(w[0],w,i),"../",story=(w[0]+".html",w[0]+"-story.html",w[1],"story")))
 stories="".join(f'<p class="more">{ref("works/"+w[0]+"-story.html","図 "+str(i+1)+"　"+w[1]+" ― この仕事の話")}</p>' for i,w in enumerate(works) if w[0] in STORIES)
 about+=f'<h2 class="sec">仕 事 の 話</h2><p>実績ごとに、課題がどう決まっていったかを会話の形で読めます。</p>{stories}'
 (R/"about.html").write_text(page("About",about,current="about"))

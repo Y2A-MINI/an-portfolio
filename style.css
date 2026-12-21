@@ -36,6 +36,10 @@ header a:active{transform:scale(.97)}
    Aboutの字はそのままに、行き先だけ小さく添えて押す前に読めるようにする */
 header a small{font-size:10px;letter-spacing:.08em;line-height:1;white-space:nowrap;
 border-left:1px solid var(--line);padding-left:11px}
+/* 実績とその話は同じ切り替えを両画面で保持する（2026-12-21歩夢）。
+   Works＝実績詳細、About｜この仕事の話＝話。今いる側は墨に塗って現在地を示す */
+header a.sw[aria-current="page"]{background:var(--ink);color:var(--bg)}
+header a.sw[aria-current="page"] small{border-left-color:rgba(251,251,250,.35)}
 main{padding:0 7vw 0}
 h1,h2,.dec{font-family:var(--serif);font-weight:500}
 p{max-width:36em;margin:0 0 1em}
