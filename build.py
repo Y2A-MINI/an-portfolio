@@ -174,7 +174,9 @@ letter-spacing:.14em;line-height:2.1;margin:0 0 6vh;max-width:22em;border-left:1
 .cover h1{font-size:9vw}
 .sheet .vert{display:none}.mid{max-width:100%}.off,.off2{margin-left:0}
 .row{grid-template-columns:1fr;gap:2px}.index a{grid-template-columns:3em 1fr 48px;gap:4vw;min-height:68px}.index .st{display:none}
-.ref .v{padding:0 18px}.ref .go{padding:0 14px}header a{padding:0 20px}
+.ref .v{padding:0 18px}.ref .go{padding:0 14px}
+/* Homeを足して三つ並び（2026-12-21歩夢）。話の画面は「About｜この仕事の話」まで入るので、スマホは枠の余白だけ詰めて一列に収める */
+header a{padding:0 13px;gap:8px}header a small{padding-left:8px}
 .sheet,.sheet:nth-of-type(odd){margin-top:14vh}.part{margin-top:20vh}.portrait{max-width:82%}.wait{min-height:260px;padding:7vh 8vw}}
 /* ---- トップは表紙と目録だけ。案件の本文は詳細の一葉で読む ---- */
 .cover{min-height:auto;padding-top:13vh}
@@ -1087,13 +1089,15 @@ def page(title,body,root="",current="works",story=None):
  # 話のある実績は詳細と話の両画面で同じ切り替えを保持する：Works＝詳細、About｜この仕事の話＝話。
  # ただし詳細を開いている時にWorks（現在地）をもう一回押したらホーム（目録）へ戻る（2026-12-21歩夢）。
  # 話の画面ではWorks＝詳細のまま。トップ・About・話の無い実績は通常のWorks（目録）／About（プロフィール）
+ # Worksの左隣にHome（2026-12-21歩夢）。Home＝表紙と全案件スクロールのbetween.html、Worksの行き先は今までどおり
+ home=f'<a href="{root}between.html">Home</a>'
  if story:
   d,s,n,cur=story
   wh, wl = (root+"index.html","Works ― 図面目録へ戻る") if cur=="works" else (d,f"Works ― {n}の実績")
-  nav=(f'<a class="sw" href="{wh}" aria-label="{wl}"{" aria-current=\"page\"" if cur=="works" else ""}>Works</a>'
+  nav=(home+f'<a class="sw" href="{wh}" aria-label="{wl}"{" aria-current=\"page\"" if cur=="works" else ""}>Works</a>'
        f'<a class="sw" href="{s}" aria-label="About ― {n}のこの仕事の話"{" aria-current=\"page\"" if cur=="story" else ""}>About<small>この仕事の話</small></a>')
  else:
-  nav=(f'<a href="{root}index.html"{" aria-current=\"page\"" if current=="works" else ""}>Works</a>'
+  nav=(home+f'<a href="{root}index.html"{" aria-current=\"page\"" if current=="works" else ""}>Works</a>'
        f'<a href="{root}about.html"{" aria-current=\"page\"" if current=="about" else ""}>About</a>')
  return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="{root}style.css?v={hashlib.md5(CSS.encode()).hexdigest()[:8]}"></head><body>
 <a class="skip" href="#main">本文へ</a>
