@@ -106,7 +106,7 @@ transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ea
 .shot .tag .go{display:flex;align-items:center;padding:0 14px;border-left:1px solid var(--line)}
 .shot:active .tag{transform:translateY(50%) scale(.97)}
 figure.linked figcaption{margin-top:36px}
-/* 部：15図を4つの束に分ける。目録も本文も同じ分け方で、数が増えても迷子にならない */
+/* 部：16図を4つの束に分ける。目録も本文も同じ分け方で、数が増えても迷子にならない */
 .index h3{display:flex;align-items:baseline;gap:2em;margin:9vh 0 18px;font-size:11px;letter-spacing:.3em;font-weight:500}
 .index h3:first-of-type{margin-top:0}
 .index h3 b{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:.08em}
