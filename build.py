@@ -536,7 +536,6 @@ STORIES={
 STORY_JS="""<script>
 (function(){
 var els=[].slice.call(document.querySelectorAll(".reveal,.wipe"));
-var vids=[].slice.call(document.querySelectorAll(".story video"));
 var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(reduced){els.forEach(function(e){e.classList.add("in")});return}
 /* 画面の端で出すと、読む位置に来る頃には動きが終わっている（2026-12-21歩夢）。
@@ -545,10 +544,10 @@ if(reduced){els.forEach(function(e){e.classList.add("in")});return}
    位置照合でも同じ判定をするので、出てこないまま残ることはない。
    位置で判定するので、まだ下にあるものを先に全部出すこともない。 */
 var ticking=false;
-function show(e,d){e.style.setProperty("--d",d+"ms");e.classList.add("in");
- var v=e.querySelector&&e.querySelector("video");
- if(v){v.muted=true;v.setAttribute("muted","");v.loop=true;
-  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}
+/* 動画は自動再生しない。ポスターと再生ボタンで出し、押した人だけが始める。
+   スクロールで現れるのは器（ポスター）まで。手動で止めた動画を
+   位置照合が再生し直す不具合があったため（2026-12-21）。 */
+function show(e,d){e.style.setProperty("--d",d+"ms");e.classList.add("in")}
 function check(){ticking=false;
  var line=window.innerHeight*0.82,batch=0,left=[];
  els.forEach(function(e){if(e.classList.contains("in"))return;
@@ -557,12 +556,7 @@ function check(){ticking=false;
   else if(r.top<line){show(e,Math.min(batch*120,600));batch++}
   else left.push(e)});
  els=left;
- /* 動画は見えている間だけミュートで再生、外れたら止める */
- vids.forEach(function(v){var r=v.getBoundingClientRect();
-  var seen=r.bottom>80&&r.top<window.innerHeight-80;
-  if(seen&&v.closest(".in")&&v.paused){v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
-  else if(!seen&&!v.paused)v.pause()});
- if(!els.length&&!vids.length)clearInterval(timer)}
+ if(!els.length)clearInterval(timer)}
 function ask(){if(!ticking){ticking=true;requestAnimationFrame(check)}}
 window.addEventListener("scroll",ask,{passive:true});
 window.addEventListener("resize",ask);
