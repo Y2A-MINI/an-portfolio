@@ -41,6 +41,10 @@ header a+a{border-left:1px solid var(--line)}
 header a::before{content:"";width:6px;height:6px;border:1px solid currentColor;flex:none}
 header a[aria-current="page"]::before{background:currentColor}
 header a:active{transform:scale(.97)}
+/* 話のある実績では右上Aboutがその実績の話を開く（2026-12-21歩夢）。
+   Aboutの字はそのままに、行き先だけ小さく添えて押す前に読めるようにする */
+header a small{font-size:10px;letter-spacing:.08em;line-height:1;white-space:nowrap;
+border-left:1px solid var(--line);padding-left:11px}
 main{padding:0 7vw 0}
 h1,h2,.dec{font-family:var(--serif);font-weight:500}
 p{max-width:36em;margin:0 0 1em}
@@ -590,10 +594,15 @@ def story_html(slug,w,i):
  <p class="end">{end}</p>
  <p class="more">{ref(slug+".html","図 "+str(i+1)+"　"+w[1]+"の画面へ戻る",back=True)}</p></div>{STORY_JS}"""
 
-def page(title,body,root="",current="works"):
+def page(title,body,root="",current="works",story=None):
+ # story=(話のhref, 実績名)。ある実績の詳細だけ、右上Aboutがその話を開く。
+ # 話の画面そのもの・トップ・About・話の無い実績は通常のAbout（プロフィール）
+ about=(f'<a href="{story[0]}" aria-label="About ― {story[1]}のこの仕事の話">About<small>この仕事の話</small></a>'
+  if story else
+  f'<a href="{root}about.html"{" aria-current=\"page\"" if current=="about" else ""}>About</a>')
  return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="{root}style.css?v={hashlib.md5(CSS.encode()).hexdigest()[:8]}"></head><body>
 <a class="skip" href="#main">本文へ</a>
-<header><nav aria-label="主要" style="display:contents"><a href="{root}index.html"{' aria-current="page"' if current=="works" else ''}>Works</a><a href="{root}about.html"{' aria-current="page"' if current=="about" else ''}>About</a></nav></header>
+<header><nav aria-label="主要" style="display:contents"><a href="{root}index.html"{' aria-current="page"' if current=="works" else ''}>Works</a>{about}</nav></header>
 <main id="main">{body}<footer><span>余白は、空きではない</span><span>縮尺 ― 実寸</span></footer></main></body></html>'''
 (R/"style.css").write_text(CSS)
 # 表紙＋目録＋一葉ずつ
@@ -637,7 +646,7 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
  <p class="small" style="margin-top:8vh">画面と写真は切り抜かず、全体を示しています。実装UI・操作設計プロトタイプ・モック・再現画面・図解・架空データは、注釈にその旨を明記しています。</p>
  {pager}
  <p class="more">{ref("../about.html","About")}</p>{FLOW_JS if s in FLOWS else ""}'''
- (R/"works"/f"{s}.html").write_text(page(n,body,"../"))
+ (R/"works"/f"{s}.html").write_text(page(n,body,"../",story=(s+"-story.html",n) if s in STORIES else None))
 about='''<div class="profile"><div class="head"><div>
 <p class="eyebrow">Design the Margin</p>
 <h1>余白を、<span class="gap"></span><em>設計する。</em></h1></div>

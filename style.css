@@ -32,6 +32,10 @@ header a+a{border-left:1px solid var(--line)}
 header a::before{content:"";width:6px;height:6px;border:1px solid currentColor;flex:none}
 header a[aria-current="page"]::before{background:currentColor}
 header a:active{transform:scale(.97)}
+/* 話のある実績では右上Aboutがその実績の話を開く（2026-12-21歩夢）。
+   Aboutの字はそのままに、行き先だけ小さく添えて押す前に読めるようにする */
+header a small{font-size:10px;letter-spacing:.08em;line-height:1;white-space:nowrap;
+border-left:1px solid var(--line);padding-left:11px}
 main{padding:0 7vw 0}
 h1,h2,.dec{font-family:var(--serif);font-weight:500}
 p{max-width:36em;margin:0 0 1em}
