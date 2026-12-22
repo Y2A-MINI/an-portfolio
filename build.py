@@ -1075,7 +1075,7 @@ def story_html(slug,w,i):
   out+=m+plain_story(f)
  cast=f'''<div class="cast reveal"><p class="k">P R O F I L E</p>
  <div class="person"><span class="plate" aria-hidden="true">{cmark}</span><b>{cname}</b><p>{cdesc}</p></div>
- <div class="person"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b><p>横浜を拠点とするデザイナー／開発者。夢と人の、間に立つ。</p></div></div>'''
+ <div class="person"><a href="../about.html" aria-label="About"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b></a><p>横浜を拠点とするデザイナー／開発者。夢と人の、間に立つ。</p></div></div>'''
  if slug=="tamary": cast=cast; cast+=plain_story('<figure class="hero wipe"><img src="../assets/selected-work/tamary-poster.jpg" alt="会員証のプロトタイプ。カード、チケット、履歴"><figcaption><span>Tamary ― 会員体験のプロトタイプ</span><span>Figma／プロトタイプ</span></figcaption></figure>')
  return f"""<script>document.documentElement.classList.add("js")</script><div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{w[1]}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">この仕事の話</span></p>
  <h1>{title}</h1></div>
