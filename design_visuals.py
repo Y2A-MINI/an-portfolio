@@ -8,15 +8,15 @@ D=json.loads((R/'design-decisions.json').read_text())
 A='assets/'; S=A+'selected-work/'; K='images/kw/'; G='images/diagrams/'; P=A+'design-decisions/'
 V={
  'tamary':('phone','会員QRを先に、特典は別の階層へ',[(S+'tamary-figma-home.png','会員ホーム','Figma'),(P+'tamary-detail-1.webp','先に提示するQR','素材抜粋'),(P+'tamary-detail-2.webp','特典・スタンプ','素材抜粋'),(P+'tamary-detail-3.webp','店頭のオレンジとストライプ','素材抜粋')]),
- 'diagnosis':('journey','写真・判断・ケアへの導線',[(A+'diagnosis-current-20261221.png','写真から始める','公開画面'),(P+'diagnosis-detail-2.webp','何が分かるか','素材抜粋'),(K+'dr-shin-cart.png','ケア用品を選ぶ','用品画面素材')]),
+ 'diagnosis':('journey','写真・判断・ケアへの導線',[(A+'diagnosis-current-20261221.png','写真から始める','公開画面'),(A+'diagnosis-real-result-20261221.png','結果・注意・ケア可否','公開用写真の試験診断'),(K+'dr-shin-cart.png','可能な場合のみ用品へ','用品画面素材')]),
  'drshin':('conversation','相談内容に合わせて入口を分ける',[(A+'drshin-public.jpg','相談の入口','公開画面'),(P+'drshin-detail-2.webp','相談範囲を案内','素材抜粋'),(S+'brain-bot-mock-20261022.jpg','回答の振り返り','管理モック')]),
  'storefront':('pair','共通の比較軸と、知りたい答え',[(S+'storefront-comparison-live-20261013.jpg','商品を比べる','公開画面'),(S+'storefront-faq-live-20261013.jpg','疑問を解消する','公開画面')]),
  'product-photos':('gallery','商品が変わっても同じ視覚のルール',[(K+'product-keeper.webp','KEEPER','商品画像'),(K+'product-shoelaces.webp','SHOELACES','商品画像'),(K+'product-eraser.webp','ERASER','商品画像')]),
  'wholesale':('sequence','選択から処理の判断まで',[(S+'wholesale-products-mock-20261013.jpg','商品を選ぶ','操作モック'),(A+'wholesale-current-synthetic-20261221.png','対応対象を見つける','架空データ'),(S+'wholesale-detail-mock-20261013.jpg','個別に確認・承認','操作モック')]),
  'inventory':('focus','在庫数だけでなく、次の判断が見える',[(A+'inventory-demo.png','在庫の出所・鮮度','架空データ'),(P+'inventory-detail-2.webp','確認が必要な例外','架空データ抜粋'),(A+'stockout-demo.png','発注の判定','架空データ')]),
  'cs':('workspace','一覧で選び、会話の隣で返信を判断',[(A+'brain-cs-inbox-synthetic.jpg','一覧と返信欄','合成データ'),(P+'cs-detail-1.webp','優先度・状態','合成データ抜粋'),(P+'cs-detail-2.webp','会話・返信','合成データ抜粋')]),
- 'brain':('network','会話・接続元・知識を辿る',[(S+'brain-wireframe-map-20261116.jpg','情報源と活用先の関係','PFワイヤー'),(A+'brain-current-synthetic-20261221.png','個々の会話','合成データ'),(S+'brain-wireframe-notebook-20261116.jpg','ノートの知識','PFワイヤー')]),
- 'asklayer':('sequence','作成・回答・集計を分ける',[(A+'asklayer-current-synthetic-20261221.png','設問を作成','合成データ'),(A+'asklayer-dev-synthetic-response.png','回答を確認','合成試験'),(A+'asklayer-dev-synthetic-analytics.png','集計・書き出し','合成試験')]),
+ 'brain':('network','全体の傾向から、個票へ辿る',[(S+'brain-dashboard-mock-20261022.jpg','傾向とテーマの入口','設計モック'),(A+'brain-current-synthetic-20261221.png','個々の会話','合成データ'),(S+'brain-wireframe-diagnosis-20261116.jpg','診断の計測・個票の設計','PFワイヤー')]),
+ 'asklayer':('sequence','作成・回答・集計を分ける',[(A+'asklayer-dev-synthetic-response.png','回答者：一問ずつ進む','合成試験'),(A+'asklayer-current-synthetic-20261221.png','運用者：配信前確認','合成データ'),(A+'asklayer-dev-synthetic-analytics.png','集計・書き出し','合成試験')]),
  'analytics':('diagram','商品 × 時系列 × チャネル',[(P+'analytics-main.webp','改善する場所を選ぶ切り口','説明図'),(P+'analytics-source.webp','元の公開用設計図解','実画面ではない')]),
  'shiftai':('focus','制作と承認の状態が混ざらない',[(S+'broadcast-screen-recreated-20261012.png','案件と進行状況','再現・架空データ'),(P+'shiftai-detail-2.webp','日時・媒体の照合','素材抜粋'),(P+'shiftai-detail-3.webp','承認待ちの識別','素材抜粋')]),
  'sagyo-hisho':('diagram','作業記録を、再利用できるルールへ',[(P+'sagyo-hisho-main.webp','入力・ルール・人の判断','説明図'),(P+'sagyo-hisho-source.webp','元の公開用設計図解','守秘案件・実画面ではない')]),

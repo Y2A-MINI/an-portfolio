@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from html import escape as e
 from design_visuals import art as medium_art, CSS as VISUAL_CSS
+from refine_ui import CSS as REFINE_CSS, context, proof, study
 D=json.loads((Path(__file__).parent/'design-decisions.json').read_text())
 CSS='''
 /* Decision evidence is intentionally separate from the original full-size archive. */
@@ -40,7 +41,7 @@ CSS='''
 @media(max-width:800px){.decision-board{grid-template-columns:1fr;gap:1rem}.decision-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.decision-detail img{height:108px}.decision-section{margin-bottom:3.4rem}.decision-summary{margin-top:10px}.decision-board .decision-primary img{max-height:none}}
 @media(max-width:520px){.decision-comparison{grid-template-columns:1fr;gap:.3rem}.decision-arrow{transform:rotate(90deg);font-size:19px;line-height:1}.decision-option{padding:.55rem .65rem}.decision-option img{width:44px;height:40px}.decision-section h2{font-size:24px}.decision-detail img{height:85px}}
 '''
-CSS += VISUAL_CSS
+CSS += VISUAL_CSS + REFINE_CSS
 def visual(slug):
  c=D[slug];root='../';color=e(c['color']);diagram=c['kind']=='diagram';
  def img(key,alt):
@@ -51,6 +52,6 @@ def visual(slug):
   detail=f'<div class="decision-detail"><a href="{root}{e(c["evidence"][0])}" target="_blank" rel="noopener" aria-label="原本の公開用設計図解を拡大（別タブ）"><img src="{root}{e(c["evidence"][0])}" alt="原本の公開用設計図解" loading="lazy"></a><div><b>公開用設計図解</b><p>実画面の代替ではなく、設計の考え方を示す図。</p></div></div>'
  else:
   detail=''.join(f'<div class="decision-detail"><a href="{root}{e(file)}" target="_blank" rel="noopener" aria-label="{e(label)}を拡大（別タブ）"><img src="{root}{e(file)}" alt="{e(label)}の実績素材抜粋" loading="lazy" decoding="async"></a><div><b><span class="decision-n">{j:02d}</span>{e(label)}</b><p>{e(note)}</p></div></div>' for j,(label,note,file) in enumerate(zip(c['labels'],c['notes'],c['evidence']),1))
- return f'''<section class="decision-section" id="design-decision" style="--decision-accent:{color}" aria-labelledby="decision-title"><p class="decision-kicker">DESIGN DECISION / 設計判断と意匠</p><h2 id="decision-title">{e(c['headline'])}</h2><p class="decision-statement">{e(c['decision'])}</p>{medium_art(slug)}<p class="visual-caption">{e(c['status'])} · 画像を選択すると拡大できます</p>{options}<p class="decision-caption">比較は考え方を示す説明図であり、実際の旧画面ではありません。</p><details class="decision-explainer"><summary>判断と意匠の拡大図を見る</summary><div class="decision-board"><figure class="decision-primary">{img('main','実績素材と設計の見方：'+ '／'.join(c['flow']))}<figcaption class="decision-caption">{e(c['status'])}</figcaption></figure><aside class="decision-evidence{' diagram' if diagram else ''}" aria-label="判断と意匠が現れる場所"><h3>{'原本の公開用図解' if diagram else '判断と意匠が現れる場所'}</h3><p class="decision-caption" style="margin:0">画像を選択すると拡大できます。</p>{detail}</aside></div></details></section>'''
+ return f'''<section class="decision-section" id="design-decision" style="--decision-accent:{color}" aria-labelledby="decision-title"><p class="decision-kicker">DESIGN DECISION / 設計判断と意匠</p><h2 id="decision-title">{e(c['headline'])}</h2><p class="decision-statement">{e(c['decision'])}</p>{context(c)}{medium_art(slug)}<p class="visual-caption">{e(c['status'])} · 画像を選択すると拡大できます</p>{study(slug)}{options}<p class="decision-caption">比較は考え方を示す説明図であり、実際の旧画面ではありません。</p><details class="decision-explainer"><summary>判断と意匠の拡大図を見る</summary><div class="decision-board"><figure class="decision-primary">{img('main','実績素材と設計の見方：'+ '／'.join(c['flow']))}<figcaption class="decision-caption">{e(c['status'])}</figcaption></figure><aside class="decision-evidence{' diagram' if diagram else ''}" aria-label="判断と意匠が現れる場所"><h3>{'原本の公開用図解' if diagram else '判断と意匠が現れる場所'}</h3><p class="decision-caption" style="margin:0">画像を選択すると拡大できます。</p>{detail}</aside></div></details>{proof(c)}</section>'''
 def summary(slug):
  c=D[slug];return f'''<a class="decision-summary" href="works/{slug}.html#design-decision"><span class="decision-mini-label">設計判断・素材の抜粋を見る</span><span class="decision-mini-row"><img src="{e(c['evidence'][0])}" alt="" loading="lazy">{e(c['after'])}<span class="decision-mini-go" aria-hidden="true">↗</span></span></a>'''

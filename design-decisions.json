@@ -31,7 +31,16 @@
       "assets/design-decisions/tamary-detail-1.webp",
       "assets/design-decisions/tamary-detail-2.webp",
       "assets/design-decisions/tamary-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "UX設計・UI設計",
+      "audience": "店舗の会員とスタッフ",
+      "problem": "急ぐ提示と、ゆっくり選ぶ特典が同居",
+      "scope": "画面の優先順位・会員QR・視覚言語",
+      "path": "会員QRを先に提示 → 特典を選ぶ",
+      "boundary": "Figma試作。実店舗の操作時間は未計測。"
+    },
+    "ux_note": "レジ前の数秒と、来店前後の特典を選ぶ時間は別の体験。会員QRは最上部に固定し、特典は下で比較できるように設計しました。見せる人と確認するスタッフの操作も同じ言葉・順序で揃えています。"
   },
   "diagnosis": {
     "name": "靴の汚れ診断",
@@ -45,15 +54,15 @@
     ],
     "labels": [
       "写真から始める",
-      "結果の予告",
+      "診断結果と注意事項",
       "必要なケア用品"
     ],
     "notes": [
       "大きなアップロード領域",
-      "何が分かるかを事前に提示",
+      "用品を選ぶ前に、ケアできる状態か確認",
       "選ぶボタンとまとめる操作"
     ],
-    "status": "本番公開画面 / 2026.12.21、用品画面素材",
+    "status": "公開画面／公開用写真による試験診断／用品画面素材",
     "color": "#333333",
     "kind": "phone",
     "before": "商品一覧から選ぶ",
@@ -63,9 +72,18 @@
     "main": "assets/design-decisions/diagnosis-main.webp",
     "evidence": [
       "assets/design-decisions/diagnosis-detail-1.webp",
-      "assets/design-decisions/diagnosis-detail-2.webp",
+      "assets/diagnosis-real-result-20261221.png",
       "assets/design-decisions/diagnosis-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "UX設計・UI設計",
+      "audience": "靴をケアしたい購入者",
+      "problem": "商品を選ぶ前に、傷や汚れが落とせるか分からない",
+      "scope": "診断の入口・結果の情報階層・ケアの分岐",
+      "path": "写真 → 状態・注意 → ケア可否",
+      "boundary": "公開画面と試験診断。診断精度・購買効果はここでは未計測。"
+    },
+    "ux_note": "靴を傷めずにケアしたい人が、商品を選ぶ前に「何ができるか」を確かめられる診断体験。写真から素材と状態を判断し、根拠と注意事項を先に示し、ケア可能な場合に用品へ進む構成にしました。"
   },
   "drshin": {
     "name": "Dr.SHIN相談室",
@@ -99,7 +117,16 @@
       "assets/design-decisions/drshin-detail-1.webp",
       "assets/design-decisions/drshin-detail-2.webp",
       "assets/design-decisions/drshin-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "会話UX・導線設計",
+      "audience": "ケアの相談者と店舗担当者",
+      "problem": "相談の範囲が分からず、配送・注文まで混ざる",
+      "scope": "質問の入口・相談範囲・別窓口への導線",
+      "path": "相談を選ぶ → ケア回答／別窓口",
+      "boundary": "公開画面。回答品質・満足度の数値は未掲載。"
+    },
+    "ux_note": "シューケアの相談は会話で、配送・注文は別窓口へ。質問を送る前に相談の範囲を伝え、答えられない時にどこへ進めばよいか迷わない入口を設計しました。"
   },
   "storefront": {
     "name": "KicksWrap 商品ページ改善",
@@ -133,7 +160,16 @@
       "assets/design-decisions/storefront-detail-1.webp",
       "assets/design-decisions/storefront-detail-2.webp",
       "assets/design-decisions/storefront-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "情報設計・UI設計",
+      "audience": "購入者と商品ページ更新担当",
+      "problem": "商品ごとに異なる説明を読み比べづらい",
+      "scope": "比較項目・FAQ・更新時の情報構造",
+      "path": "商品を比べる → 疑問を開く → 選ぶ",
+      "boundary": "本番反映。購入率・検索順位の改善は未計測。"
+    },
+    "ux_note": "商品を選ぶ人が違いを読み比べられるよう、特徴・サイズ・カラー等の項目を比較表に揃え、疑問は質問ごとに開けるFAQへ。購入者と更新担当者が同じ情報構造を使えるようにしました。"
   },
   "product-photos": {
     "name": "商品画像作成",
@@ -167,7 +203,16 @@
       "assets/design-decisions/product-photos-detail-1.webp",
       "assets/design-decisions/product-photos-detail-2.webp",
       "assets/design-decisions/product-photos-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "ビジュアル設計",
+      "audience": "ECで商品を選ぶ購入者",
+      "problem": "商品画像だけでは特徴や違いが伝わりにくい",
+      "scope": "文字の階層・背景濃度・配色の共通ルール",
+      "path": "共通の型 × 商品ごとの表情",
+      "boundary": "EC・Amazonの商品画像。制作時間の効果は未計測。"
+    },
+    "ux_note": "商品ごとの特徴が写真一枚では伝わりにくい課題に、ECとAmazonで共通利用できる情報画像の型を設計。文字の階層・背景濃度・配色を共通化しながら、商品固有の表現は残しました。"
   },
   "wholesale": {
     "name": "KicksWrap 卸受注",
@@ -201,7 +246,16 @@
       "assets/design-decisions/wholesale-detail-1.webp",
       "assets/design-decisions/wholesale-detail-2.webp",
       "assets/design-decisions/wholesale-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "業務UX・UI設計",
+      "audience": "卸先の購入担当と受注管理担当",
+      "problem": "状態表示だけでは、次にすべき操作が分からない",
+      "scope": "商品選択・受注確認・承認への情報設計",
+      "path": "卸先：選択 → 注文 ／ 管理：確認 → 承認",
+      "boundary": "現行同等の架空データと操作モック。処理時間は未計測。"
+    },
+    "ux_note": "卸先の商品選択から、運用担当の受注確認・承認までを別々の利用場面として整理。注文の状態を表示するだけでなく、次に行う操作が分かる画面構成にしました。"
   },
   "inventory": {
     "name": "KicksWrap 在庫一元管理",
@@ -235,7 +289,16 @@
       "assets/design-decisions/inventory-detail-1.webp",
       "assets/design-decisions/inventory-detail-2.webp",
       "assets/design-decisions/inventory-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "業務UX・情報設計",
+      "audience": "在庫と発注を管理する担当者",
+      "problem": "数字の出所や鮮度が分からず、補充判断が難しい",
+      "scope": "在庫の出所・鮮度・発注判定の情報階層",
+      "path": "出所を確かめる → 判定 → 例外を確認",
+      "boundary": "本番同等の架空データ。判断時間・発注ミスの減少は未計測。"
+    },
+    "ux_note": "複数の倉庫・販路で異なる数字を、ひとつの発注判断へ結びつける設計。数字の出所と取得時刻を明示し、発注判定と確認が必要な例外を分け、担当者が根拠を追えるようにしました。"
   },
   "cs": {
     "name": "KicksWrap CS",
@@ -269,13 +332,22 @@
       "assets/design-decisions/cs-detail-1.webp",
       "assets/design-decisions/cs-detail-2.webp",
       "assets/design-decisions/cs-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "業務UX・UI設計",
+      "audience": "問い合わせ対応担当者",
+      "problem": "分類・会話・返信の間を行き来すると判断しにくい",
+      "scope": "受信箱・会話と返信案・人とAIの境界",
+      "path": "定型対応 → 自動処理 ／ 例外 → 人が確認",
+      "boundary": "合成データ。定型自動送信は稼働、Brainは履歴と集計を接続。"
+    },
+    "ux_note": "問い合わせ一覧・会話・返信案を近くに配置し、返信する人が根拠を見て判断できる受信箱に。定型対応は自動化し、例外は確認へ回す。会話履歴と集計はBrainに接続し、対応の改善に使える構成を設計しています。"
   },
   "brain": {
     "name": "AI Brain",
     "group": "情報設計 / 知識・計測",
-    "headline": "顧客の声を、改善に使える知識へ。",
-    "decision": "会話・CS・診断・ナレッジを役割で分け、関係を辿れるように。",
+    "headline": "悩みを見つけ、質問と個票まで辿る。",
+    "decision": "傾向だけで終わらず、改善の根拠になる会話や写真へ。",
     "flow": [
       "各接点の声",
       "共通テーマ",
@@ -303,13 +375,22 @@
       "assets/design-decisions/brain-detail-1.webp",
       "assets/design-decisions/brain-detail-2.webp",
       "assets/design-decisions/brain-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "情報アーキテクチャ・UX/UI",
+      "audience": "EC運用・改善の担当者",
+      "problem": "分散した会話や診断から、同じ悩みを追えない",
+      "scope": "悩み別テーマ・質問一覧・個票への情報設計",
+      "path": "傾向 → 悩み → 質問 → 個票・画像",
+      "boundary": "履歴・診断画像は接続済み。旧診断コメント原文・純売上など未取得あり。"
+    },
+    "ux_note": "分散していた会話・CS・診断の情報を、悩み別に整理して確認できる分析体験。全体の傾向から質問、会話履歴、診断画像へ辿り、利用者が改善の優先度を決められる画面を設計しました。"
   },
   "asklayer": {
     "name": "KicksWrap 自作AskLayer",
     "group": "業務UI / 顧客アンケート",
-    "headline": "質問を作るところから、回答を活かすまで。",
-    "decision": "作成・回答・集計を分離し、運用者が安全に切り替えられる。",
+    "headline": "答える人と、配信する人の体験を分ける。",
+    "decision": "一問ずつの回答と、配信前の確認を分ける。",
     "flow": [
       "設問作成",
       "回答",
@@ -337,7 +418,16 @@
       "assets/design-decisions/asklayer-detail-1.webp",
       "assets/design-decisions/asklayer-detail-2.webp",
       "assets/design-decisions/asklayer-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "サービスUX・UI",
+      "audience": "アンケート回答者と配信担当者",
+      "problem": "回答の負担と、運用時の誤配信を両方抑えたい",
+      "scope": "一問ずつ・進捗表示・配信確認・版別集計",
+      "path": "回答する ／ 作成・確認 → 配信判断 → 集計",
+      "boundary": "本店配備・配信OFF。回答と集計は隔離試験。"
+    },
+    "ux_note": "回答者には一問ずつの質問と進み具合を示し、運用者には作成・配信確認・回答集計を別々に扱える画面を設計。設問の変更前後の回答を混ぜないようにしました。"
   },
   "analytics": {
     "name": "売上分析",
@@ -369,7 +459,16 @@
     "main": "assets/design-decisions/analytics-main.webp",
     "evidence": [
       "assets/design-decisions/analytics-source.webp"
-    ]
+    ],
+    "context": {
+      "area": "情報設計・意思決定支援",
+      "audience": "EC売上の改善担当者",
+      "problem": "売上推移だけでは、次に調べる対象を決めづらい",
+      "scope": "商品・時期・チャネルの比較軸",
+      "path": "変化を探す → 切り口を選ぶ → 優先度",
+      "boundary": "41,000件は分析対象。改善効果の件数ではない。"
+    },
+    "ux_note": "EC担当者が売上の変化を商品・時期・チャネルから絞り込み、改善対象を考えられる情報構造を設計。単一の売上推移を見せるより、次に調べる対象を選べる切り口を用意しました。"
   },
   "shiftai": {
     "name": "SHIFT AI",
@@ -403,7 +502,16 @@
       "assets/design-decisions/shiftai-detail-1.webp",
       "assets/design-decisions/shiftai-detail-2.webp",
       "assets/design-decisions/shiftai-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "運用UX・UI",
+      "audience": "告知制作・承認担当者",
+      "problem": "制作のスピードと公開前の正確さが衝突する",
+      "scope": "制作／承認の分離・日時・媒体・リンク",
+      "path": "作る → 確認 → 配信",
+      "boundary": "再現・架空データ。誤配信低減の実測は未掲載。"
+    },
+    "ux_note": "原稿制作と、公開前に誤りを防ぐ承認は別の作業。確認段階では日時・宛先・リンクを揃えて判断できるよう情報を設計し、配信は承認後に進める構成にしました。"
   },
   "sagyo-hisho": {
     "name": "作業秘書",
@@ -435,7 +543,16 @@
     "main": "assets/design-decisions/sagyo-hisho-main.webp",
     "evidence": [
       "assets/design-decisions/sagyo-hisho-source.webp"
-    ]
+    ],
+    "context": {
+      "area": "サービス設計・業務UX",
+      "audience": "複数担当で告知業務を回すチーム",
+      "problem": "作業の判断基準が人の頭の中にある",
+      "scope": "業務の流れ・ルール・確認者の役割",
+      "path": "記録 → 再利用できるルール → 人が確認",
+      "boundary": "守秘案件：運用の詳細と成果数値は非公開。"
+    },
+    "ux_note": "毎週の告知業務で、人の頭の中にある判断ルールを作業記録から整理。制作時に同じ基準を参照できる形にし、人は最終確認に集中する業務体験を構成しました。"
   },
   "ai-intro": {
     "name": "AI導入支援",
@@ -469,7 +586,16 @@
       "assets/design-decisions/ai-intro-detail-1.webp",
       "assets/design-decisions/ai-intro-detail-2.webp",
       "assets/design-decisions/ai-intro-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "学習UX・情報デザイン",
+      "audience": "AIを初めて業務に使う非エンジニア",
+      "problem": "操作に不安があり、最初の一歩を踏み出せない",
+      "scope": "学習順序・身近な例・実演による体験",
+      "path": "不安を下げる → 理解 → 自分のPCで試す",
+      "boundary": "教材基礎編25枚。導入率等は未測定。"
+    },
+    "ux_note": "AIに興味はあるが、最初の操作に不安がある非エンジニアへ。不安を下げる言葉→身近な例→自分のPCで実演、という流れを25枚の基礎教材に設計しました。"
   },
   "yamaguchi": {
     "name": "ふくふく山口",
@@ -503,7 +629,16 @@
       "assets/design-decisions/yamaguchi-detail-1.webp",
       "assets/design-decisions/yamaguchi-detail-2.webp",
       "assets/design-decisions/yamaguchi-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "体験デザイン・視覚言語",
+      "audience": "イベント来場者と開催側",
+      "problem": "ばらばらな告知素材では土地の世界観が伝わりにくい",
+      "scope": "音・祭り・波の視覚言語と会場への展開",
+      "path": "キービジュアル → 入口 → 展示と出会う",
+      "boundary": "来場6,000名超はイベント全体。デザイン単独寄与は未計測。"
+    },
+    "ux_note": "ばらばらだった告知素材と会場の世界観を「音・祭り・波」で統一。KVの波形を入口・看板へ展開し、来場者が土地の魅力に触れる体験としてデザインしました。"
   },
   "iwate": {
     "name": "まるっと岩手",
@@ -537,6 +672,15 @@
       "assets/design-decisions/iwate-detail-1.webp",
       "assets/design-decisions/iwate-detail-2.webp",
       "assets/design-decisions/iwate-detail-3.webp"
-    ]
+    ],
+    "context": {
+      "area": "体験デザイン・情報設計",
+      "audience": "物産展の来場者",
+      "problem": "商品に加え、土地の風景や魅力にも触れてほしい",
+      "scope": "コンセプト・キービジュアル・回遊地図",
+      "path": "見る → 回る → 物産に出会う",
+      "boundary": "制作物・現地写真。滞在・購買への効果は未計測。"
+    },
+    "ux_note": "岩手の物産だけでなく土地の風景にも出会える物産展を目指し、写真展を組み合わせました。コンセプト、KV、回遊地図、会場での展示体験を一続きに設計しました。"
   }
 }

@@ -3,7 +3,7 @@
 # 線・注釈・寸法は意味のあるものだけ（実際の余白、画像の実寸、画面の状態）。
 # 画像は一切切り抜かない。全体を原寸比率で見せ、文字と画面の緊張は配置で作る。
 import pathlib,hashlib
-from design_decisions import CSS as DECISION_CSS, visual as decision_visual
+from design_decisions import CSS as DECISION_CSS, visual as decision_visual, D as DECISION_DATA
 R=pathlib.Path(__file__).parent
 # 素材はリポジトリ内の既存 assets/ images/ media/ を相対パスで指す
 B="../"  # works/ の詳細ページから
@@ -381,8 +381,8 @@ works=[
 [("assets/drshin-public.jpg","公開画面 — シューケア相談室（2026.12.21撮影・質問未入力）。ケアの相談と、配送や注文の問い合わせ先を、入口で分ける","439 × 743","portrait"),
  ("assets/selected-work/brain-bot-mock-20261022.jpg","設計資料 — Brain内のAI質問ボットの確認（2026.10.22・説明用モック・架空データ）。現行画面ではありません。左の目次でも、AI質問ボットとスニーカー診断は別の項目です","1425 × 950","")]),
 ("cs","KicksWrap CS","AIに任せる判断と、人が持つ判断を、画面で分ける。","業務UI","問い合わせ対応","本番画面・顧客情報非公開 2026.12.21",
-"自動化の品質は、どこまで任せるかの線引きで決まります。分類と下書きはAI、送信と例外対応は人。CSは単体の画面をやめ、知識と診断と同じBrainの中へ移しました。境目が見える受信箱にし、担当者の前には確認すべきものだけが残る形にしています。",
-[("AI","分類・下書き","件数の多さを引き受ける"),("人","送信・例外対応","責任を持つ"),("画面","境目の表示","判断が要る件だけを残す")],
+"自動化の品質は、どこまで任せるかの線引きで決まります。定型対応の自動送信を運用し、例外は人が確認します。専用のCS受信箱は維持し、Brainに会話履歴と集計を接続しました。境目が見える受信箱にし、担当者の前には確認すべきものだけが残る形にしています。",
+[("AI","分類・下書き","件数の多さを引き受ける"),("人","例外対応・確認","責任を持つ"),("画面","境目の表示","判断が要る件だけを残す")],
 [("assets/cs-live-redacted-20261221.png","現行本番のCS受信箱（2026.12.21撮影・顧客情報は非公開）。全件・要対応・予約送信・失敗で分け、左の一覧から問い合わせを選ぶ。件名や本文は公開用に伏せています","1220 × 898",""),
  ("assets/selected-work/brain-cs-mock-20261022.jpg","実装UI — Brain内のメールCS（2026.10.22・架空データ）。件数、送信の区分、スレッドと下書きの状態。第1段階の状況確認で、返信操作の画面ではありません","1425 × 950","mid"),
  ("assets/selected-work/brain-wireframe-cs-analytics-20261116.jpg","操作設計プロトタイプ — CS対応の分析（2026.11.16・架空データ・実サービス未接続）。問い合わせの種類と、AI・人の対応状況","1280 × 906","off2 mid")]),
@@ -701,7 +701,7 @@ STORIES_A = {
   None),
 ], "Slackでのやり取り（2026年3月〜4月）がもとです。相談室は実際に動いている仕組みです。写真で判定する靴の汚れ診断とは別の仕事です。"),
 
-"cs": ("下書きはAI、送るのは人", [
+"cs": ("定型対応と、人が確認する例外を分けるまで", [
  ([("client","問い合わせ、AIに任せたいけど全部はちょっと。"),
    ("an","全部はやめときましょう。分類と下書きはAI、送信と例外は人です。"),
    ("client","件数はAI、責任は人。"),
@@ -747,7 +747,7 @@ STORIES_A = {
    ("client","送信は人が持つ、と。"),
    ("an","そうです。架空の問い合わせの試験は進んでますけど、実際のお客さんへ自動では送ってません。速くするのと勝手に送るのは別の話ですから。")],
   None),
-], "受信箱はBrain内の現行画面を、作り物の問い合わせで撮影しています。分析の画面は、まだ本物につないでいない試作です。実際のお客さまへの自動送信は入れておらず、送信は人が持っています。"),
+], "当時の設計記録です。2026.12.23時点では専用のCS受信箱で定型自動送信が稼働し、例外は人が確認。Brainには会話履歴・集計を接続しています。画面例は合成データで、返信品質の改善率は未計測です。"),
 }
 
 # PFエピソード原稿 B（brain / asklayer / wholesale）
@@ -817,7 +817,7 @@ STORIES_B = {
    ("client", "まだか。"),
    ("an", "今動いているものと見比べるのと、記録をどこにどれだけ残すかの確認が先です。設計が決まったのと使えるのは別です。")],
   None),
-], "チャット履歴は顧客データなしの合成プレビューで、ほかは見本と骨組みの図で中身は架空です。診断との接続の切替と、定期分析をもう一度回した分の確認はまだで、導入の効果を示すものではありません。"),
+], "当時の設計記録です。2026.12.23時点では会話・CS履歴、診断ログと画像を接続済み。旧診断のコメント原文や純売上など未取得の項目があり、導入効果は未計測です。掲載画面は顧客データなしの合成・設計素材です。"),
 
 "asklayer": ("借りているアンケートを、作って、まだ送っていない話", [
  ([("client", "お客様アンケート、外部のサービス借りてるんだけど。自分たちで作れない？"),
@@ -871,7 +871,7 @@ STORIES_B = {
  ([("client", "ごめん、卸向けで使ってたツールが壊れちゃって。昔の外注さんのミスらしいけど、保守料でまたコストかかるみたいなんだ。自作アプリ作ったら解決できない？"),
    ("an", "どんな不具合ですか？ 場合によっては、こっちでも直せないか検討したいです。"),
    ("client", "向こうのサーバーの問題みたい。これって治せる？"),
-   ("an", "無理ですね。サーバーが外注持ちだと、不法侵入でもしないと、確実にこっちから治すことはできないです。自社開発しかありませんかね。"),
+   ("pause", "（当時の状況）外注先管理のサーバーは直接保守できず、自社で運用できる構成への見直しを検討した。"),
    ("client", "それってどれくらいで作れる？ 結構急ぎたい。"),
    ("an", "であれば、7日間で最大見繕って納品します。"),
    ("client", "助かる。")],
@@ -1058,12 +1058,12 @@ def story_html(slug,w,i):
   out+=m+plain_story(f)
  cast=f'''<div class="cast reveal"><p class="k">P R O F I L E</p>
  <div class="person"><span class="plate" aria-hidden="true">{cmark}</span><b>{cname}</b><p>{cdesc}</p></div>
- <div class="person"><a href="../about.html" aria-label="About"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b></a><p>横浜を拠点とするプロダクトデザイナー／UI・UX。夢と人の、間に立つ。</p></div></div>'''
+ <div class="person"><a href="../about.html" aria-label="About"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b></a><p>横浜を拠点とするプロダクトデザイナー。担当領域：UX/UIデザイン。</p></div></div>'''
  if slug=="tamary": cast=cast; cast+=plain_story('<figure class="hero wipe"><img src="../assets/selected-work/tamary-poster.jpg" alt="会員証のプロトタイプ。カード、チケット、履歴"><figcaption><span>Tamary ― 会員体験のプロトタイプ</span><span>Figma／プロトタイプ</span></figcaption></figure>')
  return f"""<script>document.documentElement.classList.add("js")</script><div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{w[1]}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">この仕事の話</span></p>
  <h1>{title}</h1></div>
  <div class="story">{cast}
- <div class="talkflow">{out}</div>
+ <p class="story-context">{DECISION_DATA[slug]["context"]["boundary"]}</p><p class="story-context">設計の記録　/　当時の会話・再構成を含みます。現在の稼働状況は実績詳細を参照してください。</p><div class="talkflow">{out}</div>
  <p class="end">{end}</p>
  <p class="more">{ref(slug+".html","図 "+str(i+1)+"　"+w[1]+"の画面へ戻る",back=True)}</p></div>{STORY_JS}"""
 
@@ -1101,7 +1101,7 @@ for i,w in enumerate(works):
  if i==a:
   if i: idx+="</div>"
   idx+=f'<h3><span style="margin:0">{k}</span><b>{t}</b><span>図 {a+1} ― {a+n}</span></h3><div class="ledger">'
- idx+=f'''<a href="works/{w[0]}.html" aria-label="図 {i+1} {w[1]}の詳細を見る">{thumb(w[8][0])}<span class="tx"><span class="no">図 {i+1}　{w[3]}／{w[4]}</span><span class="nm">{w[1]}</span><span class="jd">{w[2]}</span><span class="st">{w[5]}</span></span><span class="go">{ARR}</span></a>'''
+ idx+=f'''<a href="works/{w[0]}.html" aria-label="図 {i+1} {w[1]}の詳細を見る">{thumb(w[8][0])}<span class="tx"><span class="no">図 {i+1}　{DECISION_DATA[w[0]]["context"]["area"]}</span><span class="nm">{w[1]}</span><span class="jd">{w[2]}</span><span class="st">{w[5]}</span></span><span class="go">{ARR}</span></a>'''
 idx+="</div>"
 cover=f'''<div class="cover"><p class="vert">余白は、空きではない。要素同士をどう接続するかの、判断そのもの。</p>
 <h1>何を置くかより、<span class="gap"></span><em>何を、置かないか。</em></h1>
@@ -1124,7 +1124,7 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
  body=f'''<div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{n}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{st}</span></p>
  <h1>{dec}</h1></div>
  {decision_visual(s)}
- <h2 class="sec memo">設 計 の メ モ</h2><p style="font-size:16px">{why}</p><div class="diagram" style="margin-top:6vh">{d}</div>
+ <h2 class="sec memo">設 計 の メ モ</h2><p style="font-size:16px">{DECISION_DATA[s]["ux_note"]}</p><div class="diagram" style="margin-top:6vh">{d}</div>
  {f'<p class="more">{ref(s+"-story.html","この仕事の話 ― 会話で追う")}</p>' if s in STORIES else ""}
  {flow_html(s,imgs)}
  <h2 class="sec">{"画 像 ― 待 ち" if all(x[0]=="wait" for x in imgs) else "画 面 ― 全 体"}</h2><div class="stack">{"".join(fig(x) for x in imgs)}</div>
@@ -1137,8 +1137,8 @@ about='''<div class="profile"><div class="head"><div>
 <h1>夢と人の、<span class="gap"></span><em>間に立つ。</em></h1></div>
 <figure><img src="images/ayumu-20261221.jpg" alt="中島 歩夢" width="591" height="591">
 <figcaption>中島 歩夢</figcaption></figure></div>
-<div class="intro"><p class="role">横浜を拠点とするプロダクトデザイナー／UI・UX</p>
-<p class="creed" style="margin-top:3.2vh!important">まだ見えないものを、使える形にすること。<br>人は考えて判断する時間に、AIは走らせる仕事に。</p></div>
+<div class="intro"><p class="role">プロダクトデザイナー</p><p class="profile-domain">担当領域　UX/UIデザイン</p><div class="profile-practice"><span>課題・利用場面</span><span>体験・情報設計</span><span>画面・意匠</span><span>検証・改善</span></div>
+<p class="creed" style="margin-top:3.2vh!important">使う人が迷う瞬間を捉え、体験と情報の優先順位を決める。<br>AIは、その判断を試作・実装・改善へつなぐ手段です。</p></div>
 <div class="dim"><span>余 白</span></div></div>
 <h2 class="sec">余 白 の こ と</h2>
 <p>余白は空白ではない。何かが立ち上がるよう設計された「間」のこと。</p>
@@ -1158,5 +1158,6 @@ for i,w in enumerate(works):
  if w[0] in STORIES: (R/"works"/f"{w[0]}-story.html").write_text(page(w[1]+" ― この仕事の話",story_html(w[0],w,i),"../",story=(w[0]+".html",w[0]+"-story.html",w[1],"story")))
 stories="".join(f'<p class="more">{ref("works/"+w[0]+"-story.html","図 "+str(i+1)+"　"+w[1]+" ― この仕事の話")}</p>' for i,w in enumerate(works) if w[0] in STORIES)
 about+=f'<h2 class="sec">仕 事 の 話</h2><p>実績ごとに、課題がどう決まっていったかを会話の形で読めます。</p>{stories}'
+about+='<h2 class="sec">ご 相 談</h2><p>プロダクトのUX/UIデザイン、情報設計、体験の改善について。</p>'+f'<p class="more">{ref("mailto:tea.815.room@gmail.com","プロダクトデザインのご相談")}</p>'
 (R/"about.html").write_text(page("About",about,current="about"))
 print("pages",2+len(works)+len(STORIES))
