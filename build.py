@@ -1074,14 +1074,15 @@ def page(title,body,root="",current="works",story=None):
  # 話の画面ではWorks＝詳細のまま。トップ・About・話の無い実績は通常のWorks（目録）／About（プロフィール）
  # Worksの左隣にHome（2026-12-21歩夢）。Home＝表紙と全案件スクロールのbetween.html、Worksの行き先は今までどおり
  home=f'<a href="{root}between.html">Home</a>'
+ active_attr=' aria-current="page"'
  if story:
   d,s,n,cur=story
   wh, wl = (root+"index.html","Works ― 図面目録へ戻る") if cur=="works" else (d,f"Works ― {n}の実績")
-  nav=(home+f'<a class="sw" href="{wh}" aria-label="{wl}"{" aria-current=\"page\"" if cur=="works" else ""}>Works</a>'
-       f'<a class="sw" href="{s}" aria-label="About ― {n}のこの仕事の話"{" aria-current=\"page\"" if cur=="story" else ""}>About<small>この仕事の話</small></a>')
+  nav=(home+f'<a class="sw" href="{wh}" aria-label="{wl}"{active_attr if cur=="works" else ""}>Works</a>'
+       f'<a class="sw" href="{s}" aria-label="About ― {n}のこの仕事の話"{active_attr if cur=="story" else ""}>About<small>この仕事の話</small></a>')
  else:
-  nav=(home+f'<a href="{root}index.html"{" aria-current=\"page\"" if current=="works" else ""}>Works</a>'
-       f'<a href="{root}about.html"{" aria-current=\"page\"" if current=="about" else ""}>About</a>')
+  nav=(home+f'<a href="{root}index.html"{active_attr if current=="works" else ""}>Works</a>'
+       f'<a href="{root}about.html"{active_attr if current=="about" else ""}>About</a>')
  return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="{root}style.css?v={hashlib.md5(CSS.encode()).hexdigest()[:8]}"></head><body>
 <a class="skip" href="#main">本文へ</a>
 <header><nav aria-label="主要" style="display:contents">{nav}</nav></header>
