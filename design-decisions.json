@@ -1,0 +1,542 @@
+{
+  "tamary": {
+    "name": "Tamary",
+    "group": "顧客体験 / スマホUI",
+    "headline": "レジで迷わない。特典はゆっくり選べる。",
+    "decision": "急ぐ操作と、選ぶ操作を別の階層に。",
+    "flow": [
+      "来店・利用",
+      "会員QR",
+      "特典・履歴"
+    ],
+    "labels": [
+      "固定した会員QR",
+      "横に切り替える特典",
+      "店頭を思わせる意匠"
+    ],
+    "notes": [
+      "最上部で提示を優先",
+      "タブとスタンプで進捗を表現",
+      "オレンジ・ストライプ・手書き文字"
+    ],
+    "status": "Figma / プロトタイプ",
+    "color": "#e65b14",
+    "kind": "phone",
+    "before": "機能を等列に",
+    "after": "時間で優先順位を変える",
+    "before_icon": "assets/design-decisions/tamary-option.webp",
+    "after_icon": "assets/design-decisions/tamary-choice.webp",
+    "main": "assets/design-decisions/tamary-main.webp",
+    "evidence": [
+      "assets/design-decisions/tamary-detail-1.webp",
+      "assets/design-decisions/tamary-detail-2.webp",
+      "assets/design-decisions/tamary-detail-3.webp"
+    ]
+  },
+  "diagnosis": {
+    "name": "靴の汚れ診断",
+    "group": "顧客体験 / 診断UI",
+    "headline": "商品を探す前に、靴の状態を確かめる。",
+    "decision": "まず不安を解消し、理由とケア用品へ進む。",
+    "flow": [
+      "写真",
+      "素材・状態・理由",
+      "ケア用品"
+    ],
+    "labels": [
+      "写真から始める",
+      "結果の予告",
+      "必要なケア用品"
+    ],
+    "notes": [
+      "大きなアップロード領域",
+      "何が分かるかを事前に提示",
+      "選ぶボタンとまとめる操作"
+    ],
+    "status": "本番公開画面 / 2026.12.21、用品画面素材",
+    "color": "#333333",
+    "kind": "phone",
+    "before": "商品一覧から選ぶ",
+    "after": "写真・理由から用品へ",
+    "before_icon": "assets/design-decisions/diagnosis-option.webp",
+    "after_icon": "assets/design-decisions/diagnosis-choice.webp",
+    "main": "assets/design-decisions/diagnosis-main.webp",
+    "evidence": [
+      "assets/design-decisions/diagnosis-detail-1.webp",
+      "assets/design-decisions/diagnosis-detail-2.webp",
+      "assets/design-decisions/diagnosis-detail-3.webp"
+    ]
+  },
+  "drshin": {
+    "name": "Dr.SHIN相談室",
+    "group": "顧客体験 / 会話UI",
+    "headline": "聞く前に、答えられる範囲を分ける。",
+    "decision": "靴の相談と、配送・注文の問い合わせを分離。",
+    "flow": [
+      "相談",
+      "靴のケア",
+      "配送は別窓口"
+    ],
+    "labels": [
+      "最初に役割を伝える",
+      "回答範囲外の案内",
+      "運用側で見直す"
+    ],
+    "notes": [
+      "相談員の顔と短い導入",
+      "別窓口のリンクを会話に置く",
+      "品質を振り返る管理モック"
+    ],
+    "status": "公開画面 / 2026.12.21、管理モック",
+    "color": "#4276a6",
+    "kind": "phone",
+    "before": "全部の相談を受ける",
+    "after": "相談内容で入口を分ける",
+    "before_icon": "assets/design-decisions/drshin-option.webp",
+    "after_icon": "assets/design-decisions/drshin-choice.webp",
+    "main": "assets/design-decisions/drshin-main.webp",
+    "evidence": [
+      "assets/design-decisions/drshin-detail-1.webp",
+      "assets/design-decisions/drshin-detail-2.webp",
+      "assets/design-decisions/drshin-detail-3.webp"
+    ]
+  },
+  "storefront": {
+    "name": "KicksWrap 商品ページ改善",
+    "group": "顧客体験 / EC情報設計",
+    "headline": "違いがひと目でわかる商品ページへ。",
+    "decision": "説明の量ではなく、比較と質問の構造で理解を助ける。",
+    "flow": [
+      "特徴を読む",
+      "同じ軸で比べる",
+      "疑問を解消"
+    ],
+    "labels": [
+      "比較の軸を揃える",
+      "回答だけ開けるFAQ",
+      "共通の情報構造"
+    ],
+    "notes": [
+      "商品×項目の表",
+      "質問を縦に並べる",
+      "表示・更新・読取を同じ構造に"
+    ],
+    "status": "公開画面 / 2026.10.13・本番反映",
+    "color": "#252525",
+    "kind": "landscape",
+    "before": "商品ごとに説明する",
+    "after": "同じ比較軸で見せる",
+    "before_icon": "assets/design-decisions/storefront-option.webp",
+    "after_icon": "assets/design-decisions/storefront-choice.webp",
+    "main": "assets/design-decisions/storefront-main.webp",
+    "evidence": [
+      "assets/design-decisions/storefront-detail-1.webp",
+      "assets/design-decisions/storefront-detail-2.webp",
+      "assets/design-decisions/storefront-detail-3.webp"
+    ]
+  },
+  "product-photos": {
+    "name": "商品画像作成",
+    "group": "グラフィック / EC",
+    "headline": "商品が変わっても、伝わり方は崩さない。",
+    "decision": "写真・文字階層・背景・色を共通のルールにする。",
+    "flow": [
+      "商品特徴",
+      "共通の型",
+      "商品ごとの表情"
+    ],
+    "labels": [
+      "見出しと補足",
+      "視線の優先順位",
+      "商品ごとの文字表情"
+    ],
+    "notes": [
+      "大きさの違いで情報を整理",
+      "主役は商品本体",
+      "型の中に表現の幅を残す"
+    ],
+    "status": "商品画像 / 2024– / EC・Amazon",
+    "color": "#62615c",
+    "kind": "triptych",
+    "before": "商品ごとに別の型を作る",
+    "after": "同じ型に表情を持たせる",
+    "before_icon": "assets/design-decisions/product-photos-option.webp",
+    "after_icon": "assets/design-decisions/product-photos-choice.webp",
+    "main": "assets/design-decisions/product-photos-main.webp",
+    "evidence": [
+      "assets/design-decisions/product-photos-detail-1.webp",
+      "assets/design-decisions/product-photos-detail-2.webp",
+      "assets/design-decisions/product-photos-detail-3.webp"
+    ]
+  },
+  "wholesale": {
+    "name": "KicksWrap 卸受注",
+    "group": "業務UI / 受注",
+    "headline": "注文一覧を、次の行動が分かる一覧へ。",
+    "decision": "注文の状態と、担当者がすべきことを対応させる。",
+    "flow": [
+      "商品選択",
+      "注文一覧",
+      "個別承認"
+    ],
+    "labels": [
+      "状態が見える一覧",
+      "卸先の商品選択",
+      "詳細で実行"
+    ],
+    "notes": [
+      "一覧で処理対象を見つける",
+      "商品カードを同じ構造へ",
+      "必要な情報と操作を近くに置く"
+    ],
+    "status": "架空データ / 2026.12.21、操作モック 10.13",
+    "color": "#315c79",
+    "kind": "landscape",
+    "before": "状態だけを表示する",
+    "after": "状態と次の操作を結ぶ",
+    "before_icon": "assets/design-decisions/wholesale-option.webp",
+    "after_icon": "assets/design-decisions/wholesale-choice.webp",
+    "main": "assets/design-decisions/wholesale-main.webp",
+    "evidence": [
+      "assets/design-decisions/wholesale-detail-1.webp",
+      "assets/design-decisions/wholesale-detail-2.webp",
+      "assets/design-decisions/wholesale-detail-3.webp"
+    ]
+  },
+  "inventory": {
+    "name": "KicksWrap 在庫一元管理",
+    "group": "業務UI / 在庫・補充",
+    "headline": "在庫の数字に、出所と鮮度を添える。",
+    "decision": "在庫数・取得状況・補充判断を同じ業務の流れに置く。",
+    "flow": [
+      "倉庫・EC",
+      "取得時刻と在庫",
+      "発注判断"
+    ],
+    "labels": [
+      "倉庫ごとの一覧",
+      "確認が必要な例外",
+      "発注の判定"
+    ],
+    "notes": [
+      "同じ行で比較できる",
+      "古い情報は警告色で区別",
+      "判断の根拠と数値を近づける"
+    ],
+    "status": "本番同等画面 / 架空データ 2026.12.21",
+    "color": "#2b6a4d",
+    "kind": "landscape",
+    "before": "数値だけを並べる",
+    "after": "出所・鮮度・判定を添える",
+    "before_icon": "assets/design-decisions/inventory-option.webp",
+    "after_icon": "assets/design-decisions/inventory-choice.webp",
+    "main": "assets/design-decisions/inventory-main.webp",
+    "evidence": [
+      "assets/design-decisions/inventory-detail-1.webp",
+      "assets/design-decisions/inventory-detail-2.webp",
+      "assets/design-decisions/inventory-detail-3.webp"
+    ]
+  },
+  "cs": {
+    "name": "KicksWrap CS",
+    "group": "業務UI / 問い合わせ",
+    "headline": "AIに任せる作業、人が決める作業を分ける。",
+    "decision": "分類・下書きから、人が判断すべき例外を見つける。",
+    "flow": [
+      "受領・分類",
+      "回答案",
+      "確認・送信"
+    ],
+    "labels": [
+      "優先度と状態",
+      "会話と返信欄",
+      "対応品質の振り返り"
+    ],
+    "notes": [
+      "色で処理待ちを拾う",
+      "履歴と次の操作を左右に",
+      "集計側で問題の傾向を見る"
+    ],
+    "status": "合成データ画面 / PFワイヤー、顧客情報なし",
+    "color": "#385c86",
+    "kind": "landscape",
+    "before": "すべてをAIに任せる",
+    "after": "AIの作業と人の判断を分ける",
+    "before_icon": "assets/design-decisions/cs-option.webp",
+    "after_icon": "assets/design-decisions/cs-choice.webp",
+    "main": "assets/design-decisions/cs-main.webp",
+    "evidence": [
+      "assets/design-decisions/cs-detail-1.webp",
+      "assets/design-decisions/cs-detail-2.webp",
+      "assets/design-decisions/cs-detail-3.webp"
+    ]
+  },
+  "brain": {
+    "name": "AI Brain",
+    "group": "情報設計 / 知識・計測",
+    "headline": "顧客の声を、改善に使える知識へ。",
+    "decision": "会話・CS・診断・ナレッジを役割で分け、関係を辿れるように。",
+    "flow": [
+      "各接点の声",
+      "共通テーマ",
+      "判断・改善"
+    ],
+    "labels": [
+      "ログを個別に扱う",
+      "接続元・用途の地図",
+      "ノートの知識を使う"
+    ],
+    "notes": [
+      "一覧と詳細を分離",
+      "役割と接続をカードで表す",
+      "内容・関連性・状態を見せる"
+    ],
+    "status": "合成データ / PFワイヤー 2026.11.16",
+    "color": "#4e765b",
+    "kind": "landscape",
+    "before": "知識を一箇所に貯める",
+    "after": "情報源と活用先を繋ぐ",
+    "before_icon": "assets/design-decisions/brain-option.webp",
+    "after_icon": "assets/design-decisions/brain-choice.webp",
+    "main": "assets/design-decisions/brain-main.webp",
+    "evidence": [
+      "assets/design-decisions/brain-detail-1.webp",
+      "assets/design-decisions/brain-detail-2.webp",
+      "assets/design-decisions/brain-detail-3.webp"
+    ]
+  },
+  "asklayer": {
+    "name": "KicksWrap 自作AskLayer",
+    "group": "業務UI / 顧客アンケート",
+    "headline": "質問を作るところから、回答を活かすまで。",
+    "decision": "作成・回答・集計を分離し、運用者が安全に切り替えられる。",
+    "flow": [
+      "設問作成",
+      "回答",
+      "集計・書き出し"
+    ],
+    "labels": [
+      "管理側の作成画面",
+      "回答の合成確認",
+      "集計と書き出し"
+    ],
+    "notes": [
+      "項目を縦方向に整理",
+      "回答の検証は合成だけ",
+      "確認してから配信する設計"
+    ],
+    "status": "本店配備済み・配信OFF / 合成試験",
+    "color": "#7854a8",
+    "kind": "landscape",
+    "before": "作成と配信を一体にする",
+    "after": "回答までを段階で分ける",
+    "before_icon": "assets/design-decisions/asklayer-option.webp",
+    "after_icon": "assets/design-decisions/asklayer-choice.webp",
+    "main": "assets/design-decisions/asklayer-main.webp",
+    "evidence": [
+      "assets/design-decisions/asklayer-detail-1.webp",
+      "assets/design-decisions/asklayer-detail-2.webp",
+      "assets/design-decisions/asklayer-detail-3.webp"
+    ]
+  },
+  "analytics": {
+    "name": "売上分析",
+    "group": "情報設計 / 意思決定",
+    "headline": "数字を見るだけでなく、次に直す場所を選ぶ。",
+    "decision": "商品・時系列・チャネルの切り口から優先度を見つける。",
+    "flow": [
+      "商品別",
+      "時系列",
+      "チャネル別"
+    ],
+    "labels": [
+      "商品",
+      "時系列",
+      "チャネル"
+    ],
+    "notes": [
+      "どの商品を改善するか",
+      "いつ変化したか",
+      "どの流入を見直すか"
+    ],
+    "status": "設計図解 / 取引41,000件を対象（PF記載）",
+    "color": "#a5793b",
+    "kind": "diagram",
+    "before": "一つの売上推移を見る",
+    "after": "切り口から改善箇所を決める",
+    "before_icon": "assets/design-decisions/analytics-option.webp",
+    "after_icon": "assets/design-decisions/analytics-choice.webp",
+    "main": "assets/design-decisions/analytics-main.webp",
+    "evidence": [
+      "assets/design-decisions/analytics-source.webp"
+    ]
+  },
+  "shiftai": {
+    "name": "SHIFT AI",
+    "group": "運用UI / 告知配信",
+    "headline": "作る速さと、出す前の正確さを両立する。",
+    "decision": "原稿作成と承認の画面・状態を分ける。",
+    "flow": [
+      "企画・生成",
+      "日時・宛先・リンク",
+      "承認・配信"
+    ],
+    "labels": [
+      "状態が最初に見える",
+      "直近予約の確認",
+      "案件の識別"
+    ],
+    "notes": [
+      "カードで見る処理数",
+      "日時と媒体を表にする",
+      "企画と未承認状態を並べる"
+    ],
+    "status": "再現画面 / 架空データ 2026.10.12",
+    "color": "#e7387c",
+    "kind": "landscape",
+    "before": "制作と確認を同時に行う",
+    "after": "確認してから配信する",
+    "before_icon": "assets/design-decisions/shiftai-option.webp",
+    "after_icon": "assets/design-decisions/shiftai-choice.webp",
+    "main": "assets/design-decisions/shiftai-main.webp",
+    "evidence": [
+      "assets/design-decisions/shiftai-detail-1.webp",
+      "assets/design-decisions/shiftai-detail-2.webp",
+      "assets/design-decisions/shiftai-detail-3.webp"
+    ]
+  },
+  "sagyo-hisho": {
+    "name": "作業秘書",
+    "group": "運用設計 / 業務体験",
+    "headline": "人の頭の中にあるルールを、誰もが使える形へ。",
+    "decision": "告知の作業記録を体系化し、AIは制作、人は確認に集中。",
+    "flow": [
+      "作業記録",
+      "ルール・判断基準",
+      "制作・最終確認"
+    ],
+    "labels": [
+      "入力",
+      "共通のルール",
+      "確認"
+    ],
+    "notes": [
+      "企画・依頼を受ける",
+      "作業の決まりを保存",
+      "提出前に人が判断"
+    ],
+    "status": "公開用設計図解 / 守秘案件・実数非公開",
+    "color": "#a5793b",
+    "kind": "diagram",
+    "before": "記憶と経験に頼る",
+    "after": "ルールを保存して再利用する",
+    "before_icon": "assets/design-decisions/sagyo-hisho-option.webp",
+    "after_icon": "assets/design-decisions/sagyo-hisho-choice.webp",
+    "main": "assets/design-decisions/sagyo-hisho-main.webp",
+    "evidence": [
+      "assets/design-decisions/sagyo-hisho-source.webp"
+    ]
+  },
+  "ai-intro": {
+    "name": "AI導入支援",
+    "group": "学習体験 / 教育資料",
+    "headline": "できるか不安な人を、最初の成功へ導く。",
+    "decision": "技術の知識より先に、怖さを取る順番から設計する。",
+    "flow": [
+      "怖さを取る",
+      "仕組みを理解",
+      "自分で実演"
+    ],
+    "labels": [
+      "入口の言葉",
+      "章の区切り",
+      "身近な例で理解"
+    ],
+    "notes": [
+      "非エンジニアを明示",
+      "大きな章番号と色面",
+      "例と説明を視覚で整理"
+    ],
+    "status": "勉強会資料 / 基礎編25枚",
+    "color": "#c06a12",
+    "kind": "triptych",
+    "before": "機能説明から始める",
+    "after": "不安を取ってから実演する",
+    "before_icon": "assets/design-decisions/ai-intro-option.webp",
+    "after_icon": "assets/design-decisions/ai-intro-choice.webp",
+    "main": "assets/design-decisions/ai-intro-main.webp",
+    "evidence": [
+      "assets/design-decisions/ai-intro-detail-1.webp",
+      "assets/design-decisions/ai-intro-detail-2.webp",
+      "assets/design-decisions/ai-intro-detail-3.webp"
+    ]
+  },
+  "yamaguchi": {
+    "name": "ふくふく山口",
+    "group": "体験デザイン / ブランド・空間",
+    "headline": "土地の熱量を、音と波のある空間へ。",
+    "decision": "「音・祭り・波」をキービジュアルから会場まで一本に。",
+    "flow": [
+      "音・祭り・波",
+      "視覚の言語",
+      "会場で体感"
+    ],
+    "labels": [
+      "音を感じる波形",
+      "入口でも同じ意匠",
+      "地域の顔を見せる"
+    ],
+    "notes": [
+      "緑と金の反復、文字の軌跡",
+      "ポスターの色を会場へ展開",
+      "作品・物産との出会い"
+    ],
+    "status": "KITTE丸の内 2025 / 来場6,000名超（PF記載）",
+    "color": "#64815b",
+    "kind": "event",
+    "before": "素材ごとに個別制作する",
+    "after": "一つの意匠を会場へ展開する",
+    "before_icon": "assets/design-decisions/yamaguchi-option.webp",
+    "after_icon": "assets/design-decisions/yamaguchi-choice.webp",
+    "main": "assets/design-decisions/yamaguchi-main.webp",
+    "evidence": [
+      "assets/design-decisions/yamaguchi-detail-1.webp",
+      "assets/design-decisions/yamaguchi-detail-2.webp",
+      "assets/design-decisions/yamaguchi-detail-3.webp"
+    ]
+  },
+  "iwate": {
+    "name": "まるっと岩手",
+    "group": "体験デザイン / ブランド・空間",
+    "headline": "物産展に写真展を重ね、土地の顔を作る。",
+    "decision": "コンセプト・グラフィック・回遊・会場を一続きにする。",
+    "flow": [
+      "土地の写真",
+      "回遊の地図",
+      "物産と展示"
+    ],
+    "labels": [
+      "写真の輪郭で地域を表現",
+      "回り方が分かる地図",
+      "写真と物産が出会う会場"
+    ],
+    "notes": [
+      "水色の地とコラージュ",
+      "同じ色・モチーフを地図に",
+      "会場に写真の視点を置く"
+    ],
+    "status": "KITTE丸の内 / 物産展×写真展",
+    "color": "#438ead",
+    "kind": "event",
+    "before": "物産だけで回遊を作る",
+    "after": "写真・地図・物産を連ねる",
+    "before_icon": "assets/design-decisions/iwate-option.webp",
+    "after_icon": "assets/design-decisions/iwate-choice.webp",
+    "main": "assets/design-decisions/iwate-main.webp",
+    "evidence": [
+      "assets/design-decisions/iwate-detail-1.webp",
+      "assets/design-decisions/iwate-detail-2.webp",
+      "assets/design-decisions/iwate-detail-3.webp"
+    ]
+  }
+}

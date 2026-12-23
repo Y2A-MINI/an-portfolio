@@ -341,3 +341,38 @@ margin-top:3.2vh!important;max-width:none!important}
 .profile figcaption{font-size:16px;margin-top:12px}
 .profile .intro{margin-top:7vh}.profile .seq{font-size:14px;line-height:1.9}
 .profile .role{font-size:14px}}
+
+/* Decision evidence is intentionally separate from the original full-size archive. */
+.decision-section{margin:2.5rem 0 5.5rem;border-top:1px solid var(--ink);padding-top:1.1rem;color:var(--ink)}
+.decision-section .decision-kicker{font-size:11px;letter-spacing:.14em;margin:0 0 .55rem;color:#555}
+.decision-section h2{font-family:var(--serif);font-size:clamp(23px,3.3vw,43px);font-weight:500;line-height:1.45;letter-spacing:.01em;margin:.25rem 0 .7rem}
+.decision-section .decision-statement{font-size:15px;line-height:1.7;margin:.5rem 0 1.25rem}
+.decision-comparison{display:grid;grid-template-columns:1fr 2.2rem 1fr;gap:.6rem;align-items:stretch;margin:0 0 .45rem}
+.decision-option{border:1px solid #ccc;display:flex;gap:.8rem;align-items:center;padding:.85rem;min-width:0;background:#fff}
+.decision-option.chosen{border-color:var(--decision-accent);background:#fff;border-width:2px}
+.decision-option img{width:54px;height:50px;object-fit:contain;flex:none;mix-blend-mode:multiply;margin:0!important;border:0!important}
+.decision-option b{display:block;font-size:11px;font-weight:500;color:#565656;line-height:1.45}
+.decision-option.chosen b{color:var(--decision-accent)}
+.decision-option span{display:block;font:500 clamp(15px,1.7vw,21px)/1.45 var(--serif)}
+.decision-arrow{align-self:center;text-align:center;font-size:26px;color:var(--decision-accent)}
+.decision-caption{font-size:11px;line-height:1.55;color:#555;margin:.4rem 0 1.1rem}
+.decision-board{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.3rem;align-items:start;margin:0}
+.decision-primary{margin:0;padding:0;min-width:0}
+.decision-primary img{width:100%;height:auto;display:block;border:1px solid #ddd;background:#fff}
+.decision-evidence{display:grid;gap:.65rem;margin:0}
+.decision-evidence h3{font:500 13px/1.5 var(--sans);letter-spacing:.07em;margin:0;color:#333}
+.decision-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;align-items:center;border-top:1px solid var(--line);padding:.6rem 0;min-width:0}
+.decision-detail img{width:100%;height:86px;object-fit:contain;background:#fff;border:1px solid #ddd;margin:0;display:block}
+.decision-detail b{display:block;font:500 13px/1.5 var(--sans);margin:0 0 .25rem}
+.decision-detail p{font-size:11px;line-height:1.5;color:#555;margin:0}
+.decision-detail .decision-n{color:var(--decision-accent);font-size:10px;margin-right:.35rem}
+.decision-evidence.diagram .decision-detail{grid-template-columns:1fr}.decision-evidence.diagram img{height:auto;max-height:360px}
+.decision-summary{display:block;border:1px solid var(--line);padding:.65rem .7rem;text-decoration:none;color:inherit;max-width:100%;margin-top:14px;background:#fff;line-height:1.5}
+.decision-summary .decision-mini-label{display:block;font-size:10px;letter-spacing:.09em;color:#555;margin-bottom:4px}
+.decision-summary .decision-mini-row{display:flex;align-items:center;gap:.5rem;font-family:var(--serif);font-size:15px;line-height:1.45}
+.decision-summary .decision-mini-row img{width:80px!important;height:50px!important;object-fit:contain;border:0;margin:0!important;flex:none}
+.decision-summary:hover,.decision-summary:focus-visible{border-color:var(--ink)}
+.decision-summary .decision-mini-go{margin-left:auto;font-family:var(--sans);font-size:15px;flex:none}
+.pf-role{font-family:var(--sans);font-size:clamp(13px,1.2vw,17px);letter-spacing:.08em;line-height:1.5;color:#333;margin:0 0 1rem;font-weight:500}
+@media(max-width:800px){.decision-board{grid-template-columns:1fr;gap:1rem}.decision-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.decision-detail img{height:108px}.decision-section{margin-bottom:3.4rem}.decision-summary{margin-top:10px}.decision-board .decision-primary img{max-height:none}}
+@media(max-width:520px){.decision-comparison{grid-template-columns:1fr;gap:.3rem}.decision-arrow{transform:rotate(90deg);font-size:19px;line-height:1}.decision-option{padding:.55rem .65rem}.decision-option img{width:44px;height:40px}.decision-section h2{font-size:24px}.decision-detail img{height:85px}}

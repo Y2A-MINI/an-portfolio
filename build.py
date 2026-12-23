@@ -3,6 +3,7 @@
 # 線・注釈・寸法は意味のあるものだけ（実際の余白、画像の実寸、画面の状態）。
 # 画像は一切切り抜かない。全体を原寸比率で見せ、文字と画面の緊張は配置で作る。
 import pathlib,hashlib
+from design_decisions import CSS as DECISION_CSS, visual as decision_visual
 R=pathlib.Path(__file__).parent
 # 素材はリポジトリ内の既存 assets/ images/ media/ を相対パスで指す
 B="../"  # works/ の詳細ページから
@@ -1057,7 +1058,7 @@ def story_html(slug,w,i):
   out+=m+plain_story(f)
  cast=f'''<div class="cast reveal"><p class="k">P R O F I L E</p>
  <div class="person"><span class="plate" aria-hidden="true">{cmark}</span><b>{cname}</b><p>{cdesc}</p></div>
- <div class="person"><a href="../about.html" aria-label="About"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b></a><p>横浜を拠点とするデザイナー／開発者。夢と人の、間に立つ。</p></div></div>'''
+ <div class="person"><a href="../about.html" aria-label="About"><img class="face" src="../images/ayumu-20261221.jpg" alt="中島 歩夢"><b>中島 歩夢</b></a><p>横浜を拠点とするプロダクトデザイナー／UI・UX。夢と人の、間に立つ。</p></div></div>'''
  if slug=="tamary": cast=cast; cast+=plain_story('<figure class="hero wipe"><img src="../assets/selected-work/tamary-poster.jpg" alt="会員証のプロトタイプ。カード、チケット、履歴"><figcaption><span>Tamary ― 会員体験のプロトタイプ</span><span>Figma／プロトタイプ</span></figcaption></figure>')
  return f"""<script>document.documentElement.classList.add("js")</script><div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{w[1]}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">この仕事の話</span></p>
  <h1>{title}</h1></div>
@@ -1085,6 +1086,7 @@ def page(title,body,root="",current="works",story=None):
 <a class="skip" href="#main">本文へ</a>
 <header><nav aria-label="主要" style="display:contents">{nav}</nav></header>
 <main id="main">{body}<footer><span>余白は、空きではない</span><span>縮尺 ― 実寸</span></footer></main></body></html>'''
+CSS += DECISION_CSS
 (R/"style.css").write_text(CSS)
 # 表紙＋目録＋一葉ずつ
 def thumb(im):
@@ -1120,6 +1122,7 @@ for i,(s,n,dec,c1,c2,st,why,rows,imgs) in enumerate(works):
  pager=f'<nav class="pager" aria-label="図の移動">{left}<a class="home" href="../index.html#index"><span class="k">目 録</span><span class="v">図面目録</span></a>{right}</nav>'
  body=f'''<div class="lead"><p class="meta" style="display:flex;gap:0;border:1px solid var(--ink);width:fit-content;font-size:11px;margin-bottom:7vh"><span style="padding:8px 18px">図 {i+1}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{n}</span><span style="padding:8px 18px;border-left:1px solid var(--line)">{st}</span></p>
  <h1>{dec}</h1></div>
+ {decision_visual(s)}
  <h2 class="sec memo">設 計 の メ モ</h2><p style="font-size:16px">{why}</p><div class="diagram" style="margin-top:6vh">{d}</div>
  {f'<p class="more">{ref(s+"-story.html","この仕事の話 ― 会話で追う")}</p>' if s in STORIES else ""}
  {flow_html(s,imgs)}
@@ -1133,7 +1136,7 @@ about='''<div class="profile"><div class="head"><div>
 <h1>夢と人の、<span class="gap"></span><em>間に立つ。</em></h1></div>
 <figure><img src="images/ayumu-20261221.jpg" alt="中島 歩夢" width="591" height="591">
 <figcaption>中島 歩夢</figcaption></figure></div>
-<div class="intro"><p class="role">横浜を拠点とするデザイナー／開発者</p>
+<div class="intro"><p class="role">横浜を拠点とするプロダクトデザイナー／UI・UX</p>
 <p class="creed" style="margin-top:3.2vh!important">まだ見えないものを、使える形にすること。<br>人は考えて判断する時間に、AIは走らせる仕事に。</p></div>
 <div class="dim"><span>余 白</span></div></div>
 <h2 class="sec">余 白 の こ と</h2>
