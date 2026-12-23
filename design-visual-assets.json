@@ -1,0 +1,232 @@
+{
+  "assets/selected-work/tamary-figma-home.png": {
+    "path": "assets/design-visuals/tamary-figma-home-85478e0.webp",
+    "w": 356,
+    "h": 790
+  },
+  "assets/design-decisions/tamary-detail-1.webp": {
+    "path": "assets/design-visuals/tamary-detail-1-b92acfc.webp",
+    "w": 231,
+    "h": 134
+  },
+  "assets/design-decisions/tamary-detail-2.webp": {
+    "path": "assets/design-visuals/tamary-detail-2-0fc442e.webp",
+    "w": 334,
+    "h": 237
+  },
+  "assets/design-decisions/tamary-detail-3.webp": {
+    "path": "assets/design-visuals/tamary-detail-3-ecb212e.webp",
+    "w": 356,
+    "h": 134
+  },
+  "assets/diagnosis-current-20261221.png": {
+    "path": "assets/design-visuals/diagnosis-current-20261221-6a267b9.webp",
+    "w": 506,
+    "h": 1000
+  },
+  "assets/design-decisions/diagnosis-detail-2.webp": {
+    "path": "assets/design-visuals/diagnosis-detail-2-51b9a7f.webp",
+    "w": 774,
+    "h": 561
+  },
+  "images/kw/dr-shin-cart.png": {
+    "path": "assets/design-visuals/dr-shin-cart-e106869.webp",
+    "w": 429,
+    "h": 415
+  },
+  "assets/drshin-public.jpg": {
+    "path": "assets/design-visuals/drshin-public-d63f5b2.webp",
+    "w": 439,
+    "h": 743
+  },
+  "assets/design-decisions/drshin-detail-2.webp": {
+    "path": "assets/design-visuals/drshin-detail-2-2a7e286.webp",
+    "w": 408,
+    "h": 142
+  },
+  "assets/selected-work/brain-bot-mock-20261022.jpg": {
+    "path": "assets/design-visuals/brain-bot-mock-20261022-0d0cf4f.webp",
+    "w": 1250,
+    "h": 833
+  },
+  "assets/selected-work/storefront-comparison-live-20261013.jpg": {
+    "path": "assets/design-visuals/storefront-comparison-live-20261013-2294097.webp",
+    "w": 1250,
+    "h": 704
+  },
+  "assets/selected-work/storefront-faq-live-20261013.jpg": {
+    "path": "assets/design-visuals/storefront-faq-live-20261013-9facc46.webp",
+    "w": 1250,
+    "h": 704
+  },
+  "images/kw/product-keeper.webp": {
+    "path": "assets/design-visuals/product-keeper-65f4d0b.webp",
+    "w": 500,
+    "h": 500
+  },
+  "images/kw/product-shoelaces.webp": {
+    "path": "assets/design-visuals/product-shoelaces-c11dc7e.webp",
+    "w": 500,
+    "h": 500
+  },
+  "images/kw/product-eraser.webp": {
+    "path": "assets/design-visuals/product-eraser-bd28784.webp",
+    "w": 500,
+    "h": 500
+  },
+  "assets/selected-work/wholesale-products-mock-20261013.jpg": {
+    "path": "assets/design-visuals/wholesale-products-mock-20261013-b9901e3.webp",
+    "w": 1250,
+    "h": 704
+  },
+  "assets/wholesale-current-synthetic-20261221.png": {
+    "path": "assets/design-visuals/wholesale-current-synthetic-20261221-4af0d40.webp",
+    "w": 1250,
+    "h": 868
+  },
+  "assets/selected-work/wholesale-detail-mock-20261013.jpg": {
+    "path": "assets/design-visuals/wholesale-detail-mock-20261013-228b174.webp",
+    "w": 1250,
+    "h": 704
+  },
+  "assets/inventory-demo.png": {
+    "path": "assets/design-visuals/inventory-demo-b3e5fa9.webp",
+    "w": 1250,
+    "h": 712
+  },
+  "assets/design-decisions/inventory-detail-2.webp": {
+    "path": "assets/design-visuals/inventory-detail-2-d1ee19a.webp",
+    "w": 900,
+    "h": 175
+  },
+  "assets/stockout-demo.png": {
+    "path": "assets/design-visuals/stockout-demo-1a98058.webp",
+    "w": 1250,
+    "h": 712
+  },
+  "assets/brain-cs-inbox-synthetic.jpg": {
+    "path": "assets/design-visuals/brain-cs-inbox-synthetic-fdf06de.webp",
+    "w": 1250,
+    "h": 681
+  },
+  "assets/design-decisions/cs-detail-1.webp": {
+    "path": "assets/design-visuals/cs-detail-1-ffacbae.webp",
+    "w": 447,
+    "h": 468
+  },
+  "assets/design-decisions/cs-detail-2.webp": {
+    "path": "assets/design-visuals/cs-detail-2-fdf322a.webp",
+    "w": 900,
+    "h": 588
+  },
+  "assets/selected-work/brain-wireframe-map-20261116.jpg": {
+    "path": "assets/design-visuals/brain-wireframe-map-20261116-f74b793.webp",
+    "w": 1250,
+    "h": 885
+  },
+  "assets/brain-current-synthetic-20261221.png": {
+    "path": "assets/design-visuals/brain-current-synthetic-20261221-d584f2f.webp",
+    "w": 1250,
+    "h": 972
+  },
+  "assets/selected-work/brain-wireframe-notebook-20261116.jpg": {
+    "path": "assets/design-visuals/brain-wireframe-notebook-20261116-ca1ae97.webp",
+    "w": 1250,
+    "h": 885
+  },
+  "assets/asklayer-current-synthetic-20261221.png": {
+    "path": "assets/design-visuals/asklayer-current-synthetic-20261221-028bc72.webp",
+    "w": 1250,
+    "h": 972
+  },
+  "assets/asklayer-dev-synthetic-response.png": {
+    "path": "assets/design-visuals/asklayer-dev-synthetic-response-4bd2ee7.webp",
+    "w": 1250,
+    "h": 659
+  },
+  "assets/asklayer-dev-synthetic-analytics.png": {
+    "path": "assets/design-visuals/asklayer-dev-synthetic-analytics-63dcbfb.webp",
+    "w": 1250,
+    "h": 752
+  },
+  "assets/design-decisions/analytics-main.webp": {
+    "path": "assets/design-visuals/analytics-main-d123c64.webp",
+    "w": 865,
+    "h": 605
+  },
+  "assets/design-decisions/analytics-source.webp": {
+    "path": "assets/design-visuals/analytics-source-96b39b9.webp",
+    "w": 1000,
+    "h": 625
+  },
+  "assets/selected-work/broadcast-screen-recreated-20261012.png": {
+    "path": "assets/design-visuals/broadcast-screen-recreated-20261012-60817be.webp",
+    "w": 1250,
+    "h": 782
+  },
+  "assets/design-decisions/shiftai-detail-2.webp": {
+    "path": "assets/design-visuals/shiftai-detail-2-3c144e1.webp",
+    "w": 900,
+    "h": 204
+  },
+  "assets/design-decisions/shiftai-detail-3.webp": {
+    "path": "assets/design-visuals/shiftai-detail-3-03a437e.webp",
+    "w": 900,
+    "h": 176
+  },
+  "assets/design-decisions/sagyo-hisho-main.webp": {
+    "path": "assets/design-visuals/sagyo-hisho-main-a524c0a.webp",
+    "w": 865,
+    "h": 605
+  },
+  "assets/design-decisions/sagyo-hisho-source.webp": {
+    "path": "assets/design-visuals/sagyo-hisho-source-cf1d41e.webp",
+    "w": 1000,
+    "h": 625
+  },
+  "images/diagrams/ai-intro-cover.png": {
+    "path": "assets/design-visuals/ai-intro-cover-361d6c1.webp",
+    "w": 1250,
+    "h": 889
+  },
+  "images/diagrams/ai-intro-agenda.png": {
+    "path": "assets/design-visuals/ai-intro-agenda-c079103.webp",
+    "w": 1250,
+    "h": 889
+  },
+  "images/diagrams/ai-intro-content.png": {
+    "path": "assets/design-visuals/ai-intro-content-8e334e3.webp",
+    "w": 1250,
+    "h": 889
+  },
+  "images/yamaguchi/kv.png": {
+    "path": "assets/design-visuals/kv-3a8096c.webp",
+    "w": 707,
+    "h": 1000
+  },
+  "images/yamaguchi/entrance.jpg": {
+    "path": "assets/design-visuals/entrance-a5d9f61.webp",
+    "w": 1250,
+    "h": 833
+  },
+  "images/yamaguchi/mosaic.jpg": {
+    "path": "assets/design-visuals/mosaic-8061034.webp",
+    "w": 750,
+    "h": 1000
+  },
+  "images/iwate/kv.png": {
+    "path": "assets/design-visuals/kv-a01ae97.webp",
+    "w": 707,
+    "h": 1000
+  },
+  "images/iwate/map.png": {
+    "path": "assets/design-visuals/map-eff0863.webp",
+    "w": 1250,
+    "h": 938
+  },
+  "images/iwate/photo2.jpeg": {
+    "path": "assets/design-visuals/photo2-46ebaf0.webp",
+    "w": 750,
+    "h": 1000
+  }
+}
