@@ -1153,7 +1153,10 @@ about='''<div class="profile"><div class="head"><div>
 <div class="row"><b>2022–2023</b><span>SODA メディア部門</span><span></span></div>
 <div class="row"><b>2023</b><span>エニグモ</span><span></span></div>
 <div class="row"><b>2024–</b><span>KicksWrap</span><span></span></div>
-<div class="row"><b>2025.12–</b><span>デザイン×AIコーディング</span><span></span></div></div>'''
+<div class="row"><b>2025.12–</b><span>デザイン×AIコーディング</span><span></span></div></div>
+<h2 class="sec">使 え る ツ ー ル</h2><div class="diagram">
+<div class="row"><b>デザイン</b><span>Adobe Photoshop<br>Adobe Illustrator<br>Adobe XD</span><span>Adobe InCopy<br>Adobe Lightroom<br>Figma</span></div>
+<div class="row"><b>AI・実装</b><span>Codex<br>Claude Code<br>Gemini</span><span>Antigravity<br>Cursor</span></div></div>'''
 for i,w in enumerate(works):
  if w[0] in STORIES: (R/"works"/f"{w[0]}-story.html").write_text(page(w[1]+" ― この仕事の話",story_html(w[0],w,i),"../",story=(w[0]+".html",w[0]+"-story.html",w[1],"story")))
 stories="".join(f'<p class="more">{ref("works/"+w[0]+"-story.html","図 "+str(i+1)+"　"+w[1]+" ― この仕事の話")}</p>' for i,w in enumerate(works) if w[0] in STORIES)
