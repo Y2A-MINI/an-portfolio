@@ -1,0 +1,110 @@
+{
+  "source_version": "sha256:304ce33c8668ef771d2ce333004f5ecd6574994fccffd8e606c6b5305e5f693e",
+  "source_verified": "2026-12-24 15:08 JST",
+  "render": "実機とハッシュ一致した全20 UI・adapter/client資産を読取コピー（本番画面のデータを読み込まず隔離ブラウザで撮影）。各画像の表示上部にDEMOラベル。",
+  "data_policy": "全て手作り合成フィクスチャ。顧客名、実個票、本文、売上額、秘密・本番認証を取得／使用せず。数値は製品の実績値ではありません。実際の本番動作の証明ではなく現行デザインの素材です。診断画面はカード化後の別工程。",
+  "opened_browser": "隔離ヘッドレス Chromium 1600px / loopback fixture",
+  "qa": {
+    "source_files_verified": 20,
+    "only_get": true,
+    "javascript_errors": [],
+    "external_requests": [],
+    "all_assets_visual_reviewed": true,
+    "horizontal_overflow": false,
+    "full_page_capture_except_05b": true
+  },
+  "files": [
+    {
+      "file": "01-brain-dashboard.png",
+      "description": "ダッシュボード：取得情報と計測サマリー／アプリ別導線",
+      "route": "home",
+      "dimensions_px": [
+        1600,
+        2182
+      ],
+      "sha256": "8011e2aeb3e8c4d4481ad3d24a305074da4fd000399e67951614993a5406dc68"
+    },
+    {
+      "file": "02-brain-ai-question-bot.png",
+      "description": "AI質問ボット：保持質問・回答イベントと品質の未計測を区別",
+      "route": "bot",
+      "dimensions_px": [
+        1600,
+        1160
+      ],
+      "sha256": "037ce4fc08901049779cf11149ca575bfcf14eb9d017c7324ec160b702233152"
+    },
+    {
+      "file": "03-brain-conversation-history.png",
+      "description": "会話履歴：ジャンル別ログ、原文・AI回答と内部FBの確認",
+      "route": "bot/logs",
+      "dimensions_px": [
+        1600,
+        1266
+      ],
+      "sha256": "71ec7b48b5ac1f19847ae70fd9ac07df1b7b71bb9969eb77bc8b8ae9f2db243b"
+    },
+    {
+      "file": "04-brain-email-cs.png",
+      "description": "メールCS：問い合わせ一覧、詳細・返信欄（送信不可の合成例）",
+      "route": "cs/inbox",
+      "dimensions_px": [
+        1600,
+        1354
+      ],
+      "sha256": "518a6b7f653597fabed5166753036638bd5611dfab6439f1951ffb444d2d1f66"
+    },
+    {
+      "file": "05-brain-official-sales.png",
+      "description": "売上画面全体：テーマ関連の未取得と全体純売上を区別",
+      "route": "sales",
+      "dimensions_px": [
+        1600,
+        1936
+      ],
+      "sha256": "cd3a98166333645fd1677b38a8468dc3f602215dd9f74e7461ee40318ea2d56b"
+    },
+    {
+      "file": "05b-brain-sales-product-breakdown.png",
+      "description": "売上補足：公式純売上と商品別純売上を一画面で表示（こちらがPF用の推奨フォーカス版）",
+      "route": "sales",
+      "dimensions_px": [
+        1600,
+        1160
+      ],
+      "sha256": "ca76f34c2d9377c9b7346b26863e1d616266764539e928d60e32a6408d9bdb99"
+    },
+    {
+      "file": "06-brain-knowledge.png",
+      "description": "ナレッジ：ノートブック一覧・取得範囲",
+      "route": "knowledge",
+      "dimensions_px": [
+        1600,
+        1755
+      ],
+      "sha256": "0b814eb095c07bce22070083ac8d6a23cb25bac19c97186a40814dd7790baceb"
+    }
+  ],
+  "source_asset_sha256": {
+    "adapter.mjs": "de04d4c0f7ea33dc200886156dab187984a6dad313e6fe35b2795f80ed828255",
+    "client.mjs": "6096a930df9c3a148ad04b20d97f531b6688abb754ef1b7fcbaad3934629895b",
+    "confirmed-0.css": "8e604a15b8342f9fc87444bac1b10bf3250a69db9d8331a6cea537582553091f",
+    "confirmed-0.js": "ff4429421888ffbfa712f9306c92ad112bd2928e6e3b8b4e46f0cb91c2520387",
+    "confirmed-1.css": "80382fd2bf0d8531f6c6cb6d5ca0f4924d20d2ca89116687a14e078c0e64e4a0",
+    "confirmed-1.js": "fa908a15de05d35fd21bf2f83b969795d4e23bd2cf6c268279b5b6593145cdcc",
+    "confirmed-2.css": "f29487107eb8cf521ba3832d3bdd050ef09a67a8c4109865c410998c489af515",
+    "confirmed-2.js": "9a232ea97ee4f031e78b489b79acca337b428891992ae035deefb40c5f357f34",
+    "confirmed-3.css": "f9d86f5a5b4ec7a211cb9fd21769ba3a0f06ec9fa1b19f3f7f359c1d5173d0e3",
+    "confirmed-3.js": "4c18ca6ccb89c612c73d6d0963e0404cbb4f5694c8d593d22ca0e2a894370406",
+    "confirmed-4.js": "41fa435b281e42905b2eac69056856d4b09d58ea2c1ff52e71b95ef272f5fb8f",
+    "confirmed-5.js": "4c2b6d9f125b598d5059acfb84459cf40b8b2d30de238f77ab5f9179c8d7933e",
+    "confirmed-inline.css": "62c6c3f53d5238a2aeba76f9dc95df30a51574f164e51a44815fb9328393353c",
+    "confirmed-styles.js": "adcf5a8015a7075882a26f99b76b8a5dc009c3ead00c79c8930da7ce866cc869",
+    "cs-adapter.mjs": "288385660831456c2280ba7165899fcf3604786987b75ad2227c0d190370e847",
+    "index.html": "9c0e20456e64766edc7492416fd55e609df648128fc445ec01adb91ae6000758",
+    "question-client.mjs": "24b21ed676b2c13f664bedc2e0277aa33035860156d70a44f1e13ac7854373ec",
+    "source-client.mjs": "38cdde3606b1344020fccf6ff7403616ce9cca7c0d0a6360faf526fc06a73a6d",
+    "source-text.mjs": "6f8fad96427211def18505cb6f0dd553d7bef0ace05e2ad81c78dcf582ef4b82",
+    "workspace-client.mjs": "9a641cd915f3a5f692f402255ae80dee8b9fa980f50395ffdaa47f859238961b"
+  }
+}
